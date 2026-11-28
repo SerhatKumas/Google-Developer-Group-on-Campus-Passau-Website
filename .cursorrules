@@ -10,5 +10,7 @@ Read and follow:
 - docs/rules/03-frontend-standards.md
 - docs/rules/04-backend-and-api.md
 - docs/rules/05-database-and-cms.md
+- docs/rules/06-use-cases-and-specifications.md
+- SPECIFICATION FIRST: Before implementing any feature, create or update use case files under docs/use-cases/<category>/<feature>/ (description.md, requirements.md, spec.md) across helper-ai-chatbot, landing-website, or community-dashboard.
 
 Always verify every task: npm run audit && npm run lint && npm run build

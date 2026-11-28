@@ -24,4 +24,5 @@ You are acting as a Senior Frontend Architect and Full-Stack Engineer on the off
   - Date formatting MUST use `formatBerlinDateTime()` from `@/lib/utils` to prevent hydration mismatches.
 - **Mandatory Team Cards:** Every member card on `/team` must display Photo (initials fallback), Name, Role Badge, Study Program, **LinkedIn button**, and **Instagram button** (`rel="noopener noreferrer"`).
 - **Backend & CMS:** All data queries flow through `/src/services/` (CMS-ready DataProvider pattern). Validate all incoming API JSON with `zod`.
+- **Use Case First (Specification Rule):** Before writing code or adding components, create or update the use case documentation under `docs/use-cases/<category>/<feature>/` (`description.md`, `requirements.md`, `spec.md`) across `helper-ai-chatbot`, `landing-website`, or `community-dashboard`.
 - **Verification Rule:** Always run and verify `npm run lint && npm run build` before finishing.

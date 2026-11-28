@@ -102,6 +102,22 @@ The data architecture is structured so that transitioning from local mock datase
 
 ---
 
+## 🤖 AI-Driven Development (AIDD) & Use-Case First Architecture
+
+This repository operates under strict **AI-Driven Development (AIDD)** standards. All development by human engineers and autonomous AI coding agents (Antigravity, Cursor, Claude Code, GitHub Copilot) follows rigorous, deterministic engineering rules:
+
+- **Master Directives & Agent Instructions:** [`docs/agents/`](./docs/agents/)
+- **Repository Engineering Rules:** [`docs/rules/`](./docs/rules/) (Branch isolation, React 19 safety, decoupled services, brand tokens)
+- **Use-Case First Development:** [`docs/use-cases/`](./docs/use-cases/)
+  - Before writing code for any feature, contributors must locate or create its use case folder with the standardized **8-file specification suite** (`description.md`, `requirements.md`, `spec.md`, `data-model.md`, `api.md`, `ui-ux.md`, `test-plan.md`, `tasks.md`).
+  - Organized across 3 core projects:
+    1. [`helper-ai-chatbot/`](./docs/use-cases/helper-ai-chatbot/) (Embedded landing website AI Assistant)
+    2. [`landing-website/`](./docs/use-cases/landing-website/) (Public landing website pages & features)
+    3. [`community-dashboard/`](./docs/use-cases/community-dashboard/) (Internal/external community dashboard)
+- **Audit Suite:** [`docs/audit/`](./docs/audit/) (`npm run audit` running 25+ automated checks across 7 modules).
+
+---
+
 ## ⚖️ License & Intellectual Property
 
 **Copyright &copy; 2026 Google Developer Group (GDG) on Campus Passau. All Rights Reserved.**

@@ -21,7 +21,8 @@
     "audit:team": "node scripts/audit-rules.mjs --module=team",
     "audit:i18n": "node scripts/audit-rules.mjs --module=i18n",
     "audit:arch": "node scripts/audit-rules.mjs --module=arch",
-    "audit:gov": "node scripts/audit-rules.mjs --module=gov"
+    "audit:gov": "node scripts/audit-rules.mjs --module=gov",
+    "audit:use-cases": "node scripts/audit-rules.mjs --module=use-cases"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.8",

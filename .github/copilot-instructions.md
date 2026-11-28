@@ -27,6 +27,12 @@ You are an expert full-stack engineer building the Google Developer Group on Cam
 ## Team Page Requirements
 - Every single person displayed on the team page must have: Photo, Name, Role badge, Study Program, and external **LinkedIn** and **Instagram** buttons.
 
+## Use Case First (Specification Before Implementation)
+- Before writing code for any feature, agents must create or locate the use case specification files in `docs/use-cases/<category>/<feature>/` (`description.md`, `requirements.md`, `spec.md`) across the 3 core projects:
+  - `helper-ai-chatbot` (Landing page helper AI chatbot)
+  - `landing-website` (Landing website pages & features)
+  - `community-dashboard` (Internal/external community dashboard)
+
 ## Git & Commits
 - **Never Develop on `main` Branch:** Direct commits or editing on `main` are strictly prohibited. Always create a branch (`feat/<name>`, `fix/<name>`).
 - Commit messages: `<type>(<scope>): <imperative summary>` (Conventional Commits v1.0.0).

@@ -23,3 +23,4 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 5. **Google Design Tokens:** Use `--google-blue`, `--google-red`, `--google-yellow`, `--google-green` from `globals.css`.
 6. **Mandatory Team Cards:** Every member card on `/team` must include LinkedIn & Instagram buttons (`rel="noopener noreferrer"`).
 7. **Decoupled Services:** UI components must never query databases directly; all queries flow through `/src/services/`.
+8. **Specification First (Use Case Rule):** Before writing code for any feature, agents MUST locate or create use case specification files in `docs/use-cases/<category>/<feature>/` (`description.md`, `requirements.md`, `spec.md`) across the 3 core projects: `helper-ai-chatbot`, `landing-website`, or `community-dashboard`.
