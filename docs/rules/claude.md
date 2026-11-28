@@ -27,6 +27,12 @@ Every member card on `/team` MUST render:
 5. **LinkedIn button** (`target="_blank"`, `rel="noopener noreferrer"`, accessible `aria-label`)
 6. **Instagram button** (`target="_blank"`, `rel="noopener noreferrer"`, accessible `aria-label`)
 
+## Specification First (Use Case Development)
+Before writing code or editing features, agents must create or update use case specification files in `docs/use-cases/<category>/<feature>/` (`description.md`, `requirements.md`, `spec.md`) across the 3 project categories:
+- `helper-ai-chatbot`
+- `landing-website`
+- `community-dashboard`
+
 ## Git & PR Protocol
 - **Never Develop on `main` Branch:** Direct commits or editing on `main` is strictly prohibited. Create and switch to a feature/fix branch (`feat/<name>`, `fix/<name>`) first.
 - **Branch names:** `feat/<scope>-<desc>`, `fix/<scope>-<desc>`, `refactor/<scope>-<desc>`.

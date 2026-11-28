@@ -15,6 +15,7 @@ docs/
     ├── 03-frontend-standards.md       # Next.js 16, React 19, Tailwind CSS v4, Brand Tokens
     ├── 04-backend-and-api.md          # Route handlers, Zod validation, JSON envelope
     ├── 05-database-and-cms.md         # Service layer decoupling, RBAC & GDPR
+    ├── 06-use-cases-and-specifications.md # Specification First (3 Projects: Chatbot, Landing, Dashboard)
     │
     ├── cursor.md                      # Rule specifications for Cursor IDE (.cursorrules)
     ├── claude.md                      # Rule specifications for Claude Code (CLAUDE.md)
@@ -46,3 +47,4 @@ Every AI agent working in this repository automatically reads its designated con
 5. **Google Design Tokens:** Never invent arbitrary hex codes. Use CSS design tokens (`--google-blue`, etc.).
 6. **Mandatory Member Card Fields:** Every card on `/team` must include Photo, Full Name, Role Badge, Study Program, and accessible **LinkedIn & Instagram buttons**.
 7. **Decoupled Service Layer:** UI components must never query databases directly. All data access must flow through `/src/services/`.
+8. **Specification First (Use Case Rule):** Before writing code for any feature, agents MUST locate or create use case specification files in `docs/use-cases/<category>/<feature>/` (`description.md`, `requirements.md`, `spec.md`) under one of the 3 projects: `helper-ai-chatbot`, `landing-website`, or `community-dashboard`.

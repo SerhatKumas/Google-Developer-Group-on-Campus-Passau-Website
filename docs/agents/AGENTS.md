@@ -77,6 +77,19 @@ If either command fails, **DO NOT PUSH**. Fix all errors first.
 
 ---
 
+## 3.1 Specification Before Implementation (Use-Case First Development)
+Before writing code or altering components/services, agents MUST create or verify the use case folder under `docs/use-cases/<category>/<use-case-name>/` containing:
+1. `description.md`: Summary, target persona, problem, scope.
+2. `requirements.md`: Functional and non-functional requirements, acceptance criteria.
+3. `spec.md`: Architecture, data schemas, API routes, security and audit checklist.
+
+The 3 valid project categories are:
+- `helper-ai-chatbot`: Embedded helper AI assistant on the landing website.
+- `landing-website`: Public landing website features, marketing, content.
+- `community-dashboard`: Community dashboard for RSVPs, check-ins, and member directories.
+
+---
+
 ## 4. Frontend Architecture & Development Rules
 
 ### 4.1 Framework & React 19 Standards

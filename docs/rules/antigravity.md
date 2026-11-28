@@ -11,3 +11,4 @@ These instructions govern Google Antigravity agents working on the GDG on Campus
 6. **Mandatory Social Links:** Every member card on the Team page must feature direct, working LinkedIn and Instagram buttons.
 7. **No Raw Script Tags:** In React 19, raw `<script>` tags inside JSX cause runtime client errors. Use context providers or Next.js `<Script>` components.
 8. **Conventional Commits:** All git commits must strictly satisfy Conventional Commits v1.0.0 (`feat`, `fix`, `refactor`, `style`, `chore`, `docs`).
+9. **Specification First (Use Case Development):** Before writing code for any feature, create or locate the use case files in `docs/use-cases/<category>/<feature>/` (`description.md`, `requirements.md`, `spec.md`) under `helper-ai-chatbot`, `landing-website`, or `community-dashboard`.

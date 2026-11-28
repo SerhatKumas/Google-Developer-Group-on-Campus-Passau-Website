@@ -15,3 +15,4 @@
 5. Dates: Always format dates using `formatBerlinDateTime()` from `src/lib/utils.ts`.
 6. Team Cards: Must include Photo, Name, Role badge, Study Program, LinkedIn button, and Instagram button.
 7. Service Layer: All data fetching must go through `src/services/`.
+8. Specification First: Before implementing or altering features, locate or create use case files in `docs/use-cases/<category>/<feature>/` (`description.md`, `requirements.md`, `spec.md`) under `helper-ai-chatbot`, `landing-website`, or `community-dashboard`.

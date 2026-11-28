@@ -4,6 +4,7 @@ import { runTeamAudit } from "./team.mjs";
 import { runI18nAudit } from "./i18n.mjs";
 import { runArchitectureAudit } from "./architecture.mjs";
 import { runGovernanceAudit } from "./governance.mjs";
+import { runUseCasesAudit } from "./use-cases.mjs";
 import { summary, section, ROOT_DIR, BOLD, RESET, GREEN, RED, YELLOW, pass, fail } from "./utils.mjs";
 import { execSync } from "child_process";
 
@@ -19,6 +20,7 @@ export function runAllAudits(options = {}) {
   if (!targetModule || targetModule === "i18n") runI18nAudit();
   if (!targetModule || targetModule === "architecture" || targetModule === "arch") runArchitectureAudit();
   if (!targetModule || targetModule === "governance" || targetModule === "gov") runGovernanceAudit();
+  if (!targetModule || targetModule === "use-cases" || targetModule === "specs" || targetModule === "usecases") runUseCasesAudit();
 
   if (args.includes("--full") || args.includes("--build")) {
     section("Full Build & Lint Validation");

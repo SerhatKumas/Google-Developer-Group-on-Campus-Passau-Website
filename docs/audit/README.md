@@ -15,6 +15,7 @@
 | **[`04-i18n-and-content-audit.md`](./04-i18n-and-content-audit.md)** | Multi-Language parity (EN/DE), 100% key parity, zero hardcoded strings | `npm run audit:i18n` |
 | **[`05-services-and-architecture-audit.md`](./05-services-and-architecture-audit.md)** | Decoupled services layer, zero direct database drivers in UI components | `npm run audit:arch` |
 | **[`06-governance-and-security-audit.md`](./06-governance-and-security-audit.md)** | CODEOWNERS, proprietary LICENSE, secrets protection, Google brand tokens | `npm run audit:gov` |
+| **[`07-use-cases-and-specs-audit.md`](./07-use-cases-and-specs-audit.md)** | Specification First rule, 3 categories (Chatbot, Landing, Dashboard), spec triad | `npm run audit:use-cases` |
 
 ---
 
