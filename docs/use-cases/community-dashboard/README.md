@@ -23,3 +23,4 @@ The **Community Dashboard** provides centralized event management, attendance co
 | Slug | Feature Name | Status |
 | :--- | :--- | :--- |
 | **[`00-example-use-case`](./00-example-use-case/)** | [Template / Blueprint] Example Use Case Specification | Reference Template |
+| [01-community-portal](./01-community-portal/description.md) | Shared sign-in, team leadership and event reservations · [Editable draw.io diagrams](./01-community-portal/community-dashboard.drawio) | Proposed for review |
