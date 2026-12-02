@@ -1,0 +1,1016 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Profile Mockups</title>
+<!--
+  GDG on Campus Passau — Team & Profile UI mockups (throw-away review aid).
+  Plan: ../profile-ui-experiments-plan.md  ·  Data: src/data/team.ts  ·  Tokens: src/app/globals.css
+  Not part of the product. Nothing here is imported into src/.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+<style>
+/* ===== Tokens — copied 1:1 from src/app/globals.css ===== */
+:root{
+  --background:#ffffff; --surface:#f8f9fa; --surface-elevated:#ffffff;
+  --border:#e8eaed; --border-subtle:#f1f3f4;
+  --text-primary:#202124; --text-secondary:#5f6368; --text-muted:#80868b;
+  --google-blue:#4285f4; --google-blue-hover:#1a73e8; --google-blue-soft:#e8f0fe;
+  --google-red:#ea4335; --google-red-hover:#d93025; --google-red-soft:#fce8e6;
+  --google-yellow:#fbbc04; --google-yellow-hover:#f29900; --google-yellow-soft:#fef7e0;
+  --google-green:#34a853; --google-green-hover:#1e8e3e; --google-green-soft:#e6f4ea;
+  /* fixed (theme-independent) neutrals reused from the light palette */
+  --ink:#202124; --paper:#ffffff;
+  --shadow:0 1px 2px rgba(32,33,36,.08),0 8px 24px rgba(32,33,36,.08);
+  --shadow-lg:0 2px 6px rgba(32,33,36,.10),0 24px 48px rgba(32,33,36,.16);
+  --display:"Plus Jakarta Sans","Inter",sans-serif;
+  --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+html.dark{
+  --background:#121316; --surface:#1e1f23; --surface-elevated:#282a30;
+  --border:#2d2f34; --border-subtle:#24262b;
+  --text-primary:#f1f3f4; --text-secondary:#9aa0a6; --text-muted:#bdc1c6;
+  --google-blue-soft:rgba(66,133,244,.15); --google-red-soft:rgba(234,67,53,.15);
+  --google-yellow-soft:rgba(251,188,4,.15); --google-green-soft:rgba(52,168,83,.15);
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  --shadow-lg:0 2px 6px rgba(0,0,0,.4),0 24px 48px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--surface);color:var(--text-primary);font:400 15px/1.55 var(--body);-webkit-font-smoothing:antialiased;transition:background-color .2s,color .2s}
+h1,h2,h3,h4{font-family:var(--display);margin:0;line-height:1.15;letter-spacing:-.01em}
+p{margin:0}
+button{font:inherit;color:inherit}
+a{color:inherit}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+svg.b{width:18px;height:18px;fill:currentColor;flex:none}
+:focus-visible{outline:3px solid var(--google-blue);outline-offset:2px;border-radius:8px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.gtext{background:linear-gradient(135deg,#4285F4 0%,#EA4335 35%,#FBBC04 70%,#34A853 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.dots{background-image:radial-gradient(var(--border) 1px,transparent 1px);background-size:24px 24px}
+
+/* ===== Workbench chrome ===== */
+.chrome{position:sticky;top:0;z-index:60;background:color-mix(in srgb,var(--background) 90%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.crow{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:10px 16px;max-width:1600px;margin:0 auto}
+.crow+.crow{padding-top:0}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;min-width:0}
+.brand-dots{display:flex;gap:3px}
+.brand-dots i{width:8px;height:8px;border-radius:50%;display:block}
+.brand b{font:700 15px var(--display);white-space:nowrap}
+.brand small{color:var(--text-secondary);font-size:12px;white-space:nowrap}
+.seg{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font:500 13px var(--body);color:var(--text-secondary);cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.seg button:hover{color:var(--text-primary)}
+.seg button[aria-pressed="true"]{background:var(--surface-elevated);color:var(--text-primary);box-shadow:0 1px 3px rgba(32,33,36,.15)}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
+.seg .lt{width:20px;height:20px;border-radius:50%;display:inline-grid;place-items:center;font:700 11px var(--display);color:var(--paper)}
+.seg .lt.y{color:var(--ink)}
+.ctl-label{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--text-muted)}
+.grp{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.iconbtn{width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--surface-elevated);display:inline-grid;place-items:center;cursor:pointer;color:var(--text-secondary)}
+.iconbtn:hover{color:var(--text-primary);border-color:var(--text-muted)}
+.pill-btn{border:1px solid var(--border);background:var(--surface-elevated);border-radius:999px;padding:7px 14px;font:500 13px var(--body);cursor:pointer;display:inline-flex;gap:6px;align-items:center;color:var(--text-primary)}
+.pill-btn:hover{border-color:var(--text-muted)}
+select.sel{appearance:none;border:1px solid var(--border);background:var(--surface-elevated) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2380868b' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center/16px;border-radius:999px;padding:7px 34px 7px 14px;font:500 13px var(--body);color:var(--text-primary);max-width:260px;cursor:pointer}
+details.opts{position:relative}
+details.opts summary{list-style:none}
+details.opts summary::-webkit-details-marker{display:none}
+.opts-panel{position:absolute;right:0;top:calc(100% + 8px);width:min(340px,calc(100vw - 32px));background:var(--surface-elevated);border:1px solid var(--border);border-radius:20px;box-shadow:var(--shadow-lg);padding:16px;display:grid;gap:14px;z-index:70}
+.opts-panel .row{display:grid;gap:6px}
+.opts-panel label.chk{display:flex;gap:8px;align-items:center;font-size:13px;cursor:pointer}
+
+.bench{padding:16px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.note{width:100%;max-width:1280px;background:var(--surface-elevated);border:1px solid var(--border);border-radius:20px;padding:14px 18px;display:grid;grid-template-columns:auto 1fr;gap:4px 16px;align-items:start}
+.note .nl{grid-row:span 3;width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font:800 20px var(--display);color:var(--paper)}
+.note .nl.y{color:var(--ink)}
+.note h2{font-size:16px}
+.note p{font-size:13.5px;color:var(--text-secondary)}
+.note .kv{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--text-secondary)}
+.note .kv b{color:var(--text-primary);font-weight:600}
+.frame{position:relative;max-width:100%;height:max(600px,calc(100dvh - 230px));border:1px solid var(--border);border-radius:24px;overflow:hidden;background:var(--background);box-shadow:var(--shadow-lg);transition:width .35s ease;display:flex;flex-direction:column}
+.fbar{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--border);background:var(--surface);flex:none}
+.fbar .tl{display:flex;gap:6px}
+.fbar .tl i{width:10px;height:10px;border-radius:50%;background:var(--border);display:block}
+.fbar .url{flex:1;min-width:0;background:var(--background);border:1px solid var(--border);border-radius:999px;padding:4px 12px;font:500 12px var(--body);color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fbar .w{font:600 11px var(--body);color:var(--text-muted);white-space:nowrap}
+.vwrap{position:relative;flex:1;min-height:0}
+.screen{height:100%;overflow:auto;container:screen/inline-size;scroll-behavior:smooth;position:relative}
+html:not(.motion) .screen{scroll-behavior:auto}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;background:var(--text-primary);color:var(--background);padding:10px 18px;border-radius:999px;font:500 13px var(--body);z-index:100;pointer-events:none;transition:opacity .2s,transform .2s;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ===== Shared site shell (inside the preview) ===== */
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+@container screen (min-width:768px){.wrap{padding:0 32px}}
+.snav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--background) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.snav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.slogo{display:flex;align-items:center;gap:8px;font:700 15px var(--display);text-decoration:none;margin-right:auto}
+.slogo img{height:28px;width:auto}
+.slinks{display:none;gap:4px}
+.slinks a{text-decoration:none;font:500 14px var(--body);color:var(--text-secondary);padding:8px 14px;border-radius:999px}
+.slinks a.on{color:var(--google-blue);background:var(--google-blue-soft)}
+.smenu{display:inline-grid}
+@container screen (min-width:760px){.slinks{display:flex}.smenu{display:none}}
+.sfoot{border-top:1px solid var(--border);margin-top:64px;padding:28px 0;color:var(--text-muted);font-size:13px}
+.sfoot .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* ===== Shared micro-elements ===== */
+.prof{container:prof/inline-size}
+.ava{position:relative;overflow:hidden;background:var(--accent-soft);display:grid;place-items:center;isolation:isolate}
+.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.ava-init{font:800 var(--ini,44px)/1 var(--display);color:var(--accent-ink);letter-spacing:-.02em}
+.ava.fill{width:100%;height:100%}
+.role-badge{display:inline-flex;align-items:center;gap:8px;background:var(--accent-soft);color:var(--text-primary);border-radius:999px;padding:5px 12px 5px 10px;font:600 13px var(--body);max-width:100%}
+.role-badge .dot,.team-chip .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.lead-badge{display:inline-flex;align-items:center;gap:5px;background:var(--google-yellow);color:var(--ink);border-radius:999px;padding:3px 10px;font:700 11px var(--body);letter-spacing:.04em;text-transform:uppercase}
+.lead-badge svg{width:12px;height:12px;fill:currentColor;stroke:none}
+.team-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);border-radius:999px;padding:4px 12px;font:500 12.5px var(--body);color:var(--text-secondary);background:var(--background)}
+.degree{display:inline-flex;align-items:center;gap:8px;color:var(--text-secondary);font-size:14px}
+.degree svg{color:var(--accent-ink)}
+.sec-h{display:flex;align-items:center;gap:8px;font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-bottom:12px}
+.sample-tag{font:600 10px var(--body);letter-spacing:.04em;text-transform:none;color:var(--text-secondary);border:1px dashed var(--text-muted);border-radius:999px;padding:1px 8px}
+.bio p+p{margin-top:.8em}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:6px 13px;font:600 13px var(--body);background:var(--c-soft);color:var(--text-primary);border:1px solid transparent}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c)}
+.hob-pills{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.hob-pills li{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border);background:var(--background);border-radius:999px;padding:4px 14px 4px 4px;font:500 13.5px var(--body)}
+.hob-pills .em{width:30px;height:30px;border-radius:50%;background:var(--accent-soft);display:grid;place-items:center;font-size:15px}
+.hob-list{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.hob-list li{display:flex;gap:10px;align-items:baseline;font-size:14.5px}
+.hob-list li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none;transform:translateY(-2px)}
+.fact{border-left:4px solid var(--accent);background:var(--surface);border-radius:0 20px 20px 0;padding:16px 18px}
+.fact .fh{font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.fact p{font:600 16px/1.45 var(--display)}
+.socials{display:flex;flex-wrap:wrap;gap:8px}
+.soc{position:relative;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border:1px solid var(--border);background:var(--surface-elevated);color:var(--text-secondary);border-radius:999px;transition:background-color .15s,color .15s,border-color .15s}
+.socials.icon .soc{width:40px;height:40px}
+.socials.label .soc{padding:8px 16px 8px 12px;font:600 13px var(--body);color:var(--text-primary)}
+.soc:hover{background:var(--google-blue);border-color:var(--google-blue);color:var(--paper)}
+.ph{position:relative;margin:0;height:100%;min-height:120px;border-radius:inherit;overflow:hidden}
+.ph-art{position:absolute;inset:0;display:grid;place-items:center;color:color-mix(in srgb,var(--paper) 85%,transparent);
+  background:radial-gradient(circle at 22% 25%,color-mix(in srgb,var(--c1) 85%,transparent),transparent 58%),radial-gradient(circle at 82% 78%,color-mix(in srgb,var(--c2) 80%,transparent),transparent 55%),linear-gradient(135deg,color-mix(in srgb,var(--c1) 40%,var(--ink)),color-mix(in srgb,var(--c2) 35%,var(--ink)))}
+.ph-art::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1px,transparent 1px);background-size:14px 14px}
+.ph-art svg{width:38px;height:38px;position:relative;z-index:1}
+.ph figcaption{position:absolute;left:10px;bottom:10px;right:10px;z-index:2;font:600 12px var(--body);color:var(--text-primary);background:color-mix(in srgb,var(--surface-elevated) 88%,transparent);backdrop-filter:blur(6px);border-radius:999px;padding:4px 10px;width:max-content;max-width:calc(100% - 20px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:10px 18px;font:600 14px var(--body);cursor:pointer;border:1px solid var(--border);background:var(--surface-elevated);color:var(--text-primary);text-decoration:none}
+.btn:hover{border-color:var(--text-muted)}
+.btn.primary{background:var(--google-blue);border-color:var(--google-blue);color:var(--paper)}
+.btn.primary:hover{background:var(--google-blue-hover)}
+.test-banner{display:flex;gap:10px;align-items:center;background:var(--google-yellow-soft);border:1px dashed var(--google-yellow-hover);border-radius:16px;padding:10px 14px;font-size:13px;margin:16px 0}
+
+/* reveal-on-scroll (only when motion is on and the OS allows it) */
+html.motion [data-reveal]{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.7,.2,1)}
+html.motion [data-reveal].in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html.motion [data-reveal]{opacity:1;transform:none;transition:none}}
+
+/* ===== Page container helpers ===== */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--text-muted);padding:20px 0 16px}
+.crumbs button{border:0;background:none;padding:0;cursor:pointer;color:var(--text-secondary);font:500 13px var(--body)}
+.crumbs button:hover{color:var(--google-blue);text-decoration:underline}
+.crumbs b{color:var(--text-primary);font-weight:600}
+.pnav{display:grid;grid-template-columns:1fr;gap:10px;margin-top:48px}
+.pnav button{display:flex;align-items:center;gap:12px;border:1px solid var(--border);background:var(--surface-elevated);border-radius:20px;padding:12px 16px;cursor:pointer;text-align:left;min-width:0}
+.pnav button:hover{border-color:var(--text-muted)}
+.pnav .pn-ava{width:40px;height:40px;border-radius:50%;flex:none}
+.pnav span.pn-ava{display:block;overflow:hidden;position:relative}
+.pnav .pn-ava .ava-init{--ini:14px}
+.pnav small{display:block;color:var(--text-muted);font-size:12px}
+.pnav span.n{font:600 14px var(--display);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pnav .next{justify-content:flex-end;text-align:right}
+.pnav .mid{justify-content:center;border-radius:999px;font-weight:600}
+@container screen (min-width:700px){.pnav{grid-template-columns:1fr auto 1fr}.pnav .mid{order:0}}
+
+/* ===== Drawer container ===== */
+.backdrop{position:absolute;inset:0;background:rgba(32,33,36,.45);z-index:30;opacity:1}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:min(var(--dw,880px),100%);background:var(--background);z-index:31;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;border-left:1px solid var(--border)}
+html.motion .drawer.anim{animation:slideIn .38s cubic-bezier(.2,.8,.2,1)}
+html.motion .backdrop.anim{animation:fadeIn .3s ease}
+@keyframes slideIn{from{transform:translateX(100%)}to{transform:none}}
+@keyframes fadeIn{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){html.motion .drawer.anim,html.motion .backdrop.anim{animation:none}}
+.dhead{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid var(--border);flex:none}
+.dhead .dt{font:600 13px var(--body);color:var(--text-secondary);margin-right:auto;display:flex;gap:8px;align-items:center;min-width:0}
+.dhead .dt code{font:500 12px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:2px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dbody{flex:1;overflow:auto;padding:0 16px 32px}
+.dbody.flush{padding:0 0 32px}
+
+/* ===== TEAM PAGE ===== */
+.tm-hero{position:relative;overflow:hidden;padding:56px 0 32px}
+.tm-hero .deco{position:absolute;inset:0;pointer-events:none}
+.tm-hero .deco i{position:absolute;border-radius:50%;opacity:.9}
+.tm-hero h1{font-size:clamp(36px,7cqi,68px);font-weight:800;letter-spacing:-.03em;max-width:12ch}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--body);color:var(--text-secondary);border:1px solid var(--border);border-radius:999px;padding:5px 12px 5px 8px;background:var(--surface-elevated);margin-bottom:18px}
+.eyebrow .bd{display:flex;gap:3px}.eyebrow .bd i{width:7px;height:7px;border-radius:50%;display:block}
+.tm-hero .lead{margin-top:16px;max-width:56ch;font-size:17px;color:var(--text-secondary)}
+.stats{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.stat{background:var(--surface-elevated);border:1px solid var(--border);border-radius:20px;padding:12px 18px;min-width:120px}
+.stat b{display:block;font:800 26px var(--display)}
+.stat span{font-size:12.5px;color:var(--text-secondary)}
+.tm-filters{position:sticky;top:60px;z-index:15;background:color-mix(in srgb,var(--background) 92%,transparent);backdrop-filter:blur(10px);padding:12px 0;border-bottom:1px solid var(--border-subtle)}
+.tm-filters .wrap{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.fchip{flex:none;border:1px solid var(--border);background:var(--surface-elevated);border-radius:999px;padding:8px 14px;font:600 13px var(--body);cursor:pointer;display:inline-flex;gap:8px;align-items:center;color:var(--text-secondary)}
+.fchip i{width:8px;height:8px;border-radius:50%;display:block}
+.fchip[aria-pressed="true"]{background:var(--text-primary);color:var(--background);border-color:var(--text-primary)}
+.tm-team{padding-top:44px}
+.tm-th{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+.tm-th .bar{width:6px;align-self:stretch;border-radius:999px;background:var(--accent);flex:none}
+.tm-th h2{font-size:clamp(22px,3.4cqi,30px);font-weight:800}
+.tm-th p{color:var(--text-secondary);max-width:70ch;margin-top:4px;font-size:14.5px}
+.tm-th .cnt{margin-left:auto;flex:none;font:600 12px var(--body);color:var(--text-secondary);background:var(--accent-soft);border-radius:999px;padding:4px 10px}
+.tm-grid{display:grid;gap:16px;grid-template-columns:1fr}
+@container screen (min-width:560px){.tm-grid{grid-template-columns:repeat(2,1fr)}}
+@container screen (min-width:900px){.tm-grid{grid-template-columns:repeat(3,1fr)}.tm-grid.exec{grid-template-columns:repeat(2,1fr)}}
+@container screen (min-width:1180px){.tm-grid{grid-template-columns:repeat(4,1fr)}.tm-grid.exec{grid-template-columns:repeat(2,1fr)}}
+
+/* Member card — classic */
+.mc{position:relative;display:flex;flex-direction:column;background:var(--surface-elevated);border:1px solid var(--border);border-radius:24px;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
+html.motion .mc:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.mc:hover{border-color:color-mix(in srgb,var(--accent) 50%,var(--border))}
+.mc-photo{position:relative;aspect-ratio:4/3.4;overflow:hidden}
+.mc-photo .ava{position:absolute;inset:0}
+.mc-photo .ava img{transition:transform .5s ease}
+html.motion .mc:hover .mc-photo img{transform:scale(1.05)}
+.mc-photo .lead-badge{position:absolute;left:12px;top:12px;z-index:2}
+.mc-photo .accent-strip{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--accent);z-index:2}
+.mc-body{padding:16px 18px 8px;display:grid;gap:8px;flex:1;align-content:start}
+.mc h3{font-size:18px;font-weight:700}
+.mc-link{text-decoration:none}
+.mc-link::after{content:"";position:absolute;inset:0;z-index:1;border-radius:24px}
+.mc-link:focus-visible{outline:none}
+.mc:has(.mc-link:focus-visible){outline:3px solid var(--google-blue);outline-offset:2px}
+.mc .bio-s{font-size:13.5px;color:var(--text-secondary);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mc .degree{font-size:13px}
+.mc-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px 14px 18px}
+.mc-cta{font:600 13.5px var(--body);color:var(--google-blue);display:inline-flex;gap:6px;align-items:center}
+.mc-cta svg{transition:transform .2s}
+html.motion .mc:hover .mc-cta svg{transform:translateX(4px)}
+.mc .socials.icon .soc{width:34px;height:34px}
+.mc .socials.icon .soc svg{width:15px;height:15px}
+.mc .socials.label .soc{padding:5px 10px;font-size:12px}
+@container screen (min-width:900px){
+  .tm-grid.exec .mc.classic{display:grid;grid-template-columns:44% 1fr;grid-template-rows:1fr auto}
+  .tm-grid.exec .mc.classic .mc-photo{grid-row:span 2;aspect-ratio:auto;min-height:300px}
+  .tm-grid.exec .mc.classic .mc-body{padding:22px 22px 8px}
+  .tm-grid.exec .mc.classic h3{font-size:22px}
+  .tm-grid.exec .mc.classic .bio-s{-webkit-line-clamp:4}
+}
+/* Member card — photo overlay */
+.mc.overlay{aspect-ratio:3/4;color:var(--paper);border:0;background:var(--ink)}
+.tm-grid.exec .mc.overlay{aspect-ratio:4/3.6}
+.mc.overlay .mc-photo{position:absolute;inset:0;aspect-ratio:auto}
+.mc.overlay .mc-photo::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(32,33,36,.92) 0%,rgba(32,33,36,.55) 38%,rgba(32,33,36,0) 65%)}
+.mc.overlay .mc-photo .accent-strip{top:0;bottom:auto}
+.mc.overlay .mc-body{position:relative;z-index:2;margin-top:auto;padding:16px 18px 4px;flex:none}
+.mc.overlay .role-badge{background:var(--accent);color:var(--on-accent)}
+.mc.overlay .role-badge .dot{background:var(--on-accent)}
+.mc.overlay .degree,.mc.overlay .bio-s{color:rgba(255,255,255,.82)}
+.mc.overlay .degree svg{color:var(--paper)}
+.mc.overlay .bio-s{max-height:0;opacity:0;transition:max-height .35s ease,opacity .35s ease}
+.mc.overlay:hover .bio-s,.mc.overlay:focus-within .bio-s{max-height:60px;opacity:1}
+html:not(.motion) .mc.overlay .bio-s{max-height:60px;opacity:1;transition:none}
+.mc.overlay .mc-foot{position:relative;z-index:2;flex:none}
+.mc.overlay .mc-cta{color:var(--paper)}
+.mc.overlay .soc{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.25);color:var(--paper);backdrop-filter:blur(6px)}
+.mc.overlay .ava-init{color:var(--paper);opacity:.5;--ini:72px}
+
+/* ===== A · BENTO ===== */
+.bento{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense}
+.tile{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:18px;min-width:0;position:relative;overflow:hidden}
+.t-portrait{grid-column:span 2;aspect-ratio:1/1;padding:0;border:0}
+.t-portrait .ava{position:absolute;inset:0;--ini:96px}
+.t-portrait .tp-over{position:absolute;left:12px;bottom:12px;right:12px;z-index:2;display:flex;gap:8px;flex-wrap:wrap}
+.t-id{grid-column:span 2;display:grid;gap:10px;align-content:center;background:var(--surface-elevated)}
+.t-id::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--google-blue) 0 25%,var(--google-red) 25% 50%,var(--google-yellow) 50% 75%,var(--google-green) 75%)}
+.t-id h1{font-size:clamp(28px,6cqi,44px);font-weight:800;letter-spacing:-.025em;overflow-wrap:anywhere}
+.t-id .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.t-soc{background:var(--accent-soft);border-color:transparent;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.t-fact{background:var(--google-yellow-soft);border-color:transparent}
+.t-fact .q{font:800 48px/0.6 var(--display);color:var(--google-yellow-hover);display:block;margin-bottom:6px}
+.t-fact p{font:600 15px/1.45 var(--display)}
+.t-about,.t-stack,.t-hob{grid-column:span 2}
+.t-about .bio{font-size:16px;line-height:1.65}
+.t-ph{padding:0;aspect-ratio:1/1;border:0}
+@container prof (min-width:720px){
+  .bento{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .t-portrait{grid-row:span 2;aspect-ratio:auto;min-height:420px}
+  .t-soc,.t-fact{grid-column:span 1}
+}
+@container prof (min-width:1000px){.bento{gap:16px}.tile{padding:22px}.t-portrait{padding:0}}
+html.motion .tile{transition:transform .25s ease,box-shadow .25s}
+html.motion .tile:not(.t-portrait):hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+
+/* ===== B · SPOTLIGHT ===== */
+.sp-hero{position:relative;background:var(--accent);color:var(--on-accent);overflow:hidden;border-radius:0 0 32px 32px}
+.sp-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.2px);background-size:22px 22px}
+.sp-deco i{position:absolute;border-radius:50%;mix-blend-mode:normal}
+.sp-inner{position:relative;display:grid;gap:28px;padding:36px 0 40px}
+.sp-text{display:grid;gap:14px;align-content:center}
+.sp-text .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sp-text h1{font-size:clamp(36px,8cqi,76px);font-weight:800;letter-spacing:-.035em;line-height:1.02;overflow-wrap:anywhere}
+.sp-text .rl{font:600 clamp(17px,2.4cqi,22px) var(--display);opacity:.95}
+.sp-text .degree{color:inherit;opacity:.9}
+.sp-text .degree svg{color:inherit}
+.sp-hero .lead-badge{background:var(--paper);color:var(--ink)}
+.sp-hero .team-chip{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:inherit}
+.sp-hero .team-chip .dot{background:currentColor}
+.sp-hero .soc{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:inherit}
+.sp-hero .soc:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.sp-portrait{position:relative;justify-self:center;width:min(78%,340px);aspect-ratio:4/5}
+.sp-portrait .ava{position:absolute;inset:0;border-radius:28px;border:6px solid var(--paper);box-shadow:12px 12px 0 var(--google-yellow),-12px -12px 0 var(--google-green);--ini:96px;background:var(--surface-elevated)}
+.sp-y .sp-portrait .ava{box-shadow:12px 12px 0 var(--google-blue),-12px -12px 0 var(--google-red)}
+html.motion .sp-portrait .ava{transform:rotate(-2.5deg);transition:transform .4s ease}
+html.motion .sp-portrait:hover .ava{transform:rotate(0)}
+.sp-body{display:grid;gap:20px;padding-top:36px}
+.sp-main{display:grid;gap:20px;align-content:start}
+.sp-main .bio{font:500 clamp(18px,2.4cqi,22px)/1.55 var(--display);color:var(--text-primary)}
+.sp-side{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:20px;display:grid;gap:22px;align-content:start}
+.sp-gal{padding-top:36px}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(72%,280px);gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.strip>*{scroll-snap-align:start;border-radius:20px;aspect-ratio:4/3}
+@container prof (min-width:760px){
+  .sp-inner{grid-template-columns:1.3fr 1fr;padding:56px 0 64px}
+  .sp-portrait{justify-self:end;width:100%;max-width:360px}
+  .sp-body{grid-template-columns:1.5fr 1fr;gap:32px}
+  .strip{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible}
+}
+
+/* ===== C · STORY SCROLL ===== */
+.st{display:grid;gap:24px;padding-top:12px}
+.st-card{background:var(--surface);border:1px solid var(--border);border-radius:28px;overflow:hidden}
+.st-card .ph-wrap{position:relative;aspect-ratio:4/4}
+.st-card .ph-wrap .ava{position:absolute;inset:0;--ini:96px}
+.st-card .ph-wrap::after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--accent);z-index:2}
+.st-card .info{padding:18px;display:grid;gap:10px}
+.st-card h1{font-size:clamp(26px,4cqi,34px);font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.st-toc{display:none;border-top:1px solid var(--border);padding:12px 10px}
+.st-toc button{display:flex;width:100%;gap:12px;align-items:center;border:0;background:none;padding:8px;border-radius:12px;cursor:pointer;font:500 14px var(--body);color:var(--text-secondary);text-align:left}
+.st-toc button:hover{background:var(--background);color:var(--text-primary)}
+.st-toc button span{font:700 11px var(--display);color:var(--accent-ink);width:22px}
+.in-drawer .st-mnav{top:0}
+.st-mnav{position:sticky;top:60px;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 0;background:var(--background);scrollbar-width:none}
+.st-mnav button{flex:none;border:1px solid var(--border);border-radius:999px;background:var(--surface-elevated);padding:6px 12px;font:600 12.5px var(--body);cursor:pointer}
+.st-sec{padding:28px 0;border-bottom:1px solid var(--border-subtle);scroll-margin-top:120px}
+.st-sec:last-child{border-bottom:0}
+.st-num{display:block;font:800 13px var(--display);color:var(--accent-ink);letter-spacing:.08em;margin-bottom:6px}
+.st-sec h2{font-size:clamp(28px,5cqi,44px);font-weight:800;letter-spacing:-.03em;margin-bottom:16px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.st-sec h2 .sample-tag{font-size:11px}
+.st-sec .bio{font:500 clamp(17px,2.2cqi,21px)/1.6 var(--display)}
+.st-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.st-gal>*{aspect-ratio:1/1;border-radius:20px}
+.st-gal>*:first-child:nth-last-child(odd){grid-column:span 2;aspect-ratio:2/1}
+@container prof (min-width:760px){
+  .st{grid-template-columns:minmax(260px,340px) 1fr;gap:48px;align-items:start}
+  .st-side{position:sticky;top:76px}
+  .in-drawer .st-side{top:16px}
+  .st-toc{display:block}
+  .st-mnav{display:none}
+  .st-sec:first-child{padding-top:8px}
+}
+
+/* ===== D · DRAWER-NATIVE ===== */
+.dd-head{position:relative;height:132px;background:var(--accent);overflow:hidden}
+.dd-head::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.25) 1.2px,transparent 1.2px);background-size:18px 18px}
+.dd-head i{position:absolute;border-radius:50%}
+.dd-ava{width:112px;height:112px;border-radius:50%;border:5px solid var(--background);margin:-56px 0 0 20px;position:relative;z-index:2;--ini:36px;box-shadow:var(--shadow)}
+.dd-id{padding:12px 20px 0;display:grid;gap:10px}
+.dd-id h1{font-size:28px;font-weight:800;letter-spacing:-.02em;overflow-wrap:anywhere}
+.dd-id .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.dd-tabs{position:sticky;top:0;z-index:3;background:var(--background);display:flex;gap:4px;padding:14px 20px 0;border-bottom:1px solid var(--border);margin-top:16px;overflow-x:auto;scrollbar-width:none}
+.dd-tabs button{flex:none;border:0;background:none;padding:10px 12px;font:600 14px var(--body);color:var(--text-secondary);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px;border-radius:8px 8px 0 0}
+.dd-tabs button[aria-selected="true"]{color:var(--text-primary);border-bottom-color:var(--accent)}
+.dd-tabs button .c{font-size:11px;color:var(--text-muted);margin-left:4px}
+.dd-panel{padding:20px;display:grid;gap:18px}
+.dd-panel .bio{font-size:16px;line-height:1.65}
+.dd-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.dd-gal>*{aspect-ratio:1/1;border-radius:18px}
+
+/* ===== E · FLIP CARD ===== */
+.fl{display:grid;gap:32px;padding-top:24px}
+.fl-stage{display:grid;justify-items:center;gap:16px;perspective:1400px}
+.fl-card{position:relative;width:min(320px,100%);aspect-ratio:320/460;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.2,1)}
+html:not(.motion) .fl-card{transition:none}
+@media (prefers-reduced-motion:reduce){.fl-card{transition:none}}
+.fl-card.is-flipped{transform:rotateY(180deg)}
+.fl-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;padding:8px;background:conic-gradient(from 210deg,var(--google-blue),var(--google-red),var(--google-yellow),var(--google-green),var(--google-blue));box-shadow:var(--shadow-lg)}
+.fl-back{transform:rotateY(180deg)}
+.fl-in{height:100%;border-radius:20px;background:var(--surface-elevated);overflow:hidden;display:flex;flex-direction:column}
+.fl-photo{position:relative;flex:1;min-height:0;margin:10px 10px 0;border-radius:14px;overflow:hidden}
+.fl-photo .ava{position:absolute;inset:0;--ini:88px}
+.fl-photo .no{position:absolute;right:10px;top:10px;z-index:2;font:800 12px var(--display);background:var(--paper);color:var(--ink);border-radius:999px;padding:3px 9px}
+.fl-photo .lead-badge{position:absolute;left:10px;top:10px;z-index:2}
+.fl-plate{padding:12px 16px 4px}
+.fl-plate h2{font-size:21px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-plate p{font-size:13px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-statrow{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);margin-top:10px}
+.fl-statrow div{text-align:center;padding:10px 4px}
+.fl-statrow div+div{border-left:1px solid var(--border)}
+.fl-statrow b{display:block;font:800 18px var(--display);color:var(--accent-ink)}
+.fl-statrow span{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.fl-backin{padding:18px;overflow:auto;display:grid;gap:18px;align-content:start}
+.fl-backin .chip{font-size:12px;padding:5px 11px}
+.fl-backin .fact p{font-size:14px}
+.fl-detail{display:grid;gap:20px;align-content:start}
+.fl-detail h1{font-size:clamp(30px,5cqi,46px);font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}
+.fl-detail .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.fl-detail .bio{font-size:16.5px;line-height:1.65}
+.fl-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.fl-gal>*{aspect-ratio:4/3;border-radius:18px}
+.fl-hint{font-size:12.5px;color:var(--text-muted)}
+@container prof (min-width:760px){
+  .fl{grid-template-columns:360px 1fr;gap:48px;align-items:start}
+  .fl-stage{position:sticky;top:76px}
+  .in-drawer .fl-stage{top:16px}
+}
+
+/* ===== F · POLAROID ===== */
+.po{display:grid;gap:28px;padding-top:24px}
+.po-collage{display:flex;gap:18px;overflow-x:auto;padding:20px 8px 28px;scroll-snap-type:x mandatory}
+.pol{flex:0 0 min(68%,260px);scroll-snap-align:center;background:var(--paper);padding:10px 10px 0;border-radius:6px;box-shadow:var(--shadow-lg);rotate:var(--r,0deg);transition:rotate .3s ease,scale .3s ease}
+html.dark .pol{background:var(--surface-elevated)}
+.pol .shot{position:relative;aspect-ratio:1/1;border-radius:3px;overflow:hidden}
+.pol .shot .ava{position:absolute;inset:0;--ini:80px}
+.pol .shot .ph{position:absolute;inset:0;min-height:0}
+.pol .shot .ph figcaption{display:none}
+.pol .cap{font:italic 600 14px/1.3 var(--display);color:var(--ink);padding:10px 4px 14px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.dark .pol .cap{color:var(--text-primary)}
+.pol .tape{position:absolute;top:-10px;left:50%;width:74px;height:22px;translate:-50% 0;rotate:-3deg;background:color-mix(in srgb,var(--accent) 45%,transparent);z-index:3}
+.pol{position:relative}
+html.motion .pol:hover{rotate:0deg;scale:1.04;z-index:10}
+.po-text{display:grid;gap:18px;align-content:start}
+.po-text h1{font-size:clamp(32px,6cqi,56px);font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}
+.po-text h1 .u{background:linear-gradient(transparent 62%,var(--accent-soft) 62%)}
+.po-text .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.po-text .bio{font-size:16.5px;line-height:1.7}
+.sticky-note{background:var(--google-yellow-soft);border-radius:4px 4px 24px 4px;padding:18px 20px;rotate:-1.2deg;box-shadow:var(--shadow);position:relative}
+.sticky-note .fh{font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--text-secondary);margin-bottom:6px;display:flex;gap:8px;align-items:center}
+.sticky-note p{font:italic 600 17px/1.45 var(--display)}
+.po-two{display:grid;gap:20px}
+@container prof (min-width:820px){
+  .po{grid-template-columns:1.05fr 1fr;gap:48px;align-items:start}
+  .po-collage{display:block;position:relative;height:560px;overflow:visible;padding:0}
+  .pol{position:absolute;width:52%}
+  .pol:nth-child(1){left:6%;top:56px;z-index:6;width:58%}
+  .pol:nth-child(2){right:0;top:0;z-index:3;width:44%}
+  .pol:nth-child(3){left:0;bottom:0;z-index:5;width:40%}
+  .pol:nth-child(4){right:4%;bottom:16px;z-index:2;width:44%}
+  .pol:nth-child(5){display:none}
+  .po-two{grid-template-columns:1fr 1fr}
+}
+
+/* ===== Scorecard dialog ===== */
+dialog.score{border:1px solid var(--border);border-radius:24px;padding:0;background:var(--surface-elevated);color:var(--text-primary);width:min(820px,calc(100vw - 32px));box-shadow:var(--shadow-lg)}
+dialog.score::backdrop{background:rgba(32,33,36,.5)}
+.sc-head{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--border)}
+.sc-head h2{font-size:18px;margin-right:auto}
+.sc-body{padding:12px 20px 20px;overflow:auto;max-height:70vh}
+.sc-body table{width:100%;border-collapse:collapse;font-size:13.5px}
+.sc-body th,.sc-body td{padding:8px 6px;text-align:center;border-bottom:1px solid var(--border-subtle)}
+.sc-body th:first-child,.sc-body td:first-child{text-align:left}
+.sc-body select{border:1px solid var(--border);background:var(--background);color:var(--text-primary);border-radius:10px;padding:4px 6px;font:500 13px var(--body)}
+.sc-body tfoot td{font:800 16px var(--display);border-bottom:0;padding-top:14px}
+.sc-body tfoot td.win{color:var(--google-green-hover)}
+html.dark .sc-body tfoot td.win{color:var(--google-green)}
+.sc-foot{display:flex;gap:10px;justify-content:flex-end;padding:0 20px 18px;flex-wrap:wrap}
+.sc-note{font-size:12.5px;color:var(--text-secondary);margin:6px 0 10px}
+</style>
+</head>
+<body>
+
+<header class="chrome" id="chrome">
+  <div class="crow">
+    <div class="brand">
+      <span class="brand-dots" aria-hidden="true"><i style="background:var(--google-blue)"></i><i style="background:var(--google-red)"></i><i style="background:var(--google-yellow)"></i><i style="background:var(--google-green)"></i></span>
+      <b>Team Profile Mockups</b><small>GDG on Campus Passau · review aid</small>
+    </div>
+    <div class="grp"><span class="ctl-label">Screen</span><div class="seg" id="viewSeg" role="group" aria-label="Screen"></div></div>
+    <div class="grp"><span class="ctl-label">Viewport</span><div class="seg" id="vpSeg" role="group" aria-label="Viewport width"></div></div>
+    <button class="pill-btn" id="scoreBtn" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Scorecard</button>
+    <button class="iconbtn" id="themeBtn" type="button" aria-label="Toggle dark mode"></button>
+  </div>
+  <div class="crow">
+    <div class="grp"><span class="ctl-label">Design</span><div class="seg" id="designSeg" role="group" aria-label="Profile design"></div></div>
+    <div class="grp"><span class="ctl-label">Container</span><div class="seg" id="contSeg" role="group" aria-label="Profile container"></div></div>
+    <div class="grp"><span class="ctl-label">Member</span><select class="sel" id="memberSel" aria-label="Sample member"></select></div>
+    <details class="opts" id="opts">
+      <summary class="pill-btn"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Micro-elements</summary>
+      <div class="opts-panel" id="optsPanel"></div>
+    </details>
+  </div>
+</header>
+
+<main class="bench">
+  <section class="note" id="note" aria-live="polite"></section>
+  <div class="frame" id="frame">
+    <div class="fbar" id="fbar"><span class="tl" aria-hidden="true"><i></i><i></i><i></i></span><span class="url" id="url"></span><span class="w" id="wlabel"></span></div>
+    <div class="vwrap" id="vwrap"><div class="screen" id="screen"></div></div>
+  </div>
+</main>
+
+<dialog class="score" id="scoreDlg" aria-labelledby="scTitle">
+  <div class="sc-head"><h2 id="scTitle">Scoring matrix (1–5)</h2><button class="iconbtn" type="button" data-act="close-score" aria-label="Close scorecard"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+  <div class="sc-body" id="scBody"></div>
+  <div class="sc-foot"><button class="btn" type="button" data-act="reset-score">Reset scores</button><button class="btn primary" type="button" data-act="close-score">Done</button></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ---------------------------------------------------------------
+   DATA — teams + members copied from src/data/team.ts.
+   Fields the repo does not have yet (stack, hobbies, fact, gallery)
+   are SAMPLE values and are labelled "Sample" in the UI.
+---------------------------------------------------------------- */
+const TEAMS = {
+  "executive":     {slug:"executive", name:"Executive Leadership", c:"blue", description:"Overall vision, university liaison, strategic steering, and chapter governance."},
+  "tech":          {slug:"technical-software", name:"Technical & Software Team", c:"blue", description:"Architects of the chapter's digital tools, open-source repositories, workshop curricula, and code review circles."},
+  "events":        {slug:"events-partnerships", name:"Events & Partnerships Team", c:"red", description:"Driving flagship hackathons, tech trips to Google Munich, guest keynotes, and sponsor relations."},
+  "marketing":     {slug:"social-media-marketing", name:"Social Media & Marketing Team", c:"yellow", description:"Storytellers, visual designers, and content strategists building campus awareness and brand presence."},
+  "community-law": {slug:"community-law-operations", name:"Community, Law & Operations Team", c:"green", description:"Bridging technical execution with GDPR compliance, chapter bylaws, diversity initiatives, and member rapport."},
+};
+const TEAM_ORDER = ["executive","tech","events","marketing","community-law"];
+const U = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=800&q=80`;
+const MEMBERS = [
+  {id:"lead-1",name:"Serhat Kumaş",role:"GDG on Campus Lead",isLead:true,teamId:"executive",major:"M.Sc. Computer Science",bio:"Passionate about empowering students to build real products. Bridging university research with modern developer ecosystems.",photoUrl:U("1534528741775-53994a69daeb"),socials:{linkedin:"https://www.linkedin.com/in/serhatkumas/",instagram:"https://www.instagram.com/serhatkumas/",github:"https://github.com/serhatkumas"}},
+  {id:"vice-lead-1",name:"Elena Weber",role:"GDG Vice Lead & Operations",isLead:true,teamId:"executive",major:"M.Sc. AI Engineering",bio:"Focused on interdisciplinary team orchestration, applied machine learning projects, and scaling campus-wide student engagement.",photoUrl:U("1573496359142-b8d87734a5a2"),socials:{linkedin:"https://www.linkedin.com/in/elena-weber-passau/",instagram:"https://www.instagram.com/elena_weber/",github:"https://github.com/elenaweber"}},
+  {id:"tech-lead",name:"Maximilian Brunner",role:"Technical Lead",isLead:true,teamId:"tech",major:"M.Sc. Computer Science",bio:"Cloud & distributed systems enthusiast. Leads developer workshops, code review circles, and chapter internal infrastructure.",photoUrl:U("1507003211169-0a1dd7228f2d"),socials:{linkedin:"https://www.linkedin.com/in/maximilian-brunner/",instagram:"https://www.instagram.com/max.brunner/",github:"https://github.com/maxbrunner-tech"}},
+  {id:"tech-member-1",name:"Sophia Lindner",role:"Full-Stack Developer",isLead:false,teamId:"tech",major:"B.Sc. Internet Computing",bio:"Next.js, TypeScript, and UI engineering builder. Passionate about creating seamless user experiences for chapter web tools.",photoUrl:U("1517841905240-472988babdf9"),socials:{linkedin:"https://www.linkedin.com/in/sophia-lindner/",instagram:"https://www.instagram.com/sophia.codes/",github:"https://github.com/sophialindner"}},
+  {id:"tech-member-2",name:"Lukas Wagner",role:"AI & ML Specialist",isLead:false,teamId:"tech",major:"M.Sc. AI Engineering",bio:"Researching multimodal LLMs and RAG pipelines. Coordinates the chapter's Gemini API hackathon challenges.",photoUrl:U("1500648767791-00dcc994a43e"),socials:{linkedin:"https://www.linkedin.com/in/lukas-wagner-ai/",instagram:"https://www.instagram.com/lukas.wagner/",github:"https://github.com/lukaswagner"}},
+  {id:"tech-member-3",name:"Felix Bauer",role:"DevOps & Cloud Engineer",isLead:false,teamId:"tech",major:"B.Sc. Computer Science",bio:"Containerization, CI/CD pipelines, and Google Cloud Platform automation. Mentors junior students in Git fundamentals.",photoUrl:U("1492562080023-ab3db95bfbce"),socials:{linkedin:"https://www.linkedin.com/in/felix-bauer-dev/",instagram:"https://www.instagram.com/felix.cloud/",github:"https://github.com/felixbauer"}},
+  {id:"events-lead",name:"Annika Fischer",role:"Events & Partnerships Lead",isLead:true,teamId:"events",major:"B.Sc. Business Administration & Economics",bio:"Orchestrating large-scale student conferences, corporate networking trips to Google Munich, and hackathon sponsorships.",photoUrl:U("1580489944761-15a19d654956"),socials:{linkedin:"https://www.linkedin.com/in/annika-fischer-events/",instagram:"https://www.instagram.com/annika.events/"}},
+  {id:"events-member-1",name:"Tim Schneider",role:"Event Logistics Coordinator",isLead:false,teamId:"events",major:"B.Sc. Computer Science",bio:"Handles venue management in the IM building, live streaming, catering, and interactive hardware setups for workshops.",photoUrl:U("1522075469751-3a6694fb2f61"),socials:{linkedin:"https://www.linkedin.com/in/tim-schneider-passau/",instagram:"https://www.instagram.com/tim.schneider/"}},
+  {id:"events-member-2",name:"Carla Richter",role:"Industry Relations Officer",isLead:false,teamId:"events",major:"M.A. Governance & Public Policy",bio:"Coordinates tech company outreach, CV clinics, and startup founder tech talks across Bavaria and Upper Austria.",photoUrl:U("1567532939604-b6b5b0db2604"),socials:{linkedin:"https://www.linkedin.com/in/carla-richter/",instagram:"https://www.instagram.com/carla.richter/"}},
+  {id:"marketing-lead",name:"Leon Schmidt",role:"Marketing & Brand Lead",isLead:true,teamId:"marketing",major:"B.A. Media and Communication",bio:"Visual brand storyteller. Oversees video production, social reels, typography standards, and newsletter dissemination.",photoUrl:U("1539571696357-5a69c17a67c6"),socials:{linkedin:"https://www.linkedin.com/in/leon-schmidt-media/",instagram:"https://www.instagram.com/leon.creative/"}},
+  {id:"marketing-member-1",name:"Maya Hoffmann",role:"Content Creator & Designer",isLead:false,teamId:"marketing",major:"B.A. Media and Communication",bio:"Passionate about Figma UI designs, event posters, and student spotlight storytelling on Instagram and LinkedIn.",photoUrl:U("1524504388940-b1c1722653e1"),socials:{linkedin:"https://www.linkedin.com/in/maya-hoffmann-design/",instagram:"https://www.instagram.com/maya.creates/"}},
+  {id:"marketing-member-2",name:"Niklas Wolf",role:"Photographer & Video Editor",isLead:false,teamId:"marketing",major:"B.Sc. Internet Computing",bio:"Capturing the raw energy of hackathons, workshop moments, and community vibes along the Inn river.",photoUrl:U("1519085360753-af0119f7cbe7"),socials:{linkedin:"https://www.linkedin.com/in/niklas-wolf-media/",instagram:"https://www.instagram.com/niklas.lens/"}},
+  {id:"community-law-lead",name:"Hannah Becker",role:"Community & Legal Lead",isLead:true,teamId:"community-law",major:"State Exam (Law) / Legal Tech Specialization",bio:"Pioneering the intersection of algorithmic governance, EU AI Act compliance, and university community bylaws.",photoUrl:U("1573497019940-1c28c88b4f3e"),socials:{linkedin:"https://www.linkedin.com/in/hannah-becker-law/",instagram:"https://www.instagram.com/hannah.legaltech/"}},
+  {id:"community-member-1",name:"Jonas Meier",role:"Community Manager",isLead:false,teamId:"community-law",major:"B.Sc. Business Informatics",bio:"Welcomes new members, facilitates WhatsApp subgroups, and organizes bi-weekly Coffee & Tech meetups at the Nikolakloster.",photoUrl:U("1506794778202-cad84cf45f1d"),socials:{linkedin:"https://www.linkedin.com/in/jonas-meier-passau/",instagram:"https://www.instagram.com/jonas.techlife/"}},
+  {id:"community-member-2",name:"Laura Krämer",role:"GDPR & AI Ethics Advisor",isLead:false,teamId:"community-law",major:"LL.B. Legal Tech",bio:"Advises student dev teams on privacy-by-design, data processing agreements, and open-source licensing.",photoUrl:U("1544005313-94ddf0286df2"),socials:{linkedin:"https://www.linkedin.com/in/laura-kraemer-legal/",instagram:"https://www.instagram.com/laura.law.tech/"}},
+  /* ---- Stress-test profiles (plan §4.1). Entirely sample data, not real members. ---- */
+  {id:"test-minimal",test:true,name:"Minimal Test Profile",role:"Member",isLead:false,teamId:"community-law",bio:"Short bio only. No photo, no degree, no hobbies, no gallery, LinkedIn only.",photoUrl:"",socials:{linkedin:"https://www.linkedin.com/"}},
+  {id:"test-long",test:true,name:"Maximiliane-Theresa von Hohenberg-Lichtenstein",role:"Workshop Curriculum Coordinator & Open-Source Mentoring Programme Lead",isLead:true,teamId:"events",major:"M.Sc. Computer Science with Minor in Human-Computer Interaction and Digital Humanities",bio:"This is a deliberately long sample bio used to stress-test every layout. It runs over several sentences so that we can see how line length, wrapping and vertical rhythm behave when a member writes much more than the average.\n\nA second paragraph checks paragraph spacing. It mentions workshops, mentoring circles, hackathon judging, sponsor calls, campus tours, late-night debugging sessions, and the occasional espresso-fuelled planning marathon in the IM building.\n\nA third paragraph makes sure the drawer and the sticky layouts still scroll properly when the content is taller than the viewport.",photoUrl:"",socials:{linkedin:"https://www.linkedin.com/",instagram:"https://www.instagram.com/",github:"https://github.com/"}},
+];
+const EXTRA = {
+  "lead-1":{stack:["Kotlin","Flutter","Firebase","Google Cloud","TypeScript"],hobbies:[["🧗","Bouldering"],["☕","Specialty coffee"],["🎮","Indie games"]],fact:"Has visited every GDG chapter in Bavaria — at least once just for the pizza.",gallery:["Info Day keynote","Team retreat on the Inn","Google Munich trip","Hackathon finals"]},
+  "vice-lead-1":{stack:["Python","PyTorch","Vertex AI","Notion","Figma"],hobbies:[["🚴","Cycling"],["📚","Sci-fi novels"],["🎹","Piano"]],fact:"Runs the chapter on a Notion board with exactly four colours.",gallery:["ML study jam","Orga sprint","Women Techmakers panel"]},
+  "tech-lead":{stack:["Go","Kubernetes","Terraform","GCP","Rust","PostgreSQL"],hobbies:[["⛰️","Hiking the Bavarian Forest"],["♟️","Chess"],["🍳","Cooking"]],fact:"Once fixed a production bug from the train between Passau and Regensburg.",gallery:["Code review circle","Cloud workshop","DevFest stage","Infra whiteboard"]},
+  "tech-member-1":{stack:["Next.js","TypeScript","React","Tailwind CSS","Figma"],hobbies:[["🎨","Illustration"],["🏊","Swimming"],["🎧","Lo-fi playlists"]],fact:"Can name every Tailwind spacing step from memory.",gallery:["UI jam session","Website sprint"]},
+  "tech-member-2":{stack:["Python","Gemini API","LangChain","JAX","Docker"],hobbies:[["🎲","Board games"],["🏃","Running"],["📷","Film photography"]],fact:"Built a RAG bot that answers questions about the Mensa menu.",gallery:["Gemini hackathon","Poster session","Late-night debugging"]},
+  "tech-member-3":{stack:["Docker","GitHub Actions","GCP","Bash","Terraform"],hobbies:[["🚵","Mountain biking"],["🎸","Guitar"]],fact:"His CI pipeline has a 100-day green streak.",gallery:["Git fundamentals workshop","Server room tour"]},
+  "events-lead":{stack:["Notion","Google Sheets","Canva","Looker Studio"],hobbies:[["✈️","Travel"],["🎤","Public speaking"],["🧘","Yoga"]],fact:"Booked a coach to Google Munich in under four minutes.",gallery:["Google Munich trip","Sponsor dinner","Hackathon opening","Networking night"]},
+  "events-member-1":{stack:["OBS Studio","Raspberry Pi","Arduino","Google Workspace"],hobbies:[["🔧","Electronics tinkering"],["⚽","Football"]],fact:"Knows every power outlet in the IM building.",gallery:["Livestream desk","Workshop setup"]},
+  "events-member-2":{stack:["Notion","Google Slides","HubSpot"],hobbies:[["🎻","Violin"],["🌍","Languages"],["🍝","Cooking for friends"]],fact:"Speaks four languages, including fluent Bavarian.",gallery:["CV clinic","Founder talk"]},
+  "marketing-lead":{stack:["Premiere Pro","After Effects","Figma","Canva"],hobbies:[["🎬","Short films"],["🛹","Skateboarding"],["💿","Vinyl"]],fact:"Every chapter reel is cut to exactly 30 seconds.",gallery:["Reel shoot","Brand workshop","Event aftermovie"]},
+  "marketing-member-1":{stack:["Figma","Illustrator","Canva","Notion"],hobbies:[["✏️","Sketching"],["🪴","Plants"],["📱","Instagram stories"]],fact:"Designed the chapter sticker that lives on half the campus laptops.",gallery:["Poster wall","Sticker drop","Design critique"]},
+  "marketing-member-2":{stack:["Lightroom","DaVinci Resolve","Sony Alpha"],hobbies:[["📷","Street photography"],["🛶","Kayaking on the Inn"],["☕","Coffee"]],fact:"Has shot over 10,000 photos for the chapter.",gallery:["Golden hour on the Inn","Hackathon night","Workshop candid","Group photo"]},
+  "community-law-lead":{stack:["Legal-tech tooling","Notion","Python (basics)"],hobbies:[["📖","Crime novels"],["🎾","Tennis"],["🗣️","Debating"]],fact:"Can summarise the EU AI Act in a single post.",gallery:["AI & Law panel","Bylaws workshop"]},
+  "community-member-1":{stack:["WhatsApp Communities","Discord","Google Forms","Notion"],hobbies:[["☕","Coffee & Tech host"],["🎳","Bowling"],["👾","Retro games"]],fact:"Remembers the name of every new member.",gallery:["Coffee & Tech meetup","Welcome evening","Board game night"]},
+  "community-member-2":{stack:["GDPR tooling","OSS licences","Notion"],hobbies:[["🧩","Puzzles"],["🏔️","Skiing"]],fact:"Wrote the chapter privacy notice in plain language.",gallery:["Privacy-by-design talk"]},
+  "test-minimal":{stack:[],hobbies:[],fact:"",gallery:[]},
+  "test-long":{stack:["TypeScript","Next.js","React","Python","Go","Kubernetes","Terraform","Firebase","Flutter","Kotlin","PostgreSQL","GraphQL","Figma","Gemini API"],hobbies:[["🎻","Violin"],["🧗","Bouldering"],["📚","Reading very long fantasy series"],["🏊","Swimming"],["♟️","Chess"],["🍳","Cooking"]],fact:"This is a long sample fun fact that wraps across several lines to check that quote blocks, sticky notes and the back of the trading card can all handle more text than usual without breaking.",gallery:["Very long sample caption to check truncation of figure captions","Workshop","Hackathon","Retreat"]},
+};
+
+const DESIGNS = {
+  A:{name:"Bento Profile",c:"blue",idea:"Google-style bento grid: big portrait tile, bio tile, tech-stack tile, hobby tile, photo tiles, social tile.",strength:"Very on-brand, scannable, handles missing sections by reflowing.",risk:"Many tiles can look busy."},
+  B:{name:"Spotlight Hero",c:"red",idea:"Full-width band tinted with the team accent, large portrait, name/role overlay, details below.",strength:"Strong first impression, simple.",risk:"Needs good portrait photos."},
+  C:{name:"Story Scroll",c:"yellow",idea:"Sticky portrait on the left; sections (About → Stack → Hobbies → Gallery) scroll on the right.",strength:"Feels editorial, great on desktop.",risk:"Sticky layouts need careful mobile fallback."},
+  D:{name:"Slide-over Drawer",c:"green",idea:"Click card → profile slides in from the right (Next.js intercepting route) with a deep-link fallback page.",strength:"Keeps context on the team grid, fast.",risk:"More routing complexity, a11y focus-trap work."},
+  E:{name:"Flip / Trading Card",c:"blue",idea:"Card flips to reveal stack + hobbies, then the full profile.",strength:"Playful, memorable.",risk:"Gimmicky; motion/a11y cost; poor for long bios."},
+  F:{name:"Polaroid Gallery Focus",c:"red",idea:"Profile led by a collage of tilted photos with captions, text beside.",strength:"Shows personality via photos.",risk:"Depends on 3–4 good photos per person."},
+};
+const CRITERIA = [["Brand fit (Google look)",3],["Works with missing data",3],["Mobile quality",3],["Accessibility effort",2],["Performance (CLS, image weight)",2],["Implementation / maintenance cost",2],["“Wow” / personality",1]];
+const VIEWPORTS = {mobile:[360,"Mobile",'<rect x="7" y="2" width="10" height="20" rx="2"/>'],tablet:[768,"Tablet",'<rect x="4" y="2" width="16" height="20" rx="2"/>'],desktop:[1280,"Desktop",'<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>']};
+const COLORS = ["blue","red","yellow","green"];
+
+/* ---------- icons ---------- */
+const sv = (p,c="i") => `<svg class="${c}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+const I = {
+  grad:sv('<path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/>'),
+  right:sv('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+  left:sv('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
+  x:sv('<path d="M6 6l12 12M18 6 6 18"/>'),
+  ext:sv('<path d="M14 4h6v6M20 4l-9 9M19 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h5"/>'),
+  sun:sv('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  moon:sv('<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>'),
+  flip:sv('<path d="M3 12a9 9 0 0 1 15.5-6.3L21 8M21 3v5h-5M21 12a9 9 0 0 1-15.5 6.3L3 16M3 21v-5h5"/>'),
+  camera:sv('<path d="M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1z"/><circle cx="12" cy="13" r="4"/>'),
+  users:sv('<circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M16 4a4 4 0 0 1 0 8M22 21c0-3-2-5-4-5.5"/>'),
+  code:sv('<path d="M8 6 2 12l6 6M16 6l6 6-6 6"/>'),
+  mic:sv('<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/>'),
+  star:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7.1L12 17.3 5.8 21l1.6-7.1L2 9.2l7.1-.6z"/></svg>',
+  spark:sv('<path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/>'),
+  menu:sv('<path d="M4 7h16M4 12h16M4 17h16"/>'),
+  link:sv('<path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/>'),
+};
+const SOC = [
+  ["linkedin","LinkedIn",'<svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>'],
+  ["instagram","Instagram",'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>'],
+  ["github","GitHub",'<svg class="b" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3"/></svg>'],
+];
+
+/* ---------- state (per-viewer convenience only) ---------- */
+const reduceMQ = matchMedia("(prefers-reduced-motion: reduce)");
+const DEFAULTS = {view:"team",design:"A",container:"page",memberId:"lead-1",vp:"desktop",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light",
+  chips:"cycle",hobbies:"pills",social:"icon",motion:true,photos:"real",card:"classic",sampleTags:true,showTests:false,filter:"all"};
+let state = {...DEFAULTS};
+try{ Object.assign(state, JSON.parse(localStorage.getItem("gdg-profile-mock-state")||"{}")); }catch(e){}
+/* URL params override, e.g. ?view=profile&design=C&container=drawer&memberId=tech-lead&vp=mobile&theme=dark */
+new URLSearchParams(location.search).forEach((v,k)=>{ if(k in DEFAULTS) state[k] = typeof DEFAULTS[k]==="boolean" ? v==="true" : v; });
+const save = () => { try{ localStorage.setItem("gdg-profile-mock-state", JSON.stringify(state)); }catch(e){} };
+let drawerOpen = false, drawerAnim = false, drawerTrigger = null, flipped = false, ddTab = "about";
+
+/* ---------- helpers ---------- */
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const byId = id => MEMBERS.find(m=>m.id===id) || MEMBERS[0];
+const X = m => EXTRA[m.id] || {stack:[],hobbies:[],fact:"",gallery:[]};
+const initials = n => { const w=n.split(/[\s-]+/).filter(Boolean); return ((w[0]||"")[0]+(w.length>1?w[w.length-1][0]:"")).toUpperCase(); };
+const listMembers = () => MEMBERS.filter(m=>state.showTests||!m.test);
+const effContainer = () => state.design==="D" ? "drawer" : state.container;
+function accentVars(teamId){
+  const c = TEAMS[teamId].c;
+  return `--accent:var(--google-${c});--accent-hover:var(--google-${c}-hover);--accent-soft:var(--google-${c}-soft);--on-accent:${c==="yellow"?"var(--ink)":"var(--paper)"};--accent-ink:${c==="yellow"?"var(--text-primary)":`var(--google-${c})`}`;
+}
+const tag = sample => sample && state.sampleTags ? `<span class="sample-tag">Sample</span>` : "";
+const secH = (t,sample) => `<h3 class="sec-h">${t}${tag(sample)}</h3>`;
+
+function avatar(m, cls=""){
+  const img = state.photos==="real" && m.photoUrl;
+  return `<div class="ava ${cls}">${img?"":`<span class="sr">${esc(m.name)}</span>`}<span class="ava-init" aria-hidden="true">${esc(initials(m.name))}</span>${img?`<img src="${esc(m.photoUrl)}" alt="Portrait of ${esc(m.name)}" loading="lazy" onerror="this.remove()">`:""}</div>`;
+}
+function socials(m, cls=""){
+  const items = SOC.filter(([k])=>m.socials && m.socials[k]);
+  if(!items.length) return "";
+  return `<div class="socials ${state.social} ${cls}">${items.map(([k,l,ic])=>`<a class="soc" href="${esc(m.socials[k])}" target="_blank" rel="noopener noreferrer" aria-label="${esc(m.name)} on ${l}" data-soc="${l}">${ic}${state.social==="label"?`<span>${l}</span>`:""}</a>`).join("")}</div>`;
+}
+const roleBadge = m => `<span class="role-badge"><i class="dot" aria-hidden="true"></i>${esc(m.role)}</span>`;
+const leadBadge = m => m.isLead ? `<span class="lead-badge">${I.star}Lead</span>` : "";
+const degree = m => m.major ? `<span class="degree">${I.grad}${esc(m.major)}</span>` : "";
+const teamChip = m => `<span class="team-chip"><i class="dot" aria-hidden="true"></i>${esc(TEAMS[m.teamId].name)}</span>`;
+const bioHtml = m => m.bio ? `<div class="bio">${m.bio.split(/\n\n/).map(p=>`<p>${esc(p)}</p>`).join("")}</div>` : "";
+function stack(m){
+  const s=X(m).stack; if(!s.length) return "";
+  return `<ul class="chips">${s.map((t,i)=>{const c=state.chips==="cycle"?COLORS[i%4]:null;
+    return `<li class="chip" style="${c?`--c:var(--google-${c});--c-soft:var(--google-${c}-soft)`:"--c:var(--accent);--c-soft:var(--accent-soft)"}">${esc(t)}</li>`}).join("")}</ul>`;
+}
+function hobbies(m){
+  const h=X(m).hobbies; if(!h.length) return "";
+  return state.hobbies==="pills"
+    ? `<ul class="hob-pills">${h.map(([e,l])=>`<li><span class="em" aria-hidden="true">${e}</span>${esc(l)}</li>`).join("")}</ul>`
+    : `<ul class="hob-list">${h.map(([,l])=>`<li>${esc(l)}</li>`).join("")}</ul>`;
+}
+const fact = m => X(m).fact ? `<div class="fact"><div class="fh">${I.spark} Fun fact ${tag(true)}</div><p>${esc(X(m).fact)}</p></div>` : "";
+function photoTile(i, cap){
+  const c1=COLORS[i%4], c2=COLORS[(i+2)%4], ic=[I.users,I.code,I.mic,I.camera][i%4];
+  return `<figure class="ph" style="--c1:var(--google-${c1});--c2:var(--google-${c2})"><div class="ph-art" role="img" aria-label="Sample photo: ${esc(cap)}">${ic}</div><figcaption>${esc(cap)}</figcaption></figure>`;
+}
+const gallery = (m, cls) => { const g=X(m).gallery.slice(0,4); return g.length ? `<div class="${cls}">${g.map((c,i)=>photoTile(i,c)).join("")}</div>` : ""; };
+const testBanner = m => m.test ? `<div class="test-banner">${I.spark}<span><b>Stress-test profile.</b> Not a real member — all fields are sample data used to check ${m.id==="test-minimal"?"missing photo, degree, hobbies, gallery and socials":"very long names, bios, stacks and captions"}.</span></div>` : "";
+
+/* =================== DESIGNS =================== */
+function dA(m){ // Bento
+  const e=X(m), soc=socials(m);
+  return `<div class="wrap" style="padding-top:8px">${testBanner(m)}<div class="bento">
+    <div class="tile t-portrait" data-reveal>${avatar(m,"fill")}<div class="tp-over">${leadBadge(m)}</div></div>
+    <div class="tile t-id" data-reveal><div class="r">${teamChip(m)}</div><h1>${esc(m.name)}</h1><div class="r">${roleBadge(m)}</div>${degree(m)}</div>
+    ${soc?`<div class="tile t-soc" data-reveal>${secH("Connect")}${soc}</div>`:""}
+    ${e.fact?`<div class="tile t-fact" data-reveal><span class="q" aria-hidden="true">“</span><p>${esc(e.fact)}</p><div style="margin-top:8px">${tag(true)}</div></div>`:""}
+    ${m.bio?`<div class="tile t-about" data-reveal>${secH("About")}${bioHtml(m)}</div>`:""}
+    ${e.stack.length?`<div class="tile t-stack" data-reveal>${secH("Tech stack",1)}${stack(m)}</div>`:""}
+    ${e.hobbies.length?`<div class="tile t-hob" data-reveal>${secH("Hobbies",1)}${hobbies(m)}</div>`:""}
+    ${e.gallery.slice(0,4).map((c,i)=>`<div class="tile t-ph" data-reveal>${photoTile(i,c)}</div>`).join("")}
+  </div></div>`;
+}
+function dB(m){ // Spotlight
+  const e=X(m), y=TEAMS[m.teamId].c==="yellow";
+  const deco = y ? ["blue","red","green"] : ["yellow","green","red"].filter(c=>c!==TEAMS[m.teamId].c).concat(["yellow"]).slice(0,3);
+  return `<section class="sp-hero ${y?"sp-y":""}"><div class="sp-deco" aria-hidden="true">
+      <i style="width:220px;height:220px;right:-60px;top:-80px;background:var(--google-${deco[0]});opacity:.9"></i>
+      <i style="width:120px;height:120px;left:-40px;bottom:-40px;background:var(--google-${deco[1]});opacity:.85"></i>
+      <i style="width:56px;height:56px;left:44%;top:22px;background:var(--google-${deco[2]})"></i></div>
+    <div class="wrap"><div class="sp-inner">
+      <div class="sp-text" data-reveal><div class="r">${leadBadge(m)}${teamChip(m)}</div><h1>${esc(m.name)}</h1><div class="rl">${esc(m.role)}</div>${degree(m)}${socials(m)}</div>
+      <div class="sp-portrait" data-reveal>${avatar(m,"fill")}</div>
+    </div></div></section>
+    <div class="wrap">${testBanner(m)}
+      <div class="sp-body">
+        <div class="sp-main" data-reveal>${m.bio?`<div>${secH("About")}${bioHtml(m)}</div>`:""}${fact(m)}</div>
+        ${(e.stack.length||e.hobbies.length)?`<aside class="sp-side" data-reveal>${e.stack.length?`<div>${secH("Tech stack",1)}${stack(m)}</div>`:""}${e.hobbies.length?`<div>${secH("Hobbies",1)}${hobbies(m)}</div>`:""}</aside>`:""}
+      </div>
+      ${e.gallery.length?`<section class="sp-gal" data-reveal>${secH("Moments",1)}${gallery(m,"strip")}</section>`:""}
+    </div>`;
+}
+function dC(m){ // Story scroll
+  const e=X(m); const secs=[];
+  if(m.bio) secs.push(["about","About",bioHtml(m),0]);
+  if(e.stack.length) secs.push(["stack","Tech stack",stack(m),1]);
+  if(e.hobbies.length) secs.push(["hobbies","Hobbies",hobbies(m),1]);
+  if(e.gallery.length) secs.push(["gallery","Gallery",gallery(m,"st-gal"),1]);
+  if(e.fact) secs.push(["fact","Fun fact",`<div class="fact"><p>${esc(e.fact)}</p></div>`,1]);
+  const num=i=>String(i+1).padStart(2,"0");
+  return `<div class="wrap">${testBanner(m)}<div class="st">
+    <aside class="st-side"><div class="st-card" data-reveal>
+      <div class="ph-wrap">${avatar(m,"fill")}</div>
+      <div class="info">${leadBadge(m)?`<div>${leadBadge(m)}</div>`:""}<h1>${esc(m.name)}</h1><div>${roleBadge(m)}</div>${degree(m)}<div>${teamChip(m)}</div>${socials(m)}</div>
+      ${secs.length?`<nav class="st-toc" aria-label="Profile sections">${secs.map(([id,t],i)=>`<button type="button" data-scroll="st-${id}"><span>${num(i)}</span>${t}</button>`).join("")}</nav>`:""}
+    </div></aside>
+    <div class="st-main">
+      ${secs.length>1?`<nav class="st-mnav" aria-label="Profile sections">${secs.map(([id,t])=>`<button type="button" data-scroll="st-${id}">${t}</button>`).join("")}</nav>`:""}
+      ${secs.map(([id,t,html,s],i)=>`<section class="st-sec" id="st-${id}" data-reveal><span class="st-num">${num(i)} / ${num(secs.length-1)}</span><h2>${t}${tag(s)}</h2>${html}</section>`).join("")}
+    </div></div></div>`;
+}
+function dD(m){ // Drawer-native compact profile with tabs
+  const e=X(m);
+  const tabs=[["about","About",m.bio||e.fact],["stack","Stack",e.stack.length,e.stack.length],["hobbies","Hobbies",e.hobbies.length,e.hobbies.length],["photos","Photos",e.gallery.length,e.gallery.length]].filter(t=>t[2]);
+  if(!tabs.find(t=>t[0]===ddTab)) ddTab = tabs[0]?.[0] || "about";
+  let panel="";
+  if(ddTab==="about") panel = `${bioHtml(m)}${fact(m)}`;
+  if(ddTab==="stack") panel = `${secH("Tech stack",1)}${stack(m)}`;
+  if(ddTab==="hobbies") panel = `${secH("Hobbies",1)}${hobbies(m)}`;
+  if(ddTab==="photos") panel = `${secH("Photos",1)}${gallery(m,"dd-gal")}`;
+  const others=COLORS.filter(c=>c!==TEAMS[m.teamId].c);
+  return `<div class="dd-head" aria-hidden="true"><i style="width:160px;height:160px;right:-40px;top:-70px;background:var(--google-${others[0]})"></i><i style="width:70px;height:70px;right:120px;bottom:-30px;background:var(--google-${others[1]})"></i><i style="width:26px;height:26px;left:55%;top:24px;background:var(--google-${others[2]})"></i></div>
+    <div class="dd-ava ava-wrap">${avatar(m,"fill").replace('class="ava fill"','class="ava fill" style="border-radius:50%"')}</div>
+    <div class="dd-id">${testBanner(m)}<div class="r">${leadBadge(m)}${teamChip(m)}</div><h1 id="dlgTitle">${esc(m.name)}</h1><div class="r">${roleBadge(m)}</div>${degree(m)}${socials(m)}</div>
+    ${tabs.length?`<div class="dd-tabs" role="tablist" aria-label="Profile sections">${tabs.map(([id,t,,n])=>`<button type="button" role="tab" id="tab-${id}" aria-selected="${ddTab===id}" aria-controls="dd-panel" tabindex="${ddTab===id?0:-1}" data-tab="${id}">${t}${n?`<span class="c">${n}</span>`:""}</button>`).join("")}</div>
+    <div class="dd-panel" id="dd-panel" role="tabpanel" aria-labelledby="tab-${ddTab}">${panel}</div>`:""}`;
+}
+function dE(m){ // Flip card
+  const e=X(m), list=MEMBERS.filter(x=>!x.test), no=list.findIndex(x=>x.id===m.id);
+  return `<div class="wrap">${testBanner(m)}<div class="fl">
+    <div class="fl-stage">
+      <div class="fl-card ${flipped?"is-flipped":""}" id="flCard">
+        <div class="fl-face fl-front" aria-hidden="${flipped}"><div class="fl-in">
+          <div class="fl-photo">${avatar(m,"fill")}${leadBadge(m)}<span class="no">${no>=0?`#${String(no+1).padStart(2,"0")}`:"TEST"}</span></div>
+          <div class="fl-plate"><h2>${esc(m.name)}</h2><p>${esc(m.role)}</p></div>
+          <div class="fl-statrow"><div><b>${e.stack.length}</b><span>Stack</span></div><div><b>${e.hobbies.length}</b><span>Hobbies</span></div><div><b>${e.gallery.length}</b><span>Photos</span></div></div>
+        </div></div>
+        <div class="fl-face fl-back" aria-hidden="${!flipped}"><div class="fl-in"><div class="fl-backin">
+          ${e.stack.length?`<div>${secH("Tech stack",1)}${stack(m)}</div>`:""}
+          ${e.hobbies.length?`<div>${secH("Hobbies",1)}${hobbies(m)}</div>`:""}
+          ${fact(m)}
+          ${!e.stack.length&&!e.hobbies.length&&!e.fact?`<p style="color:var(--text-secondary)">Nothing on the back yet — this is how an empty card back looks.</p>`:""}
+        </div></div></div>
+      </div>
+      <button class="btn" type="button" data-act="flip" aria-pressed="${flipped}" aria-controls="flCard">${I.flip}<span>${flipped?"Show front":"Flip card"}</span></button>
+      <span class="fl-hint">Under reduced motion the card swaps faces instantly.</span>
+    </div>
+    <div class="fl-detail" data-reveal>
+      <div class="r">${leadBadge(m)}${teamChip(m)}</div>
+      <h1>${esc(m.name)}</h1>
+      <div class="r">${roleBadge(m)}</div>${degree(m)}${socials(m)}
+      ${m.bio?`<div>${secH("Full profile")}${bioHtml(m)}</div>`:""}
+      ${e.gallery.length?`<div>${secH("Gallery",1)}${gallery(m,"fl-gal")}</div>`:""}
+    </div></div></div>`;
+}
+function dF(m){ // Polaroid
+  const e=X(m), rot=[-4,6,5,-7];
+  const pols=[`<div class="pol" style="--r:${rot[0]}deg"><span class="tape" aria-hidden="true"></span><div class="shot">${avatar(m,"fill")}</div><div class="cap">${esc(m.name.split(" ")[0])}, ${esc(TEAMS[m.teamId].name.split(" ")[0])}</div></div>`]
+    .concat(e.gallery.slice(0,3).map((c,i)=>`<div class="pol" style="--r:${rot[i+1]}deg"><div class="shot">${photoTile(i+1,c)}</div><div class="cap">${esc(c)}</div></div>`));
+  const nameParts=m.name.split(" "), last=nameParts.pop();
+  return `<div class="wrap">${testBanner(m)}<div class="po">
+    <div class="po-collage" data-reveal aria-label="Photo collage">${pols.join("")}</div>
+    <div class="po-text">
+      <div class="r" data-reveal>${leadBadge(m)}${teamChip(m)}${e.gallery.length?tag(true):""}</div>
+      <h1 data-reveal>${esc(nameParts.join(" "))} <span class="u">${esc(last)}</span></h1>
+      <div class="r" data-reveal>${roleBadge(m)}</div>
+      <div data-reveal>${degree(m)}</div>
+      <div data-reveal>${socials(m)}</div>
+      ${m.bio?`<div data-reveal>${bioHtml(m)}</div>`:""}
+      ${e.fact?`<div class="sticky-note" data-reveal><div class="fh">Fun fact ${tag(true)}</div><p>${esc(e.fact)}</p></div>`:""}
+      ${(e.stack.length||e.hobbies.length)?`<div class="po-two" data-reveal>${e.stack.length?`<div>${secH("Tech stack",1)}${stack(m)}</div>`:""}${e.hobbies.length?`<div>${secH("Hobbies",1)}${hobbies(m)}</div>`:""}</div>`:""}
+    </div></div></div>`;
+}
+const RENDER = {A:dA,B:dB,C:dC,D:dD,E:dE,F:dF};
+
+/* =================== SITE SHELL / TEAM PAGE =================== */
+const logo = `<a class="slogo" href="#" data-nolink><img src="../../../../public/images/logo/gdg-passau-clean.png" alt="" onerror="this.remove()"><span>GDG on Campus <span style="color:var(--text-secondary);font-weight:600">Passau</span></span></a>`;
+const siteNav = () => `<nav class="snav" aria-label="Site"><div class="wrap">${logo}<div class="slinks">${["Home","Events","Team","Gallery","Contact"].map(l=>`<a href="#" data-nolink class="${l==="Team"?"on":""}">${l}</a>`).join("")}</div><button class="iconbtn smenu" type="button" data-nolink aria-label="Menu">${I.menu}</button></div></nav>`;
+const siteFoot = () => `<footer class="sfoot"><div class="wrap"><span>© GDG on Campus Passau · mock preview</span><span>Data from <code>src/data/team.ts</code> · extras are sample values</span></div></footer>`;
+
+function memberCard(m, wide){
+  return `<article class="mc ${state.card} ${wide?"wide":""}" style="${accentVars(m.teamId)}" data-reveal>
+    <div class="mc-photo">${avatar(m,"fill")}${leadBadge(m)}<span class="accent-strip" aria-hidden="true"></span></div>
+    <div class="mc-body"><h3><a class="mc-link" href="#/team/${slug(m.name)}" data-open="${m.id}">${esc(m.name)}</a></h3><div>${roleBadge(m)}</div>${degree(m)}${m.bio?`<p class="bio-s">${esc(m.bio.split("\n")[0])}</p>`:""}</div>
+    <div class="mc-foot"><span class="mc-cta" aria-hidden="true">View profile ${I.right}</span>${socials(m)}</div>
+  </article>`;
+}
+function teamPage(){
+  const all = listMembers(), real = MEMBERS.filter(m=>!m.test);
+  const teams = TEAM_ORDER.filter(t=>state.filter==="all"||state.filter===t);
+  return `${siteNav()}
+  <section class="tm-hero"><div class="deco" aria-hidden="true">
+      <i style="width:180px;height:180px;right:-50px;top:-50px;background:var(--google-blue)"></i>
+      <i style="width:80px;height:80px;right:150px;top:110px;background:var(--google-red)"></i>
+      <i style="width:44px;height:44px;right:70px;top:170px;background:var(--google-yellow)"></i>
+      <i style="width:120px;height:120px;right:220px;top:-70px;background:var(--google-green);opacity:.85"></i></div>
+    <div class="wrap" style="position:relative">
+      <span class="eyebrow"><span class="bd"><i style="background:var(--google-blue)"></i><i style="background:var(--google-red)"></i><i style="background:var(--google-yellow)"></i><i style="background:var(--google-green)"></i></span>Our people</span>
+      <h1>Meet the <span class="gtext">team</span> behind the chapter</h1>
+      <p class="lead">Students from computer science, law, media and business who build, teach and host everything GDG on Campus Passau does.</p>
+      <div class="stats"><div class="stat"><b>${real.length}</b><span>Core members</span></div><div class="stat"><b>${TEAM_ORDER.length}</b><span>Teams</span></div><div class="stat"><b>${real.filter(m=>m.isLead).length}</b><span>Leads</span></div></div>
+    </div></section>
+  <div class="tm-filters"><div class="wrap" role="group" aria-label="Filter by team">
+    <button class="fchip" type="button" data-filter="all" aria-pressed="${state.filter==="all"}">All teams</button>
+    ${TEAM_ORDER.map(t=>`<button class="fchip" type="button" data-filter="${t}" aria-pressed="${state.filter===t}"><i style="background:var(--google-${TEAMS[t].c})"></i>${esc(TEAMS[t].name.replace(" Team",""))}</button>`).join("")}
+  </div></div>
+  <div class="wrap">
+    ${teams.map(t=>{const ms=all.filter(m=>m.teamId===t); if(!ms.length) return "";
+      return `<section class="tm-team" style="${accentVars(t)}" aria-labelledby="h-${t}"><header class="tm-th" data-reveal><span class="bar" aria-hidden="true"></span><div><h2 id="h-${t}">${esc(TEAMS[t].name)}</h2><p>${esc(TEAMS[t].description)}</p></div><span class="cnt">${ms.length} ${ms.length===1?"member":"members"}</span></header>
+      <div class="tm-grid ${t==="executive"?"exec":""}">${ms.map(m=>memberCard(m,t==="executive")).join("")}</div></section>`}).join("")}
+  </div>${siteFoot()}`;
+}
+
+/* =================== PROFILE PAGE (full-page container) =================== */
+function profilePage(m){
+  const list=listMembers(), i=Math.max(0,list.findIndex(x=>x.id===m.id));
+  const prev=list[(i-1+list.length)%list.length], next=list[(i+1)%list.length];
+  const navBtn=(p,dir)=>`<button type="button" class="${dir}" data-goto="${p.id}" style="${accentVars(p.teamId)}">${dir==="prev"?I.left:""}<span class="pn-ava ava-wrap">${avatar(p,"fill").replace('class="ava fill"','class="ava fill pn-ava" style="border-radius:50%"')}</span><span style="min-width:0"><small>${dir==="prev"?"Previous":"Next"}</small><span class="n">${esc(p.name)}</span></span>${dir==="next"?I.right:""}</button>`;
+  return `${siteNav()}
+    <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><button type="button" data-act="back">Team</button><span aria-hidden="true">/</span><button type="button" data-act="back" data-filter-to="${m.teamId}">${esc(TEAMS[m.teamId].name)}</button><span aria-hidden="true">/</span><b aria-current="page">${esc(m.name)}</b></nav></div>
+    <article class="prof d-${state.design}" style="${accentVars(m.teamId)}">${RENDER[state.design](m)}</article>
+    <div class="wrap"><nav class="pnav" aria-label="More profiles">${navBtn(prev,"prev")}<button type="button" class="mid" data-act="back">${I.users} Back to team</button>${navBtn(next,"next")}</nav></div>
+    ${siteFoot()}`;
+}
+
+/* =================== DRAWER =================== */
+function drawerHTML(m){
+  const list=listMembers(), i=Math.max(0,list.findIndex(x=>x.id===m.id));
+  const prev=list[(i-1+list.length)%list.length], next=list[(i+1)%list.length];
+  const isD = state.design==="D";
+  return `<div class="backdrop ${drawerAnim?"anim":""}" data-act="close-drawer" aria-hidden="true"></div>
+  <div class="drawer ${drawerAnim?"anim":""}" id="drawer" role="dialog" aria-modal="true" aria-label="Profile of ${esc(m.name)}" style="--dw:${isD?"480px":"920px"}">
+    <div class="dhead">
+      <span class="dt">${I.link}<code>/team/${slug(m.name)}</code></span>
+      <button class="iconbtn" type="button" data-goto="${prev.id}" aria-label="Previous profile: ${esc(prev.name)}">${I.left}</button>
+      <button class="iconbtn" type="button" data-goto="${next.id}" aria-label="Next profile: ${esc(next.name)}">${I.right}</button>
+      ${isD?`<button class="iconbtn" type="button" data-act="copy-link" aria-label="Copy deep link">${I.ext}</button>`:`<button class="pill-btn" type="button" data-act="as-page">${I.ext}<span>Full page</span></button>`}
+      <button class="iconbtn" type="button" data-act="close-drawer" aria-label="Close profile">${I.x}</button>
+    </div>
+    <div class="dbody ${isD||state.design==="B"?"flush":""}"><article class="prof in-drawer d-${state.design}" style="${accentVars(m.teamId)}">${RENDER[state.design](m)}</article></div>
+  </div>`;
+}
+
+/* =================== RENDER =================== */
+let io;
+function render(){
+  const m = byId(state.memberId);
+  const html = document.documentElement;
+  html.classList.toggle("dark", state.theme==="dark");
+  html.classList.toggle("motion", state.motion && !reduceMQ.matches);
+  renderChrome();
+  const screen=$("#screen"), frame=$("#frame");
+  frame.style.width = VIEWPORTS[state.vp][0]+"px";
+  const cont = effContainer();
+  const showDrawer = state.view==="profile" && cont==="drawer";
+  const prevScroll = screen.scrollTop;
+  if(state.view==="team" || showDrawer){
+    screen.innerHTML = teamPage();
+    screen.scrollTop = prevScroll;
+  } else {
+    screen.innerHTML = profilePage(m);
+    screen.scrollTop = 0;
+  }
+  frame.querySelectorAll(".backdrop,.drawer").forEach(n=>n.remove());
+  if(showDrawer){
+    $("#vwrap").insertAdjacentHTML("beforeend", drawerHTML(m));
+    screen.setAttribute("inert","");
+    $("#fbar").setAttribute("inert","");
+  } else { screen.removeAttribute("inert"); $("#fbar").removeAttribute("inert"); }
+  $("#url").textContent = state.view==="profile" ? `gdg-passau · /team/${slug(m.name)}${showDrawer?"  (intercepted → drawer over /team)":""}` : `gdg-passau · /team${state.filter!=="all"?"?team="+TEAMS[state.filter].slug:""}`;
+  requestAnimationFrame(()=>{ $("#wlabel").textContent = `${Math.round(frame.getBoundingClientRect().width)}px`; });
+  setupReveal();
+  if(showDrawer && drawerAnim){ const f=$("#drawer .dhead [data-act='close-drawer']"); f && f.focus(); }
+  drawerAnim=false;
+  save();
+}
+function setupReveal(){
+  io && io.disconnect();
+  const els=document.querySelectorAll("#frame [data-reveal]");
+  if(!document.documentElement.classList.contains("motion")){ els.forEach(e=>e.classList.add("in")); return; }
+  io = new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target);} }),{threshold:.08});
+  els.forEach(e=>io.observe(e));
+}
+function seg(el, items, current, attr){
+  el.innerHTML = items.map(([v,label,extra,disabled])=>`<button type="button" data-${attr}="${v}" aria-pressed="${v===current}" ${disabled?"disabled":""}>${extra||""}${label}</button>`).join("");
+}
+function renderChrome(){
+  seg($("#viewSeg"),[["team","Team page"],["profile","Profile"]],state.view,"view");
+  seg($("#vpSeg"),Object.entries(VIEWPORTS).map(([k,[w,l,p]])=>[k,`${l} <span style="color:var(--text-muted);font-size:11px">${w}</span>`,sv(p)]),state.vp,"vp");
+  seg($("#designSeg"),Object.entries(DESIGNS).map(([k,d])=>[k,d.name,`<span class="lt ${d.c==="yellow"?"y":""}" style="background:var(--google-${d.c})">${k}</span>`]),state.design,"design");
+  seg($("#contSeg"),[["page","Full page",""],["drawer","Drawer",""]].map(x=>[...x,state.design==="D"&&x[0]==="page"]),effContainer(),"cont");
+  $("#themeBtn").innerHTML = state.theme==="dark"?I.sun:I.moon;
+  const sel=$("#memberSel");
+  sel.innerHTML = TEAM_ORDER.map(t=>`<optgroup label="${esc(TEAMS[t].name)}">${MEMBERS.filter(m=>!m.test&&m.teamId===t).map(m=>`<option value="${m.id}">${esc(m.name)} — ${esc(m.role)}${m.socials.github?"":" · no GitHub"}</option>`).join("")}</optgroup>`).join("")
+    + `<optgroup label="Stress tests (sample)">${MEMBERS.filter(m=>m.test).map(m=>`<option value="${m.id}">${m.id==="test-minimal"?"Minimal — no photo/gallery/hobbies":"Long text — stress test"}</option>`).join("")}</optgroup>`;
+  sel.value = state.memberId;
+  const d=DESIGNS[state.design], cont=effContainer();
+  $("#note").innerHTML = state.view==="team"
+    ? `<span class="nl" style="background:var(--google-blue)">${I.users.replace('class="i"','class="i" style="width:22px;height:22px"')}</span><h2>Team page — entry point for every profile design</h2><p>Hero, sticky team filter, cards grouped by team (Executive cards are wider). Each card has photo + initials fallback, name, role badge, study program, short bio and only the socials the member actually has. Click any card to open the profile using <b>Design ${state.design} · ${cont==="drawer"?"Drawer":"Full page"}</b>.</p><div class="kv"><span><b>Card style:</b> ${state.card==="classic"?"Classic":"Photo overlay"} (switch in Micro-elements)</span><span><b>Card a11y:</b> one stretched “View profile” link; socials sit above it, not nested.</span></div>`
+    : `<span class="nl ${d.c==="yellow"?"y":""}" style="background:var(--google-${d.c})">${state.design}</span><h2>${d.name} <span style="font-weight:500;color:var(--text-secondary)">· ${cont==="drawer"?"Slide-over drawer":"Full page"}${state.design==="D"?" (drawer-only design)":""}</span></h2><p>${d.idea}</p><div class="kv"><span><b>Strength:</b> ${d.strength}</span><span><b>Risk:</b> ${d.risk}</span><span><b>Container:</b> ${cont==="drawer"?"Esc / backdrop / × closes, focus is trapped and returns to the card.":"own URL, shareable, SEO-friendly; prev / next at the bottom."}</span></div>`;
+  $("#optsPanel").innerHTML = [
+    ["Tech-stack chips","chips",[["cycle","4 Google colours"],["accent","Team accent"]]],
+    ["Hobbies","hobbies",[["pills","Icon pills"],["list","Plain list"]]],
+    ["Social buttons","social",[["icon","Icon circles"],["label","Labelled pills"]]],
+    ["Team card style","card",[["classic","Classic"],["overlay","Photo overlay"]]],
+    ["Photos","photos",[["real","Photo URLs"],["fallback","Initials fallback"]]],
+  ].map(([t,k,opts])=>`<div class="row"><span class="ctl-label">${t}</span><div class="seg">${opts.map(([v,l])=>`<button type="button" data-opt="${k}" data-val="${v}" aria-pressed="${state[k]===v}">${l}</button>`).join("")}</div></div>`).join("")
+  + `<div class="row"><span class="ctl-label">Other</span>
+      <label class="chk"><input type="checkbox" data-chk="motion" ${state.motion?"checked":""}> Motion (fade / slide on scroll)${reduceMQ.matches?" — your OS asks for reduced motion, so it stays off":""}</label>
+      <label class="chk"><input type="checkbox" data-chk="sampleTags" ${state.sampleTags?"checked":""}> Show “Sample” labels on placeholder data</label>
+      <label class="chk"><input type="checkbox" data-chk="showTests" ${state.showTests?"checked":""}> Include stress-test profiles in team grid</label></div>`;
+}
+
+/* =================== INTERACTION =================== */
+function openProfile(id, trigger){
+  state.memberId=id; flipped=false; ddTab="about";
+  if(effContainer()==="drawer"){ drawerTrigger = trigger ? trigger.getAttribute("data-open") : null; drawerAnim = !(state.view==="profile"); }
+  state.view="profile"; render();
+}
+function closeDrawer(){
+  state.view="team"; render();
+  if(drawerTrigger){ const t=$(`#screen [data-open="${drawerTrigger}"]`); if(t){ t.focus({preventScroll:false}); } }
+}
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("show"); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.remove("show"),2200); }
+
+document.addEventListener("click", e=>{
+  const t=e.target.closest("button,a,[data-act],input");
+  if(!t) return;
+  const soc=e.target.closest(".soc");
+  if(soc){ e.preventDefault(); toast(`Mock: would open ${soc.dataset.soc} in a new tab`); return; }
+  if(t.matches("[data-nolink]")){ e.preventDefault(); toast("Mock site navigation is not wired up"); return; }
+  const d=t.dataset;
+  if(d.view){ state.view=d.view; if(d.view==="profile"&&effContainer()==="drawer") drawerAnim=true; render(); return; }
+  if(d.vp){ state.vp=d.vp; render(); return; }
+  if(d.design){ state.design=d.design; flipped=false; render(); return; }
+  if(d.cont){ state.container=d.cont; if(state.view==="profile"&&d.cont==="drawer") drawerAnim=true; render(); return; }
+  if(d.opt){ state[d.opt]=d.val; render(); $("#opts").open=true; return; }
+  if(d.filter){ state.filter=d.filter; render(); return; }
+  if(d.open){ e.preventDefault(); openProfile(d.open, t); return; }
+  if(d.goto){ state.memberId=d.goto; flipped=false; ddTab="about"; render(); if(effContainer()==="drawer"){ const b=$(`#drawer [data-goto="${d.goto}"]`); b&&b.focus(); } return; }
+  if(d.scroll){ const s=$("#"+d.scroll); if(s) s.scrollIntoView({behavior:document.documentElement.classList.contains("motion")?"smooth":"auto",block:"start"}); return; }
+  if(d.tab){ ddTab=d.tab; render(); const b=$(`#drawer [data-tab="${d.tab}"]`); b&&b.focus(); return; }
+  switch(d.act){
+    case "back": if(d.filterTo) state.filter=d.filterTo; state.view="team"; render(); $("#screen").scrollTop=0; break;
+    case "close-drawer": closeDrawer(); break;
+    case "as-page": state.container="page"; render(); break;
+    case "copy-link": toast(`Deep link: /team/${slug(byId(state.memberId).name)} (opens the full-page fallback)`); break;
+    case "flip": { flipped=!flipped; const c=$("#flCard"); c.classList.toggle("is-flipped",flipped); t.setAttribute("aria-pressed",flipped); t.querySelector("span").textContent=flipped?"Show front":"Flip card";
+      c.querySelector(".fl-front").setAttribute("aria-hidden",flipped); c.querySelector(".fl-back").setAttribute("aria-hidden",!flipped); break; }
+    case "close-score": $("#scoreDlg").close(); break;
+    case "reset-score": scores={}; saveScores(); renderScores(); break;
+  }
+});
+document.addEventListener("change", e=>{
+  if(e.target.id==="memberSel"){ state.memberId=e.target.value; flipped=false; ddTab="about"; if(state.view==="team"){ state.view="profile"; if(effContainer()==="drawer") drawerAnim=true; } render(); return; }
+  if(e.target.dataset.chk){ state[e.target.dataset.chk]=e.target.checked; render(); $("#opts").open=true; return; }
+  if(e.target.dataset.score){ const [k,c]=e.target.dataset.score.split("|"); scores[k+"|"+c]=+e.target.value; saveScores(); renderScores(); }
+});
+$("#themeBtn").addEventListener("click",()=>{ state.theme=state.theme==="dark"?"light":"dark"; render(); });
+document.addEventListener("keydown", e=>{
+  const dr=$("#drawer");
+  if(dr && e.key==="Escape" && !$("#scoreDlg").open){ e.preventDefault(); closeDrawer(); return; }
+  if(dr && e.key==="Tab"){
+    const f=[...dr.querySelectorAll('a[href],button:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(x=>x.offsetParent!==null);
+    if(!f.length) return;
+    const first=f[0], last=f[f.length-1];
+    if(!dr.contains(document.activeElement)){ e.preventDefault(); first.focus(); return; }
+    if(e.shiftKey && document.activeElement===first){ e.preventDefault(); last.focus(); }
+    else if(!e.shiftKey && document.activeElement===last){ e.preventDefault(); first.focus(); }
+  }
+  if(dr && (e.key==="ArrowRight"||e.key==="ArrowLeft") && e.target.matches("[role=tab]")){
+    const tabs=[...dr.querySelectorAll("[role=tab]")], i=tabs.indexOf(e.target), n=tabs[(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length];
+    ddTab=n.dataset.tab; render(); $(`#drawer [data-tab="${ddTab}"]`).focus();
+  }
+});
+document.addEventListener("click", e=>{ const o=$("#opts"); if(o.open && !o.contains(e.target)) o.open=false; }, true);
+reduceMQ.addEventListener?.("change", render);
+addEventListener("resize", ()=>{ $("#wlabel").textContent=`${Math.round($("#frame").getBoundingClientRect().width)}px`; });
+
+/* =================== SCORECARD =================== */
+let scores={};
+try{ scores=JSON.parse(localStorage.getItem("gdg-profile-mock-scores")||"{}"); }catch(e){}
+const saveScores=()=>{ try{ localStorage.setItem("gdg-profile-mock-scores",JSON.stringify(scores)); }catch(e){} };
+function renderScores(){
+  const keys=Object.keys(DESIGNS);
+  const tot=keys.map(k=>CRITERIA.reduce((s,[c,w])=>s+w*(scores[k+"|"+c]||0),0));
+  const max=Math.max(...tot), maxPossible=CRITERIA.reduce((s,[,w])=>s+w*5,0);
+  $("#scBody").innerHTML = `<p class="sc-note">Weighted scores from plan §5. Stored only in this browser. Max ${maxPossible} points.</p>
+  <table><thead><tr><th>Criterion</th><th>Weight</th>${keys.map(k=>`<th title="${DESIGNS[k].name}">${k}</th>`).join("")}</tr></thead>
+  <tbody>${CRITERIA.map(([c,w])=>`<tr><td>${c}</td><td>×${w}</td>${keys.map(k=>`<td><select aria-label="${DESIGNS[k].name}: ${c}" data-score="${k}|${c}"><option value="0">–</option>${[1,2,3,4,5].map(v=>`<option ${scores[k+"|"+c]===v?"selected":""}>${v}</option>`).join("")}</select></td>`).join("")}</tr>`).join("")}</tbody>
+  <tfoot><tr><td>Total</td><td></td>${tot.map(t=>`<td class="${t&&t===max?"win":""}">${t}</td>`).join("")}</tr></tfoot></table>`;
+}
+$("#scoreBtn").addEventListener("click",()=>{ renderScores(); $("#scoreDlg").showModal(); });
+
+render();
+</script>
+</body>
+</html>
