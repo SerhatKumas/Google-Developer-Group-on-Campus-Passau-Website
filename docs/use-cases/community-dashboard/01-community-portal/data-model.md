@@ -2,11 +2,11 @@
 
 | Record | Keys and fields | Invariant |
 | --- | --- | --- |
-| Account | UUID, opaque shareable membership ID, display name, status (active, suspended, erasure pending), created time | An active chapter account implies PUBLIC_MEMBER. Use UUIDs internally and expose the shareable ID for team assignment. |
+| Account | UUID, opaque shareable membership ID, display name, status (active, suspended, erasure pending), created time | An active community account implies PUBLIC_MEMBER. Use UUIDs internally and expose the shareable ID for team assignment. |
 | ExternalIdentity / Session | Identity has account FK, issuer and subject. Session has account FK, token digest and expiry. | Unique issuer + subject. Credential material stays server-side. Revoke sessions on suspension, erasure and logout. |
 | PolicyRecord | Account FK, purpose, policy version, action, recorded time | Record membership notice acknowledgment. Future optional directory publication needs its own grant and withdrawal history. |
 | Team / TeamAssignment | Team ID and stable slug. Assignment has team FK, account FK and CORE_MEMBER or TEAM_LEAD. | Unique team + account. A partial unique index allows at most one lead per operational team. An account may work in several teams. |
-| ChapterGrant | Account FK, SUPER_ADMIN, grant time | Unique active grant per account. Serialize changes affecting the last active admin. Executive public profiles remain editorial records. |
+| GroupGrant | Account FK, SUPER_ADMIN, grant time | Unique active grant per account. Serialize changes affecting the last active admin. Executive public profiles remain editorial records. |
 | Event | Stable ID and slug, owner team, title, display fields compatible with EventItem, start/end, cutoff, capacity, registration mode, external URL, lifecycle, version | Unique slug. End follows start. Native capacity is a positive integer and cutoff is at or before start. External mode requires a valid HTTPS registration URL. |
 | Registration | Event FK, account FK, state, joined-at, queue sequence, updated-at | Unique event + account, including cancellations. Assign a fresh increasing queue sequence on rejoin. Count only confirmed records against capacity. |
 | GovernanceAudit | Opaque actor/target references, action, scope, time, previous and new grant/status | Record a successful mutation in the same transaction. Restrict reads, apply retention and unlink identifiers when required. Audit links can still be personal data. |

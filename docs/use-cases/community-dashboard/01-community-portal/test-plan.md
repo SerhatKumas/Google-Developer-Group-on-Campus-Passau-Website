@@ -1,6 +1,6 @@
 # Pilot verification plan
 
-Use synthetic accounts in two departments, including an Events lead, core organizer, Marketing lead, two public members and two chapter admins. Freeze the clock around the RSVP cutoff and include a workshop on a Berlin daylight-saving transition. Test through both the browser and the server contract.
+Use synthetic accounts in two departments, including an Events lead, core organizer, Marketing lead, two public members and two group admins. Freeze the clock around the RSVP cutoff and include a workshop on a Berlin daylight-saving transition. Test through both the browser and the server contract.
 
 | Requirements | Exercise | Expected evidence |
 | --- | --- | --- |
