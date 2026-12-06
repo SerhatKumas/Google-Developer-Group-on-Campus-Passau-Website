@@ -5,7 +5,8 @@
 | /events/{slug} | Read time, venue and registration owner, then register | Native sign-in / reserve / booked / waitlisted / closed / cancelled. External events open the labeled provider. Calendar remains available. |
 | /login | Continue with Google | Returning session, provider cancelled, provider unavailable. Retrying preserves a safe event return path. |
 | /dashboard/join | Review notice and confirm community membership | First-time visitor, duplicate submit, outdated notice, accessible error summary. |
-| /dashboard | Signed out: Sign in with Google, learning resources and partner links. Signed in: My events. | New member empty state, confirmed or waitlisted, cancellation and promotion. Leads see links for their assignments. |
+| /dashboard | Open the public portal for Google sign-in, learning resources and partner links | Signed-out visitors can browse the portal. Enrolled members continue to `/dashboard/my-events`. |
+| /dashboard/my-events | Check or cancel a booking | New member empty state, confirmed or waitlisted, cancellation and promotion. Leads see links for their assignments. |
 | /dashboard/events | Prepare a draft or manage a published workshop | Draft preview, publish confirmation, capacity conflict, roster counts, cancelled status. |
 | /dashboard/teams/{team} | View department roster and assign a member | Lookup by shared membership ID, empty roster, stale version. Group admins see lead handover with outgoing and incoming names before confirmation. |
 | /dashboard/account | Update display name, export data or request erasure | Confirmation, recent sign-in, request received, successor required for last group admin. |
@@ -30,7 +31,7 @@ For a confirmed seat, show **Google Calendar** and **Download .ics** inside My e
 
 Place event title, status and primary action above the roster. On desktop, show details alongside the confirmed and waitlisted counts. On a narrow viewport stack these sections and retain visible text labels. In team management, distinguish **Add organizer** from **Replace department lead**. Show which other team assignments the operation preserves where relevant.
 
-Build with Server Components for reads and interactive leaves for forms and confirmations. Reuse the site's language and theme providers, Google color tokens and Berlin date formatter. Pair status colors with text, retain visible focus, announce mutation results, and focus the first invalid field. Omit `/dashboard`, `/dashboard/*` and `/login` from `sitemap.ts` and set `robots: { index: false, follow: false }` for these views. Preserve server authorization regardless of crawler behavior.
+Build with Server Components for reads and interactive leaves for forms and confirmations. Reuse the site's language and theme providers, Google color tokens and Berlin date formatter. Pair status colors with text, retain visible focus, announce mutation results, and focus the first invalid field. Keep the public `/dashboard` portal in the sitemap. Exclude `/login` and `/dashboard/*` and set `robots: { index: false, follow: false }` on login and private views. Check the session and permissions before showing any member data.
 
 Follow the [frontend rules](../../../rules/03-frontend-standards.md). In React 19, avoid synchronous `setState` inside `useEffect`. Use Next.js Script for required scripts and avoid raw `<script>` tags. Use the existing surface tokens and `--google-blue`, `--google-red`, `--google-yellow` and `--google-green` in place of arbitrary hex colors. Add matching keys in `en.ts` and `de.ts`; run `npm run audit:i18n` and `npm run audit:use-cases`.
 

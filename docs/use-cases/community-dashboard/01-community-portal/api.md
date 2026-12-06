@@ -24,9 +24,9 @@ Protected routes use a Supabase SSR-verified identity, an active app account and
 
 Use the existing public GET /api/events envelope and return only public display fields. Private roster, audit and session payloads must never appear in that projection. The auth library owns its redirect, callback and logout routes.
 
-**Example.** A member reserves the last seat with PUT and receives HTTP 200 and `{"success":true,"data":{"status":"confirmed"}}`. After a lost response, retry returns the committed state. At capacity, a new booking returns HTTP 200 with status `waitlisted`. A stale handover returns HTTP 409 and `{"success":false,"error":"Team roster changed. Refresh and retry."}`.
+**Example.** A member reserves the last seat with PUT and receives HTTP 200 and `{"success":true,"data":{"status":"confirmed"}}`. After a lost response, retry returns the committed state. At capacity, a new booking returns HTTP 200 with status `waitlisted`. A stale handover returns HTTP 409 and `{"success":false,"code":"STALE_VERSION","error":"Team roster changed. Refresh and retry."}`.
 
-The optional machine-readable `code` extends the existing string `error` field. Clients that only read `error` keep working. For a stale version, return 409 with `{"success":false,"code":"STALE_VERSION","error":"Team roster changed. Refresh and retry."}`.
+Every error response keeps the human-readable `error` string. Clients may use the optional `code` for specific handling. For example, on `STALE_VERSION` refresh the roster before another handover attempt. When `code` is absent or unfamiliar, display `error`.
 
 **Rate limits.** Count login attempts when starting Google sign-in from `/login`. Use a short-lived network key before authentication and an account key for RSVP PUT/DELETE, export and erasure. Use atomic shared counters with expiry across Vercel functions. Configure per-action limits within the free quota and document pilot values before launch. Apply limits before expensive work or mutations. Return 429 Too Many Requests, a `Retry-After` header and `{"success":false,"code":"RATE_LIMITED","error":"Please try again later."}`. The UI shows the retry time. Keep raw addresses out of logs.
 

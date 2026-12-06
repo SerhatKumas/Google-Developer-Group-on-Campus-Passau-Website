@@ -15,9 +15,9 @@
 - [x] Native workshops run independently of Bevy integration or reporting.
 - [x] V1 uses Vercel Hobby and Supabase Free in Frankfurt (`eu-central-1`), at $0/month pending cloud credits.
 - [ ] Get approval of this revised use case before starting Increment 1.
-- [ ] Technical lead names the service and recovery owners. Plan for a pause after seven days of inactivity. Free Tier excludes automated daily backups and PITR. Schedule an encrypted `pg_dump` in GitHub Actions within the free budget and rehearse restoration with the independent erasure log before public access resumes.
+- [ ] Before collecting real member data, record acceptance from the Tech Lead (backup job, alerts and public encryption key), Vice/Assistant Lead (private key custody and restoration) and Community & Legal Lead (independent erasure log and retention). Exercise failed-job and expired-backup alerts, then rehearse a restore in an isolated EU project with synthetic accounts. Record the Tech Lead’s identity and booking checks and the Community & Legal Lead’s erasure sign-off. Follow the [recovery procedure](./spec.md#free-tier-backup-and-recovery).
 - [ ] Verify login, RSVP, export and erasure rate limits, including `429` responses from separate function instances.
-- [ ] Coordinate `Cancelled` and bilingual event fields with `feat/landing-team-profiles` before changing the shared type.
+- [ ] Before changing `EventItem` in Increment 3, have both dashboard and `feat/landing-team-profiles` maintainers record agreement on `Cancelled`, bilingual `{ en, de }` fields and the fallback for legacy strings. Run the [compatibility checks](./test-plan.md) on the homepage, event cards, filters, API, calendar and detail pages.
 - [ ] Events lead names a new workshop whose seat list the dashboard will own.
 - [ ] Implement the EN/DE notice in `src/app/privacy/page.tsx`. Obtain legal review of Supabase, Google sign-in, cookies, RSVPs, retention, export and erasure before production. Verify `supabase.auth.admin.deleteUser()` cleanup in staging.
 - [ ] At each increment, agree on the acceptance rows, demo a vertical slice, record feedback and revise the plan before expanding scope.
