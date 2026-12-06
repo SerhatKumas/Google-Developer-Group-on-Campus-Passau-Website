@@ -1,36 +1,44 @@
+"use client";
+
 import Image from "next/image";
 import { Partner } from "@/types";
 import { ExternalLink } from "lucide-react";
+import { useLanguage } from "@/i18n/LanguageContext";
+import { fill } from "@/lib/team";
+import { localizePartner } from "@/i18n/localizeData";
 
 interface PartnerCardProps {
   partner: Partner;
 }
 
-export function PartnerCard({ partner }: PartnerCardProps) {
+export function PartnerCard({ partner: sourcePartner }: PartnerCardProps) {
+  const { t } = useLanguage();
+  const partner = localizePartner(sourcePartner, t);
+  const tiers = t.partnersPage.tiers;
   const getTierBadge = () => {
     switch (partner.tier) {
       case "Platinum":
         return (
           <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-blue-50 text-[#4285F4] dark:bg-blue-950/50 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-            Platinum Partner
+            {tiers.Platinum}
           </span>
         );
       case "Gold":
         return (
           <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 dark:bg-amber-950/50 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
-            Gold Sponsor
+            {tiers.Gold}
           </span>
         );
       case "Academic":
         return (
           <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-            Academic Faculty
+            {tiers.Academic}
           </span>
         );
       default:
         return (
           <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-600 dark:bg-neutral-800 dark:text-neutral-400">
-            Campus Initiative
+            {tiers.Community}
           </span>
         );
     }
@@ -44,7 +52,7 @@ export function PartnerCard({ partner }: PartnerCardProps) {
           <div className="relative w-14 h-14 rounded-xl overflow-hidden border border-[#E8EAED] dark:border-[#2D2F34] bg-neutral-50 dark:bg-neutral-800 p-1 flex items-center justify-center shrink-0">
             <Image
               src={partner.logoUrl}
-              alt={`${partner.name} logo`}
+              alt={fill(t.partnersPage.logoAlt, { name: partner.name })}
               fill
               sizes="56px"
               className="object-cover group-hover:scale-105 transition-transform"
@@ -75,7 +83,7 @@ export function PartnerCard({ partner }: PartnerCardProps) {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#4285F4] dark:hover:text-blue-400 transition-colors"
         >
-          <span>Visit Website</span>
+          <span>{t.partnersPage.visitWebsite}</span>
           <ExternalLink className="w-3.5 h-3.5" />
         </a>
       </div>

@@ -1,0 +1,354 @@
+/* Design E (flip / trading card), ported from docs/use-cases/landing-website/mocks. */
+.wrap {
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding-inline: 16px;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0 0 32px 32px;
+  background: var(--google-blue-hover);
+  color: var(--paper);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(color-mix(in srgb, var(--paper) 22%, transparent) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Balloons */
+.deco {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  container-type: inline-size;
+}
+
+.balloon {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: var(--c);
+  opacity: 0.9;
+}
+
+@keyframes drift {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-100cqi - var(--s))); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .balloon {
+    left: 100%;
+    animation: drift var(--t) linear var(--dl) infinite;
+  }
+}
+
+/* Layout */
+.layout {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  padding-block: 32px 48px;
+}
+
+.detail {
+  display: grid;
+  gap: 20px;
+  align-content: start;
+  align-self: center;
+  min-width: 0;
+  text-shadow: 0 1px 10px color-mix(in srgb, var(--ink) 28%, transparent);
+}
+
+.name {
+  font-size: clamp(30px, 5vw, 46px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+
+/* Flip card */
+.stage {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 30px;
+  min-width: 0;
+  perspective: 1400px;
+}
+
+.card {
+  position: relative;
+  width: min(80%, 340px);
+  aspect-ratio: 4 / 5;
+  transform-style: preserve-3d;
+}
+
+.flipped {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition: transform 0.8s cubic-bezier(0.2, 0.75, 0.2, 1);
+  }
+}
+
+@media (min-width: 760px) {
+  .layout {
+    grid-template-columns: min(360px, 42%) minmax(0, 1fr);
+    gap: 40px;
+    padding-top: 56px;
+  }
+
+  .card {
+    width: 100%;
+    max-width: 360px;
+  }
+}
+
+.face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  border: 6px solid var(--paper);
+  border-radius: 28px;
+  background: var(--surface-elevated);
+  color: var(--text-primary);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--ink) 10%, transparent),
+    0 24px 48px color-mix(in srgb, var(--ink) 24%, transparent);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.front {
+  display: flex;
+  flex-direction: column;
+}
+
+.flipped .front {
+  pointer-events: none;
+}
+
+.back {
+  transform: rotateY(180deg);
+}
+
+.backInner {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+  height: 100%;
+  overflow: auto;
+  padding: 18px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  border-radius: 999px;
+  padding: 5px 11px;
+  background: var(--c-soft);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.chip::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--c);
+}
+
+.flipButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.hero :focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 2px;
+}
+
+.hero .face :focus-visible {
+  outline-color: var(--google-blue);
+  outline-offset: -3px;
+}
+
+/* Photos */
+.photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--google-blue-soft);
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.slideOn {
+  z-index: 1;
+  visibility: visible;
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .slide {
+    transition: opacity 0.35s ease, visibility 0.35s;
+  }
+}
+
+.initials {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display), sans-serif;
+  font-size: 96px;
+  font-weight: 800;
+}
+
+.shade {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 2;
+  height: 80px;
+  background: linear-gradient(color-mix(in srgb, var(--ink) 55%, transparent), transparent);
+  pointer-events: none;
+}
+
+.storyBar {
+  position: absolute;
+  inset: 4px 10px auto;
+  z-index: 5;
+  display: flex;
+  gap: 5px;
+}
+
+.segment {
+  flex: 1;
+  height: 24px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.segment > span {
+  display: block;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--d) 35%, var(--paper));
+}
+
+.segment > span > span {
+  display: block;
+  height: 100%;
+  background: var(--d);
+  transform-origin: left;
+}
+
+.cardLead {
+  position: absolute;
+  left: 10px;
+  top: 34px;
+  z-index: 4;
+}
+
+.number {
+  position: absolute;
+  right: 10px;
+  top: 34px;
+  z-index: 4;
+  border-radius: 999px;
+  padding: 3px 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-display), sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+.zone {
+  position: absolute;
+  top: 0;
+  bottom: 56px;
+  z-index: 3;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.zonePrevious {
+  left: 0;
+  width: 35%;
+}
+
+.zoneNext {
+  right: 0;
+  width: 65%;
+}
+
+.caption {
+  position: absolute;
+  left: 12px;
+  bottom: 14px;
+  z-index: 4;
+  max-width: calc(100% - 72px);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  border-radius: 999px;
+  padding: 5px 12px;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.play {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}

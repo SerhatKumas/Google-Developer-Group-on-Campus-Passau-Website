@@ -308,35 +308,38 @@ html.motion .tile{transition:transform .25s ease,box-shadow .25s}
 html.motion .tile:not(.t-portrait):hover{transform:translateY(-3px);box-shadow:var(--shadow)}
 
 /* ===== B · SPOTLIGHT ===== */
-.sp-hero{position:relative;background:var(--accent);color:var(--on-accent);overflow:hidden;border-radius:0 0 32px 32px}
+.sp-hero{position:relative;overflow:hidden;border-radius:0 0 32px 32px;background:var(--google-blue);color:var(--paper)}
 .sp-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.22) 1.2px,transparent 1.2px);background-size:22px 22px}
-.sp-deco i{position:absolute;border-radius:50%;mix-blend-mode:normal}
-.sp-inner{position:relative;display:grid;gap:28px;padding:36px 0 40px}
-.sp-text{display:grid;gap:14px;align-content:center}
+.sp-deco{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sp-deco i{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);border-radius:50%;background:var(--c);opacity:.9}
+html.motion .sp-deco i{left:100%;animation:drift var(--t) linear var(--dl) infinite}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(calc(-100cqi - var(--s)))}}
+@media (prefers-reduced-motion:reduce){html.motion .sp-deco i{left:var(--x);animation:none}}
+.sp-inner{position:relative;display:grid;gap:40px;padding:36px 0 48px}
+.sp-text{display:grid;gap:14px;align-content:center;align-self:center;text-shadow:0 1px 10px rgba(32,33,36,.28)}
 .sp-text .r{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sp-text h1{font-size:clamp(36px,8cqi,76px);font-weight:800;letter-spacing:-.035em;line-height:1.02;overflow-wrap:anywhere}
-.sp-text .rl{font:600 clamp(17px,2.4cqi,22px) var(--display);opacity:.95}
-.sp-text .degree{color:inherit;opacity:.9}
-.sp-text .degree svg{color:inherit}
-.sp-hero .lead-badge{background:var(--paper);color:var(--ink)}
-.sp-hero .team-chip{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.35);color:inherit}
+.sp-text .rl{font:600 clamp(17px,2.4cqi,22px) var(--display)}
+.sp-text .degree,.sp-text .degree svg{color:inherit}
+.sp-hero .lead-badge{background:var(--paper);color:var(--ink);text-shadow:none}
+.sp-hero .team-chip{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.4);color:inherit}
 .sp-hero .team-chip .dot{background:currentColor}
 .sp-hero .soc{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.4);color:inherit}
 .sp-hero .soc:hover{background:var(--paper);color:var(--ink);border-color:var(--paper)}
-.sp-portrait{position:relative;justify-self:center;width:min(78%,340px);aspect-ratio:4/5}
-.sp-portrait .ava{position:absolute;inset:0;border-radius:28px;border:6px solid var(--paper);box-shadow:12px 12px 0 var(--google-yellow),-12px -12px 0 var(--google-green);--ini:96px;background:var(--surface-elevated)}
-.sp-y .sp-portrait .ava{box-shadow:12px 12px 0 var(--google-blue),-12px -12px 0 var(--google-red)}
-html.motion .sp-portrait .ava{transform:rotate(-2.5deg);transition:transform .4s ease}
-html.motion .sp-portrait:hover .ava{transform:rotate(0)}
+.sp-portrait{position:relative;justify-self:center;width:min(80%,340px)}
+.sp-frame::before{content:"";position:absolute;left:0;right:0;top:0;height:76px;background:linear-gradient(rgba(32,33,36,.55),transparent);z-index:2;pointer-events:none}
+.sp-frame .story-bar{left:16px;right:16px;top:12px}
+.sp-frame{position:relative;aspect-ratio:4/5;border-radius:28px;overflow:hidden;border:6px solid var(--paper);box-shadow:12px 12px 0 var(--google-yellow),-12px -12px 0 var(--google-green);background:var(--surface-elevated);--ini:96px;isolation:isolate}
+html.motion .sp-frame{transform:rotate(-2.5deg);transition:transform .4s ease}
+html.motion .sp-portrait:hover .sp-frame{transform:rotate(0)}
 .sp-body{display:grid;gap:20px;padding-top:36px}
 .sp-main{display:grid;gap:20px;align-content:start}
 .sp-main .bio{font:500 clamp(18px,2.4cqi,22px)/1.55 var(--display);color:var(--text-primary)}
 .sp-side{background:var(--surface);border:1px solid var(--border);border-radius:24px;padding:20px;display:grid;gap:22px;align-content:start}
-.sp-gal{padding-top:36px}
 .strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(72%,280px);gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
 .strip>*{scroll-snap-align:start;border-radius:20px;aspect-ratio:4/3}
 @container prof (min-width:760px){
-  .sp-inner{grid-template-columns:1.3fr 1fr;padding:56px 0 64px}
+  .sp-inner{grid-template-columns:1.25fr 1fr;padding:56px 0 48px}
   .sp-portrait{justify-self:end;width:100%;max-width:360px}
   .sp-body{grid-template-columns:1.5fr 1fr;gap:32px}
   .strip{grid-auto-flow:row;grid-template-columns:repeat(4,1fr);overflow:visible}
@@ -393,27 +396,27 @@ html.motion .sp-portrait:hover .ava{transform:rotate(0)}
 .dd-gal>*{aspect-ratio:1/1;border-radius:18px}
 
 /* ===== E · FLIP CARD ===== */
-.fl{display:grid;gap:32px;padding-top:24px}
-.fl-stage{display:grid;justify-items:center;gap:16px;perspective:1400px}
-.fl-card{position:relative;width:min(320px,100%);aspect-ratio:320/460;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.2,1)}
+.fl{position:relative;display:grid;gap:32px;padding:32px 0 48px}
+.fl-hero .fl-in{color:var(--text-primary);text-shadow:none}
+.fl-hero .fl-card .lead-badge{background:var(--google-yellow)}
+.fl-hero .fl-detail{align-self:center;text-shadow:0 1px 10px rgba(32,33,36,.28)}
+.fl-hero .fl-back .fl-in .sec-h{color:var(--text-muted)}
+.fl-hero .fl-detail .sec-h,.fl-hero .fl-detail .degree,.fl-hero .fl-detail .degree svg,.fl-hero .fl-hint{color:var(--paper)}
+.fl-hero .fl-detail .sample-tag{color:var(--paper);border-color:var(--paper)}
+.fl-hero .role-badge{background:var(--paper);color:var(--ink);text-shadow:none}
+.fl-hero .btn{text-shadow:none}
+.fl-stage{display:grid;justify-items:center;gap:30px;perspective:1400px;min-width:0}
+.fl-card{position:relative;width:min(80%,340px);aspect-ratio:4/5;transform-style:preserve-3d;transition:transform .8s cubic-bezier(.2,.75,.2,1)}
 html:not(.motion) .fl-card{transition:none}
 @media (prefers-reduced-motion:reduce){.fl-card{transition:none}}
 .fl-card.is-flipped{transform:rotateY(180deg)}
-.fl-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:26px;padding:8px;background:conic-gradient(from 210deg,var(--google-blue),var(--google-red),var(--google-yellow),var(--google-green),var(--google-blue));box-shadow:var(--shadow-lg)}
+.fl-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:28px;border:6px solid var(--paper);background:var(--surface-elevated);box-shadow:12px 12px 0 var(--google-yellow),-12px -12px 0 var(--google-green);overflow:hidden;isolation:isolate}
 .fl-back{transform:rotateY(180deg)}
-.fl-in{height:100%;border-radius:20px;background:var(--surface-elevated);overflow:hidden;display:flex;flex-direction:column}
-.fl-photo{position:relative;flex:1;min-height:0;margin:10px 10px 0;border-radius:14px;overflow:hidden}
-.fl-photo .ava{position:absolute;inset:0;--ini:88px}
-.fl-photo .no{position:absolute;right:10px;top:10px;z-index:2;font:800 12px var(--display);background:var(--paper);color:var(--ink);border-radius:999px;padding:3px 9px}
-.fl-photo .lead-badge{position:absolute;left:10px;top:10px;z-index:2}
-.fl-plate{padding:12px 16px 4px}
-.fl-plate h2{font-size:21px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fl-plate p{font-size:13px;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fl-statrow{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--border);margin-top:10px}
-.fl-statrow div{text-align:center;padding:10px 4px}
-.fl-statrow div+div{border-left:1px solid var(--border)}
-.fl-statrow b{display:block;font:800 18px var(--display);color:var(--accent-ink)}
-.fl-statrow span{font-size:11px;color:var(--text-muted);text-transform:uppercase;letter-spacing:.06em}
+.fl-in{height:100%;background:var(--surface-elevated);overflow:hidden;display:flex;flex-direction:column}
+.fl-photo{position:relative;flex:1;min-height:0;overflow:hidden;--ini:96px}
+.fl-photo .ava{position:absolute;inset:0}
+.fl-photo .no{position:absolute;right:10px;top:30px;z-index:4;font:800 12px var(--display);pointer-events:none;background:var(--paper);color:var(--ink);border-radius:999px;padding:3px 9px}
+.fl-photo .lead-badge{position:absolute;left:10px;top:30px;z-index:4}
 .fl-backin{padding:18px;overflow:auto;display:grid;gap:18px;align-content:start}
 .fl-backin .chip{font-size:12px;padding:5px 11px}
 .fl-backin .fact p{font-size:14px}
@@ -421,13 +424,10 @@ html:not(.motion) .fl-card{transition:none}
 .fl-detail h1{font-size:clamp(30px,5cqi,46px);font-weight:800;letter-spacing:-.03em;overflow-wrap:anywhere}
 .fl-detail .r{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .fl-detail .bio{font-size:16.5px;line-height:1.65}
-.fl-gal{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.fl-gal>*{aspect-ratio:4/3;border-radius:18px}
 .fl-hint{font-size:12.5px;color:var(--text-muted)}
 @container prof (min-width:760px){
-  .fl{grid-template-columns:360px 1fr;gap:48px;align-items:start}
-  .fl-stage{position:sticky;top:76px}
-  .in-drawer .fl-stage{top:16px}
+  .fl{grid-template-columns:min(360px,calc((100% - 40px)/2.25)) 1fr;gap:40px;align-items:start;padding:56px 0 48px}
+  .fl-card{width:100%;max-width:360px}
 }
 
 /* ===== F · POLAROID ===== */
@@ -464,6 +464,38 @@ html.motion .pol:hover{rotate:0deg;scale:1.04;z-index:10}
   .pol:nth-child(5){display:none}
   .po-two{grid-template-columns:1fr 1fr}
 }
+
+
+/* ===== Photo slideshow (B and E) ===== */
+.slides{position:absolute;inset:0;overflow:hidden;background:var(--accent-soft)}
+.slide{position:absolute;inset:0;visibility:hidden}
+.slide.on{visibility:visible;z-index:1}
+.slide>.ava{position:absolute;inset:0}
+.slide>.ph{position:absolute;inset:0;min-height:0;border-radius:0}
+.slide .ph figcaption{display:none}
+.slide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+html.motion .slides[data-mode="slide"] .slide.moving{visibility:visible;transition:transform .7s cubic-bezier(.65,0,.25,1)}
+html.motion .slides[data-mode="fade"] .slide.on{animation:fadeIn .35s ease}
+.sl-cap{position:absolute;left:12px;right:60px;bottom:12px;z-index:4;display:flex;gap:8px;align-items:center;width:max-content;max-width:calc(100% - 72px);background:color-mix(in srgb,var(--paper) 92%,transparent);color:var(--ink);border-radius:999px;padding:5px 12px;font:600 12px var(--body)}
+.sl-cap .t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-cap .sample-tag{color:var(--ink)}
+.sl-play{position:absolute;right:10px;bottom:10px;z-index:5;width:36px;height:36px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
+.sl-play svg{width:15px;height:15px;fill:currentColor}
+.sl-zone{position:absolute;top:0;bottom:56px;z-index:3;border:0;background:transparent;cursor:pointer;padding:0}
+.sl-zone.prev{left:0;width:35%}
+.sl-zone.next{right:0;width:65%}
+.sl-zone:focus-visible{outline-offset:-4px}
+
+/* Instagram-style story bar in Google colours */
+.story-bar{position:absolute;left:10px;right:10px;top:9px;z-index:5;display:flex;gap:5px}
+.story-bar button{flex:1;height:14px;border:0;background:none;padding:5px 0;cursor:pointer}
+.story-bar span{display:block;height:4px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,var(--d) 35%,var(--paper));box-shadow:0 0 0 1px rgba(32,33,36,.18)}
+.story-bar i{display:block;height:100%;width:100%;background:var(--d);transform-origin:left;transform:scaleX(0)}
+.fl-photo::before{content:"";position:absolute;left:0;right:0;top:0;height:76px;background:linear-gradient(rgba(32,33,36,.55),transparent);z-index:2;pointer-events:none}
+.fl-card.is-flipped .fl-front{pointer-events:none}
+
+/* Micro-element: colour boundary off (B + E) keeps only the white edge */
+html.no-boundary .sp-frame,html.no-boundary .fl-face{box-shadow:var(--shadow-lg)}
 
 /* ===== Scorecard dialog ===== */
 dialog.score{border:1px solid var(--border);border-radius:24px;padding:0;background:var(--surface-elevated);color:var(--text-primary);width:min(820px,calc(100vw - 32px));box-shadow:var(--shadow-lg)}
@@ -579,10 +611,10 @@ const EXTRA = {
 
 const DESIGNS = {
   A:{name:"Bento Profile",c:"blue",idea:"Google-style bento grid: big portrait tile, bio tile, tech-stack tile, hobby tile, photo tiles, social tile.",strength:"Very on-brand, scannable, handles missing sections by reflowing.",risk:"Many tiles can look busy."},
-  B:{name:"Spotlight Hero",c:"red",idea:"Full-width band tinted with the team accent, large portrait, name/role overlay, details below.",strength:"Strong first impression, simple.",risk:"Needs good portrait photos."},
+  B:{name:"Spotlight Hero",c:"red",idea:"Google Blue backdrop with green, yellow and red circles of different sizes drifting right to left; the professional portrait comes first, then slides to 3 more photos every 4 s under an Instagram-style Google-colour timer bar.",strength:"Strong, lively first impression.",risk:"Needs 4 good photos per person; constant motion must be pausable / reduced-motion safe."},
   C:{name:"Story Scroll",c:"yellow",idea:"Sticky portrait on the left; sections (About → Stack → Hobbies → Gallery) scroll on the right.",strength:"Feels editorial, great on desktop.",risk:"Sticky layouts need careful mobile fallback."},
   D:{name:"Slide-over Drawer",c:"green",idea:"Click card → profile slides in from the right (Next.js intercepting route) with a deep-link fallback page.",strength:"Keeps context on the team grid, fast.",risk:"More routing complexity, a11y focus-trap work."},
-  E:{name:"Flip / Trading Card",c:"blue",idea:"Card flips to reveal stack + hobbies, then the full profile.",strength:"Playful, memorable.",risk:"Gimmicky; motion/a11y cost; poor for long bios."},
+  E:{name:"Flip / Trading Card",c:"blue",idea:"Trading card on a Google Blue backdrop with drifting red, yellow and green balloons; Instagram-style Google-colour timer bar over 4 rotating photos; flip for stack + hobbies.",strength:"Playful, memorable, familiar story gesture.",risk:"Motion/a11y cost; poor for long bios; needs 4 photos per person."},
   F:{name:"Polaroid Gallery Focus",c:"red",idea:"Profile led by a collage of tilted photos with captions, text beside.",strength:"Shows personality via photos.",risk:"Depends on 3–4 good photos per person."},
 };
 const CRITERIA = [["Brand fit (Google look)",3],["Works with missing data",3],["Mobile quality",3],["Accessibility effort",2],["Performance (CLS, image weight)",2],["Implementation / maintenance cost",2],["“Wow” / personality",1]];
@@ -618,7 +650,7 @@ const SOC = [
 /* ---------- state (per-viewer convenience only) ---------- */
 const reduceMQ = matchMedia("(prefers-reduced-motion: reduce)");
 const DEFAULTS = {view:"team",design:"A",container:"page",memberId:"lead-1",vp:"desktop",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light",
-  chips:"cycle",hobbies:"pills",social:"icon",motion:true,photos:"real",card:"classic",sampleTags:true,showTests:false,filter:"all"};
+  chips:"cycle",hobbies:"pills",social:"icon",motion:true,photos:"real",card:"classic",boundary:"on",sampleTags:true,showTests:false,filter:"all"};
 let state = {...DEFAULTS};
 try{ Object.assign(state, JSON.parse(localStorage.getItem("gdg-profile-mock-state")||"{}")); }catch(e){}
 /* URL params override, e.g. ?view=profile&design=C&container=drawer&memberId=tech-lead&vp=mobile&theme=dark */
@@ -675,6 +707,85 @@ function photoTile(i, cap){
 const gallery = (m, cls) => { const g=X(m).gallery.slice(0,4); return g.length ? `<div class="${cls}">${g.map((c,i)=>photoTile(i,c)).join("")}</div>` : ""; };
 const testBanner = m => m.test ? `<div class="test-banner">${I.spark}<span><b>Stress-test profile.</b> Not a real member — all fields are sample data used to check ${m.id==="test-minimal"?"missing photo, degree, hobbies, gallery and socials":"very long names, bios, stacks and captions"}.</span></div>` : "";
 
+/* ---------- photo slideshow: 1 professional portrait + 3 sample pictures ---------- */
+const SLIDE_MS = 4000;
+/* scene photos already used in src/data/events.ts + gallery.ts — stand-ins until members send their own */
+const SCENES = ["1515187029135-18ee286d815b","1531482615713-2afd69097998","1528605248644-14dd04022da1","1572021335469-31706a17aaef","1522071820081-009f0129c71c","1517245386807-bb43f82c33c4","1522202176988-66273c2fd55f","1543269865-cbf427effbad","1529156069898-49953e39b3ac","1517048676732-d65bc937f952","1556761175-5973dc0f32e7","1531403009284-440f080d1e12"];
+function slidesFor(m){
+  const list=[{cap:"Professional portrait",sample:false,html:avatar(m,"fill")}];
+  const caps=X(m).gallery; if(!caps.length) return list;
+  const base=MEMBERS.findIndex(x=>x.id===m.id)*3;
+  [caps[0],caps[1]||"Team moment",caps[2]||"Off campus"].forEach((cap,i)=>{
+    const art=photoTile(i+1,cap);
+    const img=state.photos==="real" ? `<img src="${U(SCENES[(base+i)%SCENES.length])}" alt="Sample photo: ${esc(cap)}" onerror="this.remove()">` : "";
+    list.push({cap,sample:true,html:art+img});
+  });
+  return list;
+}
+const show = {key:"",i:0,t:0,paused:null,hold:false,last:0};
+const ICON_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+const ICON_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
+const slidesMarkup = (list,mode) => `<div class="slides" data-slideshow data-mode="${mode}">${list.map((x,i)=>`<div class="slide ${i===0?"on":""}" data-cap="${esc(x.cap)}" data-sample="${x.sample}">${x.html}</div>`).join("")}</div>`;
+const capMarkup = () => `<div class="sl-cap"><span class="t"></span>${tag(true)}</div>`;
+const playMarkup = () => `<button type="button" class="sl-play" data-slide="toggle"></button>`;
+const zones = () => `<button type="button" class="sl-zone prev" data-slide="prev" aria-label="Previous photo"></button><button type="button" class="sl-zone next" data-slide="next" aria-label="Next photo"></button>`;
+const segs = (n,cls,inner) => `<div class="${cls}">${Array.from({length:n},(_,i)=>`<button type="button" data-slide="${i}" style="--d:var(--google-${COLORS[i%4]})" aria-label="Show photo ${i+1} of ${n}">${inner}</button>`).join("")}</div>`;
+const slideRoot = () => document.querySelector("#frame [data-slider]");
+const isPaused = () => show.paused===null ? !document.documentElement.classList.contains("motion") : show.paused;
+function paintSlides(dir){
+  const root=slideRoot(); if(!root) return;
+  const els=[...root.querySelectorAll(".slide")]; if(show.i>=els.length) show.i=0;
+  const cur=els[show.i], old=els.find(e=>e.classList.contains("on"));
+  els.forEach(e=>{ e.classList.remove("moving"); e.style.transform=""; if(e!==cur) e.classList.remove("on"); });
+  cur.classList.add("on");
+  if(dir && old && old!==cur && root.querySelector('[data-mode="slide"]') && document.documentElement.classList.contains("motion")){
+    cur.style.transform=`translateX(${dir*100}%)`; old.style.transform="translateX(0)"; void cur.offsetWidth;
+    cur.classList.add("moving"); old.classList.add("moving");
+    cur.style.transform="translateX(0)"; old.style.transform=`translateX(${-dir*100}%)`;
+  }
+  const cap=root.querySelector(".sl-cap");
+  if(cap){ cap.querySelector(".t").textContent=cur.dataset.cap; const t=cap.querySelector(".sample-tag"); if(t) t.hidden=cur.dataset.sample!=="true"; }
+  root.querySelectorAll(".story-bar button").forEach(b=>b.setAttribute("aria-current",+b.dataset.slide===show.i));
+  paintProgress(); paintPlay();
+}
+function paintProgress(){
+  const root=slideRoot(); if(!root) return;
+  root.querySelectorAll(".story-bar i").forEach((f,k)=>{ f.style.transform=`scaleX(${k<show.i?1:k>show.i?0:isPaused()&&!show.t?1:show.t/SLIDE_MS})`; });
+}
+function paintPlay(){
+  const b=slideRoot()?.querySelector(".sl-play"); if(!b) return;
+  b.innerHTML=isPaused()?ICON_PLAY:ICON_PAUSE; b.setAttribute("aria-label",isPaused()?"Play slideshow":"Pause slideshow");
+}
+function goSlide(i,dir){
+  const n=slideRoot()?.querySelectorAll(".slide").length; if(!n) return;
+  show.i=(i+n)%n; show.t=0; paintSlides(dir);
+}
+function setupSlides(){
+  const key=`${state.design}|${state.memberId}|${state.view}`;
+  if(show.key!==key) Object.assign(show,{key,i:0,t:0,paused:null,hold:false});
+  paintSlides(0);
+}
+function tick(now){
+  const dt=Math.min(100,now-(show.last||now)); show.last=now;
+  const root=slideRoot();
+  if(root && root.querySelectorAll(".slide").length>1 && !isPaused() && !show.hold && !(flipped && state.design==="E") && !$("#scoreDlg").open){
+    show.t+=dt;
+    if(show.t>=SLIDE_MS) goSlide(show.i+1,1); else paintProgress();
+  }
+  requestAnimationFrame(tick);
+}
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-slide]"); if(!b) return;
+  const v=b.dataset.slide;
+  if(v==="toggle"){ show.paused=!isPaused(); paintProgress(); paintPlay(); }
+  else if(v==="prev") goSlide(show.i-1,-1);
+  else if(v==="next") goSlide(show.i+1,1);
+  else goSlide(+v,+v<show.i?-1:1);
+});
+/* press and hold pauses, like Instagram stories */
+document.addEventListener("pointerdown",e=>{ if(e.target.closest(".sl-zone")) show.hold=true; });
+["pointerup","pointercancel"].forEach(t=>document.addEventListener(t,()=>{ show.hold=false; }));
+
 /* =================== DESIGNS =================== */
 function dA(m){ // Bento
   const e=X(m), soc=socials(m);
@@ -689,23 +800,27 @@ function dA(m){ // Bento
     ${e.gallery.slice(0,4).map((c,i)=>`<div class="tile t-ph" data-reveal>${photoTile(i,c)}</div>`).join("")}
   </div></div>`;
 }
+/* Google-colour balloons used behind B and E */
+function balloons(){
+  /* [size px, top %, resting x %, colour, seconds to cross] — big circles hug the top/bottom edges so the text stays readable */
+  const dots=[[200,-16,86,"yellow",26],[110,86,2,"green",22],[76,2,46,"red",18],[150,82,58,"red",28],[130,-14,14,"green",30],[96,84,30,"yellow",24],
+    [44,12,70,"green",14],[34,74,44,"yellow",12],[56,40,92,"red",17],[22,22,30,"yellow",10],[18,60,8,"red",11],[28,6,62,"yellow",13],
+    [14,48,52,"green",9],[40,68,76,"green",15],[12,30,84,"red",8],[64,52,38,"yellow",21],[20,90,90,"green",10],[16,16,4,"red",12]]
+    .map(([sz,y,x,c,t],i)=>`<i style="--s:${sz}px;--y:${y}%;--x:${x}%;--c:var(--google-${c});--t:${t}s;--dl:-${(((i*7)%18)/18*t).toFixed(1)}s"></i>`).join("");
+  return `<div class="sp-deco" aria-hidden="true">${dots}</div>`;
+}
 function dB(m){ // Spotlight
-  const e=X(m), y=TEAMS[m.teamId].c==="yellow";
-  const deco = y ? ["blue","red","green"] : ["yellow","green","red"].filter(c=>c!==TEAMS[m.teamId].c).concat(["yellow"]).slice(0,3);
-  return `<section class="sp-hero ${y?"sp-y":""}"><div class="sp-deco" aria-hidden="true">
-      <i style="width:220px;height:220px;right:-60px;top:-80px;background:var(--google-${deco[0]});opacity:.9"></i>
-      <i style="width:120px;height:120px;left:-40px;bottom:-40px;background:var(--google-${deco[1]});opacity:.85"></i>
-      <i style="width:56px;height:56px;left:44%;top:22px;background:var(--google-${deco[2]})"></i></div>
+  const e=X(m), list=slidesFor(m), many=list.length>1;
+  return `<section class="sp-hero">${balloons()}
     <div class="wrap"><div class="sp-inner">
       <div class="sp-text" data-reveal><div class="r">${leadBadge(m)}${teamChip(m)}</div><h1>${esc(m.name)}</h1><div class="rl">${esc(m.role)}</div>${degree(m)}${socials(m)}</div>
-      <div class="sp-portrait" data-reveal>${avatar(m,"fill")}</div>
+      <div class="sp-portrait" data-slider data-reveal><div class="sp-frame">${slidesMarkup(list,"slide")}${many?segs(list.length,"story-bar","<span><i></i></span>")+zones()+capMarkup()+playMarkup():""}</div></div>
     </div></div></section>
     <div class="wrap">${testBanner(m)}
       <div class="sp-body">
         <div class="sp-main" data-reveal>${m.bio?`<div>${secH("About")}${bioHtml(m)}</div>`:""}${fact(m)}</div>
         ${(e.stack.length||e.hobbies.length)?`<aside class="sp-side" data-reveal>${e.stack.length?`<div>${secH("Tech stack",1)}${stack(m)}</div>`:""}${e.hobbies.length?`<div>${secH("Hobbies",1)}${hobbies(m)}</div>`:""}</aside>`:""}
       </div>
-      ${e.gallery.length?`<section class="sp-gal" data-reveal>${secH("Moments",1)}${gallery(m,"strip")}</section>`:""}
     </div>`;
 }
 function dC(m){ // Story scroll
@@ -744,14 +859,12 @@ function dD(m){ // Drawer-native compact profile with tabs
     <div class="dd-panel" id="dd-panel" role="tabpanel" aria-labelledby="tab-${ddTab}">${panel}</div>`:""}`;
 }
 function dE(m){ // Flip card
-  const e=X(m), list=MEMBERS.filter(x=>!x.test), no=list.findIndex(x=>x.id===m.id);
-  return `<div class="wrap">${testBanner(m)}<div class="fl">
+  const e=X(m), list=MEMBERS.filter(x=>!x.test), no=list.findIndex(x=>x.id===m.id), pics=slidesFor(m), many=pics.length>1;
+  return `${m.test?`<div class="wrap">${testBanner(m)}</div>`:""}<section class="sp-hero fl-hero">${balloons()}<div class="wrap"><div class="fl">
     <div class="fl-stage">
       <div class="fl-card ${flipped?"is-flipped":""}" id="flCard">
-        <div class="fl-face fl-front" aria-hidden="${flipped}"><div class="fl-in">
-          <div class="fl-photo">${avatar(m,"fill")}${leadBadge(m)}<span class="no">${no>=0?`#${String(no+1).padStart(2,"0")}`:"TEST"}</span></div>
-          <div class="fl-plate"><h2>${esc(m.name)}</h2><p>${esc(m.role)}</p></div>
-          <div class="fl-statrow"><div><b>${e.stack.length}</b><span>Stack</span></div><div><b>${e.hobbies.length}</b><span>Hobbies</span></div><div><b>${e.gallery.length}</b><span>Photos</span></div></div>
+        <div class="fl-face fl-front" aria-hidden="${flipped}" ${flipped?"inert":""}><div class="fl-in">
+          <div class="fl-photo" data-slider>${slidesMarkup(pics,"fade")}${many?segs(pics.length,"story-bar","<span><i></i></span>")+zones()+capMarkup()+playMarkup():""}${leadBadge(m)}<span class="no">${no>=0?`#${String(no+1).padStart(2,"0")}`:"TEST"}</span></div>
         </div></div>
         <div class="fl-face fl-back" aria-hidden="${!flipped}"><div class="fl-in"><div class="fl-backin">
           ${e.stack.length?`<div>${secH("Tech stack",1)}${stack(m)}</div>`:""}
@@ -768,8 +881,7 @@ function dE(m){ // Flip card
       <h1>${esc(m.name)}</h1>
       <div class="r">${roleBadge(m)}</div>${degree(m)}${socials(m)}
       ${m.bio?`<div>${secH("Full profile")}${bioHtml(m)}</div>`:""}
-      ${e.gallery.length?`<div>${secH("Gallery",1)}${gallery(m,"fl-gal")}</div>`:""}
-    </div></div></div>`;
+    </div></div></div></section>`;
 }
 function dF(m){ // Polaroid
   const e=X(m), rot=[-4,6,5,-7];
@@ -855,7 +967,7 @@ function drawerHTML(m){
       ${isD?`<button class="iconbtn" type="button" data-act="copy-link" aria-label="Copy deep link">${I.ext}</button>`:`<button class="pill-btn" type="button" data-act="as-page">${I.ext}<span>Full page</span></button>`}
       <button class="iconbtn" type="button" data-act="close-drawer" aria-label="Close profile">${I.x}</button>
     </div>
-    <div class="dbody ${isD||state.design==="B"?"flush":""}"><article class="prof in-drawer d-${state.design}" style="${accentVars(m.teamId)}">${RENDER[state.design](m)}</article></div>
+    <div class="dbody ${isD||"BE".includes(state.design)?"flush":""}"><article class="prof in-drawer d-${state.design}" style="${accentVars(m.teamId)}">${RENDER[state.design](m)}</article></div>
   </div>`;
 }
 
@@ -866,6 +978,7 @@ function render(){
   const html = document.documentElement;
   html.classList.toggle("dark", state.theme==="dark");
   html.classList.toggle("motion", state.motion && !reduceMQ.matches);
+  html.classList.toggle("no-boundary", state.boundary==="off");
   renderChrome();
   const screen=$("#screen"), frame=$("#frame");
   frame.style.width = VIEWPORTS[state.vp][0]+"px";
@@ -888,6 +1001,7 @@ function render(){
   $("#url").textContent = state.view==="profile" ? `gdg-passau · /team/${slug(m.name)}${showDrawer?"  (intercepted → drawer over /team)":""}` : `gdg-passau · /team${state.filter!=="all"?"?team="+TEAMS[state.filter].slug:""}`;
   requestAnimationFrame(()=>{ $("#wlabel").textContent = `${Math.round(frame.getBoundingClientRect().width)}px`; });
   setupReveal();
+  setupSlides();
   if(showDrawer && drawerAnim){ const f=$("#drawer .dhead [data-act='close-drawer']"); f && f.focus(); }
   drawerAnim=false;
   save();
@@ -922,6 +1036,7 @@ function renderChrome(){
     ["Social buttons","social",[["icon","Icon circles"],["label","Labelled pills"]]],
     ["Team card style","card",[["classic","Classic"],["overlay","Photo overlay"]]],
     ["Photos","photos",[["real","Photo URLs"],["fallback","Initials fallback"]]],
+    ["Picture colour boundary (B, E)","boundary",[["on","Green + yellow"],["off","Off"]]],
   ].map(([t,k,opts])=>`<div class="row"><span class="ctl-label">${t}</span><div class="seg">${opts.map(([v,l])=>`<button type="button" data-opt="${k}" data-val="${v}" aria-pressed="${state[k]===v}">${l}</button>`).join("")}</div></div>`).join("")
   + `<div class="row"><span class="ctl-label">Other</span>
       <label class="chk"><input type="checkbox" data-chk="motion" ${state.motion?"checked":""}> Motion (fade / slide on scroll)${reduceMQ.matches?" — your OS asks for reduced motion, so it stays off":""}</label>
@@ -964,7 +1079,7 @@ document.addEventListener("click", e=>{
     case "as-page": state.container="page"; render(); break;
     case "copy-link": toast(`Deep link: /team/${slug(byId(state.memberId).name)} (opens the full-page fallback)`); break;
     case "flip": { flipped=!flipped; const c=$("#flCard"); c.classList.toggle("is-flipped",flipped); t.setAttribute("aria-pressed",flipped); t.querySelector("span").textContent=flipped?"Show front":"Flip card";
-      c.querySelector(".fl-front").setAttribute("aria-hidden",flipped); c.querySelector(".fl-back").setAttribute("aria-hidden",!flipped); break; }
+      c.querySelector(".fl-front").setAttribute("aria-hidden",flipped); c.querySelector(".fl-front").inert=flipped; c.querySelector(".fl-back").setAttribute("aria-hidden",!flipped); break; }
     case "close-score": $("#scoreDlg").close(); break;
     case "reset-score": scores={}; saveScores(); renderScores(); break;
   }
@@ -1011,6 +1126,7 @@ function renderScores(){
 $("#scoreBtn").addEventListener("click",()=>{ renderScores(); $("#scoreDlg").showModal(); });
 
 render();
+requestAnimationFrame(tick);
 </script>
 </body>
 </html>

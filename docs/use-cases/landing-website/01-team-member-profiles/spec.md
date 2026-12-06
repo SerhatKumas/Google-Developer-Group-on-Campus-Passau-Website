@@ -21,20 +21,14 @@ src/i18n/translations/{en,de}.ts  # + team.* keys
 public/images/team/<slug>/        # photos
 ```
 
-If the **drawer** container is chosen, add a parallel intercepting route so `/team/<slug>` opens as a drawer over `/team` on in-app navigation and as a full page on direct load / refresh:
-```text
-src/app/team/@modal/(.)[slug]/page.tsx   # drawer (intercepted)
-src/app/team/@modal/default.tsx          # null
-src/app/team/layout.tsx                  # renders {children}{modal}
-```
-Reference implementation of both behaviours (visual only): `../mocks/team-profile-mockups.html`.
+Visual reference: `../mocks/team-profile-mockups.html` (design E, full page). Component breakdown and steps: `implementation-plan.md`.
 
 ## 2. Implementation Rules
 1. Branch: `feat/landing-team-profiles`; spec PR first, implementation on the same branch after approval.
 2. Server components by default; client only for filter tabs, lightbox/gallery interactions.
 3. All data through `src/services/`. Member text stored as `{ en, de }` objects, resolved by locale helper.
 4. Colors from tokens; each team keeps its accent (Blue / Blue / Red / Yellow / Green per `team.ts`).
-5. Profile layout is implemented behind one component (`ProfileHero`) so the experimental layouts in `../profile-ui-experiments-plan.md` can be swapped.
+5. Only design E is implemented; component names in `implementation-plan.md` replace `ProfileHero`/`ProfileSections` above.
 
 ## 2a. Companion Documents
 - UI options + review process: `../profile-ui-experiments-plan.md`
@@ -44,7 +38,7 @@ Reference implementation of both behaviours (visual only): `../mocks/team-profil
 ## 3. Decisions
 - **Fonts / colours (decided):** current repo fonts and Google tokens from the docs.
 - **Social links (decided):** a link the member does not have is not shown. This **conflicts with** `docs/rules/03-frontend-standards.md` §4 (LinkedIn + Instagram MUST be present), CLAUDE.md rule 6 and the `audit:team` module → this PR must propose updating those rules and the audit; reviewers (CODEOWNERS) need to approve that change.
-- **Container (pending):** full page (`/team/[slug]`) vs slide-over drawer (intercepting route) — to be decided after reviewing the HTML mock-ups (`../profile-ui-experiments-plan.md` §3a). The data model and services are identical for both.
+- **Design and container (decided 2026-12-06):** design E, full page, picture colour boundary off. No drawer or intercepting route. See `implementation-plan.md`.
 
 ## 3a. Open Questions
 - Language switching: current `<html lang="en">` is fixed; fix as part of this work or a separate `fix/` PR?

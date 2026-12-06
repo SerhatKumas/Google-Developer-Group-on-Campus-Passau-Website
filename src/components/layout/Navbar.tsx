@@ -134,7 +134,7 @@ export function Navbar() {
               type="button"
               className="p-2 rounded-xl text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
               aria-expanded={isOpen}
-              aria-label="Toggle navigation menu"
+              aria-label={t.common.toggleMenu}
             >
               {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>

@@ -5,10 +5,13 @@ import Image from "next/image";
 import { ArrowRight, Camera } from "lucide-react";
 import { galleryPhotosData } from "@/data/gallery";
 import { useLanguage } from "@/i18n/LanguageContext";
+import { localizeGalleryPhoto } from "@/i18n/localizeData";
 
 export function CommunityMoments() {
   const { t } = useLanguage();
-  const photos = galleryPhotosData.slice(0, 4);
+  const photos = galleryPhotosData
+    .slice(0, 4)
+    .map((photo) => localizeGalleryPhoto(photo, t));
 
   return (
     <section className="py-16 sm:py-24 bg-white dark:bg-[#121316] border-b border-[#E8EAED] dark:border-[#2D2F34] transition-colors">
@@ -55,7 +58,7 @@ export function CommunityMoments() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-80 group-hover:opacity-95 transition-opacity" />
               <div className="absolute bottom-3 left-3 right-3 text-white">
                 <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/20 backdrop-blur-xs mb-1 inline-block">
-                  {photo.category}
+                  {t.galleryPage.categories[photo.category] ?? photo.category}
                 </span>
                 <p className="text-xs sm:text-sm font-semibold leading-snug line-clamp-2">
                   {photo.caption}

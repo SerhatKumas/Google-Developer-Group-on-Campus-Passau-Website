@@ -1,24 +1,30 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useLanguage } from "@/i18n/LanguageContext";
+import type { Translations } from "@/i18n/types";
 
-const contactSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters long"),
-  email: z.string().email("Invalid email address"),
-  category: z.enum(["general", "team", "talk"]),
-  subject: z.string().min(3, "Subject must be at least 3 characters long"),
-  message: z.string().min(10, "Message must be at least 10 characters long"),
-  studyProgram: z.string().optional(),
-});
+const createContactSchema = (v: Translations["contactForm"]["validation"]) =>
+  z.object({
+    name: z.string().min(2, v.name),
+    email: z.string().email(v.email),
+    category: z.enum(["general", "team", "talk"]),
+    subject: z.string().min(3, v.subject),
+    message: z.string().min(10, v.message),
+    studyProgram: z.string().optional(),
+  });
 
-type ContactFormData = z.infer<typeof contactSchema>;
+type ContactFormData = z.infer<ReturnType<typeof createContactSchema>>;
 
 export function ContactForm() {
+  const { t } = useLanguage();
+  const f = t.contactForm;
+  const contactSchema = useMemo(() => createContactSchema(f.validation), [f.validation]);
   const [selectedCategory, setSelectedCategory] = useState<"general" | "team" | "talk">("general");
   const [status, setStatus] = useState<{ type: "success" | "error" | null; message: string }>({
     type: null,
@@ -57,19 +63,19 @@ export function ContactForm() {
       if (response.ok && resJson.success) {
         setStatus({
           type: "success",
-          message: resJson.message || "Thank you! We received your message and will respond soon.",
+          message: resJson.message || f.success,
         });
         reset();
       } else {
         setStatus({
           type: "error",
-          message: resJson.error || "Submission failed. Please try again.",
+          message: resJson.error || f.submitFailed,
         });
       }
     } catch {
       setStatus({
         type: "error",
-        message: "Network error occurred. Please try again later.",
+        message: f.networkError,
       });
     }
   };
@@ -79,10 +85,10 @@ export function ContactForm() {
       <div className="max-w-xl mx-auto space-y-6">
         <div>
           <h2 className="text-2xl font-bold text-[#202124] dark:text-[#F1F3F4] font-display">
-            Send us a Direct Message
+            {f.title}
           </h2>
           <p className="text-xs sm:text-sm text-[#5F6368] dark:text-[#9AA0A6] mt-1">
-            Choose what you&apos;d like to talk about and our student leadership team will respond promptly.
+            {f.subtitle}
           </p>
         </div>
 
@@ -98,7 +104,7 @@ export function ContactForm() {
                 : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-white"
             )}
           >
-            General Inquiry
+            {f.tabs.general}
           </button>
           <button
             type="button"
@@ -110,7 +116,7 @@ export function ContactForm() {
                 : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-white"
             )}
           >
-            Join a Core Team
+            {f.tabs.team}
           </button>
           <button
             type="button"
@@ -122,7 +128,7 @@ export function ContactForm() {
                 : "text-[#5F6368] dark:text-[#9AA0A6] hover:text-[#202124] dark:hover:text-white"
             )}
           >
-            Propose a Talk
+            {f.tabs.talk}
           </button>
         </div>
 
@@ -147,11 +153,11 @@ export function ContactForm() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-[#202124] dark:text-[#F1F3F4] mb-1">
-                Your Name *
+                {f.name}
               </label>
               <input
                 {...register("name")}
-                placeholder="Full Name"
+                placeholder={f.namePlaceholder}
                 className="w-full px-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#121316] border border-[#E8EAED] dark:border-[#2D2F34] focus:ring-2 focus:ring-[#4285F4] focus:outline-none"
               />
               {errors.name && (
@@ -161,12 +167,12 @@ export function ContactForm() {
 
             <div>
               <label className="block text-xs font-semibold text-[#202124] dark:text-[#F1F3F4] mb-1">
-                Your Email *
+                {f.email}
               </label>
               <input
                 type="email"
                 {...register("email")}
-                placeholder="e.g. name@uni-passau.de"
+                placeholder={f.emailPlaceholder}
                 className="w-full px-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#121316] border border-[#E8EAED] dark:border-[#2D2F34] focus:ring-2 focus:ring-[#4285F4] focus:outline-none"
               />
               {errors.email && (
@@ -179,11 +185,11 @@ export function ContactForm() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-[#202124] dark:text-[#F1F3F4] mb-1">
-                Subject *
+                {f.subject}
               </label>
               <input
                 {...register("subject")}
-                placeholder="Topic or question"
+                placeholder={f.subjectPlaceholder}
                 className="w-full px-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#121316] border border-[#E8EAED] dark:border-[#2D2F34] focus:ring-2 focus:ring-[#4285F4] focus:outline-none"
               />
               {errors.subject && (
@@ -193,11 +199,11 @@ export function ContactForm() {
 
             <div>
               <label className="block text-xs font-semibold text-[#202124] dark:text-[#F1F3F4] mb-1">
-                Study Program / Faculty (Optional)
+                {f.studyProgram}
               </label>
               <input
                 {...register("studyProgram")}
-                placeholder="e.g. B.Sc. CS / LL.B. Law"
+                placeholder={f.studyProgramPlaceholder}
                 className="w-full px-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#121316] border border-[#E8EAED] dark:border-[#2D2F34] focus:ring-2 focus:ring-[#4285F4] focus:outline-none"
               />
             </div>
@@ -206,17 +212,17 @@ export function ContactForm() {
           {/* Message */}
           <div>
             <label className="block text-xs font-semibold text-[#202124] dark:text-[#F1F3F4] mb-1">
-              Your Message *
+              {f.message}
             </label>
             <textarea
               rows={4}
               {...register("message")}
               placeholder={
                 selectedCategory === "team"
-                  ? "Which core team interests you (Tech, Events, Marketing, Community/Law) and what skills would you like to develop?"
+                  ? f.placeholders.team
                   : selectedCategory === "talk"
-                  ? "What technical topic or workshop format would you like to present?"
-                  : "How can we help you?"
+                  ? f.placeholders.talk
+                  : f.placeholders.general
               }
               className="w-full px-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#121316] border border-[#E8EAED] dark:border-[#2D2F34] focus:ring-2 focus:ring-[#4285F4] focus:outline-none"
             />
@@ -234,12 +240,12 @@ export function ContactForm() {
             {isSubmitting ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Sending Message...</span>
+                <span>{f.sending}</span>
               </>
             ) : (
               <>
                 <Send className="w-4 h-4" />
-                <span>Send Message</span>
+                <span>{f.send}</span>
               </>
             )}
           </button>

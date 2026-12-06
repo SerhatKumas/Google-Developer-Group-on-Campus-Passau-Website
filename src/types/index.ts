@@ -1,8 +1,28 @@
+export interface Localized {
+  en: string;
+  de: string;
+}
+
 export interface SocialLinks {
-  linkedin: string;
-  instagram: string;
+  linkedin?: string;
+  instagram?: string;
   github?: string;
   website?: string;
+}
+
+export interface MemberPhoto {
+  src: string;
+  caption: Localized;
+  alt?: Localized;
+}
+
+export interface TeamMemberProfile {
+  bioShort?: Localized; // shown on the team card; falls back to bioLong
+  bioLong?: Localized; // paragraphs separated by a blank line
+  techStack?: string[]; // up to 12
+  hobbies?: { icon?: string; label: Localized }[];
+  funFact?: Localized;
+  gallery?: MemberPhoto[]; // up to 3 pictures in addition to the portrait
 }
 
 export type TeamId =
@@ -23,13 +43,14 @@ export interface Team {
 
 export interface TeamMember {
   id: string;
+  slug: string;
   name: string;
-  role: string;
+  role: Localized;
   isLead: boolean;
   isExecutive: boolean;
   teamId: TeamId;
-  major?: string;
-  bio?: string;
+  major?: Localized;
+  profile?: TeamMemberProfile;
   photoUrl: string;
   socials: SocialLinks;
   order: number;

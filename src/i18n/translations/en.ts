@@ -1,6 +1,38 @@
 import { Translations } from "../types";
+import { enPages } from "../pages/en";
 
 export const en: Translations = {
+  ...enPages,
+  team: {
+    lead: "Lead",
+    breadcrumb: "Breadcrumb",
+    breadcrumbRoot: "Team",
+    flipCard: "Flip card",
+    showFront: "Show front",
+    viewProfile: "View profile",
+    fullProfile: "About me",
+    techStack: "Tech stack",
+    hobbies: "Hobbies",
+    funFact: "Fun fact",
+    moreProfiles: "More profiles",
+    previous: "Previous",
+    next: "Next",
+    backToTeam: "Back to team",
+    photoOf: "Photo of {name}",
+    previousPhoto: "Previous photo",
+    nextPhoto: "Next photo",
+    showPhoto: "Show photo {n} of {total}",
+    playSlideshow: "Play slideshow",
+    pauseSlideshow: "Pause slideshow",
+    socialOn: "{name} on {network}",
+    teams: {
+      executive: "Executive Leadership",
+      tech: "Technical & Software Team",
+      events: "Events & Partnerships Team",
+      marketing: "Social Media & Marketing Team",
+      "community-law": "Community, Law & Operations Team",
+    },
+  },
   nav: {
     home: "Home",
     team: "Team",

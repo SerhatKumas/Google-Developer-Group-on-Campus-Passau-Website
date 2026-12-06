@@ -1,6 +1,33 @@
+import type { TeamId } from "@/types";
+import type { PageTranslations } from "./pages/types";
+
 export type Locale = "en" | "de";
 
-export interface Translations {
+export interface Translations extends PageTranslations {
+  team: {
+    lead: string;
+    breadcrumb: string;
+    breadcrumbRoot: string;
+    flipCard: string;
+    showFront: string;
+    viewProfile: string;
+    fullProfile: string;
+    techStack: string;
+    hobbies: string;
+    funFact: string;
+    moreProfiles: string;
+    previous: string;
+    next: string;
+    backToTeam: string;
+    photoOf: string;
+    previousPhoto: string;
+    nextPhoto: string;
+    showPhoto: string;
+    playSlideshow: string;
+    pauseSlideshow: string;
+    socialOn: string;
+    teams: Record<TeamId, string>;
+  };
   nav: {
     home: string;
     team: string;

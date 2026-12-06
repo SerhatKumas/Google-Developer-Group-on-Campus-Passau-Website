@@ -10,7 +10,9 @@
 - [x] Branch `feat/landing-team-profiles`
 - [ ] Complete spec files (this folder)
 - [x] HTML mock-ups built: `../mocks/team-profile-mockups.html` (plan: `../profile-ui-experiments-plan.md`)
-- [ ] Review the mock-ups (full page vs drawer, designs A–F, scorecard) and record the choice in `ui-ux.md` §6
+- [x] Review the mock-ups and record the choice in `ui-ux.md` §6 (E, full page, boundary off)
+- [x] Build plan written: `implementation-plan.md` (supersedes Phases 2–4 below where they differ)
+- [ ] Answer `implementation-plan.md` Q1–Q5
 - [ ] Propose rule 03 / CLAUDE.md rule 6 / `audit:team` change for optional social links
 - [ ] `npm run audit:use-cases`
 - [ ] Open spec-only PR, wait for approval / feedback

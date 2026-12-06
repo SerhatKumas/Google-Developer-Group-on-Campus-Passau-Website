@@ -4,6 +4,7 @@ import { useEffect, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { GalleryPhoto } from "@/types";
+import { useLanguage } from "@/i18n/LanguageContext";
 import { X, ChevronLeft, ChevronRight, Calendar, ArrowUpRight } from "lucide-react";
 
 interface LightboxProps {
@@ -21,6 +22,8 @@ export function Lightbox({
   onClose,
   onNavigate,
 }: LightboxProps) {
+  const { t } = useLanguage();
+  const copy = t.galleryPage;
   const photo = photos[currentIndex];
 
   const handleKeyDown = useCallback(
@@ -50,7 +53,7 @@ export function Lightbox({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Image Lightbox Modal"
+      aria-label={copy.lightbox.modalLabel}
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/95 backdrop-blur-md animate-in fade-in duration-200"
       onClick={onClose}
     >
@@ -65,7 +68,7 @@ export function Lightbox({
             onClose();
           }}
           type="button"
-          aria-label="Close Lightbox"
+          aria-label={copy.lightbox.close}
           className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-white"
         >
           <X className="w-5 h-5" />
@@ -79,7 +82,7 @@ export function Lightbox({
           onNavigate((currentIndex - 1 + photos.length) % photos.length);
         }}
         type="button"
-        aria-label="Previous image"
+        aria-label={copy.lightbox.previous}
         className="absolute left-4 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-white"
       >
         <ChevronLeft className="w-6 h-6" />
@@ -91,7 +94,7 @@ export function Lightbox({
           onNavigate((currentIndex + 1) % photos.length);
         }}
         type="button"
-        aria-label="Next image"
+        aria-label={copy.lightbox.next}
         className="absolute right-4 top-1/2 -translate-y-1/2 z-50 w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors focus:outline-none focus:ring-2 focus:ring-white"
       >
         <ChevronRight className="w-6 h-6" />
@@ -122,14 +125,14 @@ export function Lightbox({
               {photo.date}
             </span>
             <span className="px-2 py-0.5 rounded-full bg-white/10 text-white/80">
-              {photo.category}
+              {copy.categories[photo.category] ?? photo.category}
             </span>
             {photo.eventSlug && (
               <Link
                 href={`/events/${photo.eventSlug}`}
                 className="inline-flex items-center gap-1 text-blue-400 hover:text-blue-300 font-medium"
               >
-                <span>View Event</span>
+                <span>{copy.lightbox.viewEvent}</span>
                 <ArrowUpRight className="w-3 h-3" />
               </Link>
             )}

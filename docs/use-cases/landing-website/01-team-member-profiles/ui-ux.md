@@ -41,6 +41,8 @@ Desktop                              Mobile
 ```
 The *showcase style* (how stylish/highlighted) is decided after the experiments described in `../profile-ui-experiments-plan.md`.
 
+**B and E photo showcase:** 4 pictures per member (professional portrait first, then 3 more, 4 s each) with pause and manual controls; B uses a Google Blue backdrop with green, yellow and red circles of different sizes drifting right → left; Both use Instagram-style timer bars in Google colours; E sits on the same blue backdrop as B has a straight picture frame with exactly B's boundary (white border + green/yellow offsets) and size, and shows only pictures on the card front (no name plate or counts). Neither has a gallery section. Reduced motion disables auto-play and drifting.
+
 ## 3a. Behaviour shared by all designs (from the mock)
 - Team page: hero, sticky team filter, cards grouped by team (Executive cards wider), card = photo/initials, name, role badge, degree, short bio, existing socials only, one stretched "View profile" link.
 - Full page: breadcrumbs (Team / <Team> / <Name>), previous/next teammate buttons, "Back to team".
@@ -58,14 +60,12 @@ Team accent from `team.accentColor` (Google Blue/Red/Yellow/Green); surfaces `#F
 - Respect `prefers-reduced-motion` for any hover/scroll effects.
 - Contrast ≥ 4.5:1 for text on accent backgrounds (yellow accent needs dark text).
 
-## 6. Design Decision (fill in after reviewing the mock)
+## 6. Design Decision (finalized 2026-12-06)
 | Item | Choice |
 | :--- | :--- |
-| Profile design (A–F or hybrid) | _pending_ |
-| Container (full page / drawer / both) | _pending_ |
-| Tech chips | _pending_ |
-| Hobbies | _pending_ |
-| Socials style | _pending_ |
-| Card style | _pending_ |
-| Motion | _pending_ |
-| Scorecard totals (screenshot or numbers) | _pending_ |
+| Profile design | **E — Flip / Trading Card** |
+| Container | **Full page** (`/team/[slug]`); no drawer |
+| Picture colour boundary | **Off** (white edge and soft shadow only) |
+| Tech chips, hobbies, socials, card style, motion | Proposed: mock defaults (see `implementation-plan.md` Q2) |
+
+Where §3 and earlier sections describe other candidates or a drawer, this decision replaces them. Build steps: [`implementation-plan.md`](./implementation-plan.md).
