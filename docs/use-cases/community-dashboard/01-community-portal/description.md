@@ -1,31 +1,22 @@
-# Community dashboard proposal
+# Community dashboard pilot
 
-Let's try the dashboard with one workshop. Today a member finds the workshop on our website and follows a link to register elsewhere. For the pilot, they could sign in, join the community, and see straight away whether they have a seat.
+The first workshop will use the existing **Member Dashboard** button. Visitors can sign in with Google, join the community, book a seat and see whether it is confirmed. If the workshop fills up, the next person joins the waitlist. Cancelling a confirmed seat before registration closes moves the first eligible person up.
 
-## How it would work
+An Events organizer writes the workshop page. The Events lead publishes it and sees who is coming. Each department lead manages organizers in their own team. Only the group lead and vice lead may appoint or replace department leads.
 
-Everyone uses the same Google sign-in page. A new member can book or cancel a seat. If the workshop is full, they can join the waitlist. When a seat opens before registration closes, the first person waiting gets it.
+![Member, organizer, department lead and group lead tools](./dashboard-roles.png)
 
-An Events organizer writes the workshop page. The Events lead publishes it and sees who is coming. Each department lead manages their own team. The group lead and vice lead can move people between teams and appoint a new lead.
+## Decisions from review
 
-![How sign-in leads to member, organizer, department lead and group lead tools](./dashboard-roles.png)
+| Topic | Decision |
+| --- | --- |
+| Sign-in | Google/Gmail through Supabase Auth. University SSO is separate. |
+| Reservations | Run the workshop booking list in the community dashboard. Existing event links keep working independently. Bevy integration and reporting are outside the pilot. |
+| Hosting | Vercel Hobby and Supabase Free in Frankfurt, with a $0 monthly infrastructure budget while the group awaits a decision on cloud credits. |
+| Privacy | Draft the English and German notice during implementation. The legal team reviews it before production rollout. |
 
-The [detailed report for community review](../../../../output/pdf/community-dashboard-detailed-report.pdf) follows one workshop from sign-up through a lead handover. The first tab of the editable diagram, **Sign-in and role split**, shows where each role gets its permissions.
+![Hosting, authentication and storage for the pilot](./dashboard-diagram.png)
 
-## What we would run
+The Events lead still needs to choose the first workshop. At the demo, have two members try for the last seat, cancel the confirmed booking, and check the other member's status. Implementation starts after approval of the revised specification.
 
-We can add the dashboard to the website we already maintain. Google handles sign-in. Our website checks each person's role in the community, and one PostgreSQL database holds team assignments, events and bookings. When two people try for the last seat, only one booking is confirmed.
-
-![How the dashboard fits together](./dashboard-diagram.png)
-
-## First workshop
-
-Pick a new workshop whose sign-ups we can manage ourselves. Existing events can keep their current registration links. Before we build, let's agree on three things:
-
-- Which workshop should we try, and does it also need to be reported in Bevy?
-- Will Google sign-in work for everyone who needs to join?
-- Who will own the hosting account and decide when we delete old attendee lists?
-
-After approval, build sign-in first, then team assignments, event publishing, and bookings. At the demo, have two people try for the last seat. Cancel the confirmed booking and check that the other person moves up.
-
-[One-page report](../../../../output/pdf/community-dashboard-proposal.pdf) · [Editable draw.io diagram](./community-dashboard.drawio) · [Detailed design and research](./spec.md) · [Permissions](./requirements.md) · [Delivery plan](./tasks.md)
+[Editable diagrams and UML](./community-dashboard.drawio) · [Architecture and recovery plan](./spec.md) · [Roles and acceptance criteria](./requirements.md) · [Delivery plan](./tasks.md)

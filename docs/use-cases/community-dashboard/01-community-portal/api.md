@@ -1,6 +1,6 @@
 # Proposed HTTP contracts
 
-Protected routes use a library-verified session and resource-level permission checks. Each handler passes the verified actor into the corresponding service. JSON mutations reject unknown fields. Verify same-origin or CSRF protection for state changes. Inputs below describe client-supplied values only.
+Protected routes use a Supabase SSR-verified identity, an active app account and resource-level permission checks. Each handler passes the verified actor into the corresponding service. JSON mutations reject unknown fields. Verify same-origin or CSRF protection for state changes. Inputs below describe client-supplied values only.
 
 | Method and route | Input → result | Allowed actor |
 | --- | --- | --- |
@@ -25,5 +25,11 @@ Protected routes use a library-verified session and resource-level permission ch
 Use the existing public GET /api/events envelope and return only public display fields. Private roster, audit and session payloads must never appear in that projection. The auth library owns its redirect, callback and logout routes.
 
 **Example.** A member reserves the last seat with PUT and receives HTTP 200 and `{"success":true,"data":{"status":"confirmed"}}`. After a lost response, retry returns the committed state. At capacity, a new booking returns HTTP 200 with status `waitlisted`. A stale handover returns HTTP 409 and `{"success":false,"error":"Team roster changed. Refresh and retry."}`.
+
+The optional machine-readable `code` extends the existing string `error` field. Clients that only read `error` keep working. For a stale version, return 409 with `{"success":false,"code":"STALE_VERSION","error":"Team roster changed. Refresh and retry."}`.
+
+**Rate limits.** Count login attempts when starting Google sign-in from `/login`. Use a short-lived network key before authentication and an account key for RSVP PUT/DELETE, export and erasure. Use atomic shared counters with expiry across Vercel functions. Configure per-action limits within the free quota and document pilot values before launch. Apply limits before expensive work or mutations. Return 429 Too Many Requests, a `Retry-After` header and `{"success":false,"code":"RATE_LIMITED","error":"Please try again later."}`. The UI shows the retry time. Keep raw addresses out of logs.
+
+**Erasure.** After recent sign-in, accept the request with 202 and durably queue cleanup. Revoke sessions and deny app access immediately. Delete or anonymize app records and delete the corresponding Supabase Auth identity with server-only `supabase.auth.admin.deleteUser(userId)`. Resume after partial failure. See the [recovery and erasure contract](./spec.md).
 
 Return 400 for invalid input, 401 for a missing session, 403 for a disallowed operation, 404 for an inaccessible private object where existence is sensitive, 409 for conflicting state and 503 for unavailable storage. Signup and drafts return 201 on creation, erasure returns 202 while processing. A repeated cancellation produces the same terminal result. Use request IDs for support without logging cookies or request bodies.
