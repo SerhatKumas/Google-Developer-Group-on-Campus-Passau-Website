@@ -5,7 +5,7 @@ Protected routes use a Supabase SSR-verified identity, an active app account and
 | Method and route | Input → result | Allowed actor |
 | --- | --- | --- |
 | GET /login and library callback | Allowlisted local return path → identity session or enrollment screen | Visitor |
-| POST /api/dashboard/enrollment | Display name, accepted notice version → membership ID. Repeat returns existing enrollment. | Verified identity |
+| POST /api/dashboard/enrollment | Display name, accepted notice version → membership ID. Repeat returns existing enrollment only after the erasure check. | Verified Auth user with no pending erasure for that UUID |
 | GET /api/dashboard/me | → Profile, membership ID, scoped capabilities | Active self |
 | PATCH /api/dashboard/me | Display name → updated profile | Active self |
 | GET /api/dashboard/me/registrations | → Own native bookings with event metadata and status | Active self |
@@ -29,6 +29,8 @@ Use the existing public GET /api/events envelope and return only public display 
 Every error response keeps the human-readable `error` string. Clients may use the optional `code` for specific handling. For example, on `STALE_VERSION` refresh the roster before another handover attempt. When `code` is absent or unfamiliar, display `error`.
 
 **Rate limits.** Count login attempts when starting Google sign-in from `/login`. Use a short-lived network key before authentication and an account key for RSVP PUT/DELETE, export and erasure. Use atomic shared counters with expiry across Vercel functions. Configure per-action limits within the free quota and document pilot values before launch. Apply limits before expensive work or mutations. Return 429 Too Many Requests, a `Retry-After` header and `{"success":false,"code":"RATE_LIMITED","error":"Please try again later."}`. The UI shows the retry time. Keep raw addresses out of logs.
+
+**Enrollment.** Derive the Auth UUID from the verified session. If its erasure is pending, return 403 with code `ERASURE_PENDING` and no membership ID, including on retries after the membership row was removed. Use the [enrollment transaction](./data-model.md#state-transitions) for both first-time and repeat requests.
 
 **Erasure.** After recent sign-in, accept the request with 202 and durably queue cleanup. Revoke sessions and deny app access immediately. Delete or anonymize app records and delete the corresponding Supabase Auth identity with server-only `supabase.auth.admin.deleteUser(userId)`. Resume after partial failure. See the [recovery and erasure contract](./spec.md).
 
