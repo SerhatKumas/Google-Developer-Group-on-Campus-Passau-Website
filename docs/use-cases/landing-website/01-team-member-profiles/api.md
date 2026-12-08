@@ -6,16 +6,19 @@ No HTTP routes are added. Data is static and resolved at build time through the 
 
 | Function | Returns | Notes |
 | :--- | :--- | :--- |
-| `getTeamsWithMembers()` | `{ team, members[] }[]` | existing; add `memberCount` |
-| `getTeamMemberBySlug(slug)` | `TeamMember \| null` | `null` → `notFound()` |
-| `getAdjacentMembers(slug)` | `{ prev, next }` | same-team ordering |
-| `getTeamMemberSlugs()` | `string[]` | used by `generateStaticParams` |
+| `getTeams()` | `Team[]` | existing |
+| `getTeamMembers()` | `TeamMember[]` | adds preview extras in development |
+| `getTeamsWithMembers()` | `{ team, members }[]` | leads first, then `order` |
+| `getExecutiveLeads()` | `TeamMember[]` | existing |
+| `getTeamMemberSlugs()` | `string[]` | team-page order; static params and sitemap |
+| `getTeamMemberBySlug(slug)` | `TeamMember \| undefined` | `undefined` → `notFound()` |
+| `getAdjacentMembers(slug)` | `{ previous?, next?, number } \| undefined` | neighbours within the team, no wrap; `number` is the position among all members |
 
 ## Routes
 | Route | Rendering | Not found |
 | :--- | :--- | :--- |
-| `/team` | SSG, `revalidate = 60` (existing) | — |
-| `/team/[slug]` | SSG via `generateStaticParams` | `notFound()` → 404 page |
+| `/team` | static, `revalidate = 60`; `?team=<slug>` handled in the browser | — |
+| `/team/[slug]` | static via `generateStaticParams`, `dynamicParams = false`, `revalidate = 60` | 404 |
 
-## Metadata
-`generateMetadata` per profile: title `<Name> — <Role> | GDG on Campus Passau`, description = `bioShort`, OG image = portrait.
+## Metadata (profile)
+English only: title `<Name> | Team` (site template appended), description = `bioShort`, else first paragraph of `bioLong`, else role; Open Graph image = portrait.

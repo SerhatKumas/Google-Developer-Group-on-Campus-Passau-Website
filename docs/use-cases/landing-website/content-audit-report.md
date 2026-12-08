@@ -2,6 +2,7 @@
 
 > **Date:** 2026-12-02 · **Branch:** `feat/landing-team-profiles` · **Scope:** content shown on the site (data files, EN/DE translations, config).
 > **Method:** read-only review of the source files listed below. Nothing was changed in the code.
+> **Note (2026-12-08):** findings describe `main`. A later prototype addresses parts of §7; see [`02-content-audit-remediation/spec.md`](./02-content-audit-remediation/spec.md) §6.
 > **Remediation plan:** [`02-content-audit-remediation`](./02-content-audit-remediation/) (team items T1–T8 → [`01-team-member-profiles`](./01-team-member-profiles/)).
 > **Severity:** 🔴 wrong/misleading or legally risky · 🟠 inconsistent/unverified · 🟡 polish.
 

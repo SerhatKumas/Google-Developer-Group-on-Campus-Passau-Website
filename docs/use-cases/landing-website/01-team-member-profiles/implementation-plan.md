@@ -3,6 +3,7 @@
 > **Finalized look:** design **E (Flip / Trading Card)** · picture colour boundary **Off** · container **Full page** (`/team/[slug]`).
 > **Visual reference:** [`../mocks/team-profile-mockups.html`](../mocks/team-profile-mockups.html). Open with `?view=profile&design=E&container=page&boundary=off`.
 > **Branch:** `feat/landing-team-profiles`. Per the team workflow, code starts only **after the spec PR is approved**.
+> **Prototype note (2026-12-08):** this plan was carried out before approval (commit `1c93f92`, to be kept on branch `blat`). Differences and open gaps are listed in [`spec.md`](./spec.md) §5 and §6.
 
 ---
 
@@ -17,7 +18,7 @@
      - Back: tech stack chips (cycling the four Google colours), hobby pills, fun fact. Scrolls if long.
      - "Flip card" / "Show front" button below.
    - **Right: details**: Lead badge, team chip, name, role badge, degree, existing social buttons only, "Full profile" bio.
-4. Previous / Back to team / Next navigation (all members, wraps around).
+4. Previous / Back to team / Next navigation (within the member's own team, no wrap-around).
 5. Existing `Footer`.
 
 Below 760px the card sits above the details (card width `min(80%, 340px)`).
@@ -68,11 +69,11 @@ Check: `npm run lint && npm run build`.
 src/app/team/[slug]/page.tsx          server: generateStaticParams, generateMetadata, notFound, dynamicParams = false
 src/components/team/profile/
 ├── ProfileView.tsx                   client: useLanguage, breadcrumb, hero layout, details
-├── Balloons.tsx                      fixed list of 18 {size, top, left, colour, duration}; aria-hidden
+├── Balloons.tsx                      fixed list of 18 {size, top, left, colour, duration}
 ├── FlipCard.tsx                      client: flip state, front/back faces
 ├── StoryPhotos.tsx                   client: slides, story bar, tap zones, pause/play
 ├── ProfileNav.tsx                    previous / back / next
-└── profile.module.css                port of the mock's .sp-hero, .sp-deco, .fl-*, .story-bar rules
+└── (styles live in src/app/globals.css, `tp-` classes; CSS modules do not build with this config)
 ```
 1. **CSS first:** `next.config.ts` runs every `*.css` file through the Tailwind loader. Confirm a CSS module builds; if not, put the rules in `globals.css`. Use existing tokens; add `--paper`/`--ink` for the fixed white and `#202124`. No new hex values.
 2. **Route:** follow the pattern in `src/app/events/[slug]/page.tsx`. Resolve everything through services.

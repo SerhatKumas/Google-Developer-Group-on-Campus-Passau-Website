@@ -1,49 +1,112 @@
 # Technical Specification: Team Member Profiles
 
+> Updated 2026-12-08 to match the prototype (commit `1c93f92`, to be kept on branch `blat`).
+
 ## 1. Architecture & File Tree
 ```text
 src/app/team/
-├── page.tsx                      # existing — counts from data, i18n headings
-└── [slug]/page.tsx               # NEW — SSG profile page (server component)
+├── page.tsx                    # server: hero + <Suspense> around the filtered view
+└── [slug]/page.tsx             # server: static params, metadata, notFound, dynamicParams = false
+src/app/sitemap.ts              # + one URL per member
 
 src/components/team/
-├── TeamView.tsx                  # existing — translated, passes slug links
-├── ProfileHero.tsx               # NEW — layout chosen after UI experiments
-├── ProfileSections.tsx           # NEW — tech stack, hobbies, gallery, fun fact
-└── ProfileNav.tsx                # NEW — prev/next teammate
+├── TeamHeroText.tsx            # translated hero copy
+├── FilteredTeamView.tsx        # reads/writes ?team=<slug>
+├── TeamView.tsx                # executive tier, chip bar, team sections, join CTA
+├── CardPhotos.tsx              # card photo + hover/focus slideshow
+├── MemberBadges.tsx            # LeadBadge, RoleBadge, Degree
+├── PoppableBalloons.tsx        # drifting, clickable circles (team + profile variants)
+├── Reveal.tsx                  # fade in on scroll (IntersectionObserver)
+└── profile/
+    ├── ProfileView.tsx         # breadcrumb, hero, details
+    ├── FlipCard.tsx            # front: photos; back: stack, hobbies, fun fact
+    ├── StoryPhotos.tsx         # profile slideshow
+    ├── ProfileSocials.tsx
+    ├── ProfileNav.tsx          # previous | back to team | next
+    ├── SectionHeading.tsx
+    └── Balloons.tsx            # circle positions used by PoppableBalloons
 
-src/components/cards/MemberCard.tsx   # add "View profile" + 2-line description
-
-src/data/team.ts                  # real members (replaces placeholders)
-src/services/index.ts             # + getTeamMemberBySlug, getAdjacentMembers
-src/types/index.ts                # extend TeamMember (see data-model.md)
-src/i18n/translations/{en,de}.ts  # + team.* keys
-public/images/team/<slug>/        # photos
+src/components/cards/MemberCard.tsx
+src/data/team.ts                # members (still placeholders, see §6)
+src/data/team.preview.ts        # invented sample extras, development only
+src/services/index.ts           # team queries
+src/services/teamSchema.ts      # Zod validation, runs on import
+src/lib/team.ts                 # localize(), fill()
+src/lib/utils.ts                # getInitials()
+src/types/index.ts              # Localized, TeamMemberProfile, MemberPhoto
+src/i18n/types.ts, translations/{en,de}.ts   # team.* keys
+src/i18n/pages/{types,en,de}.ts              # teamPage.* and common.member(s)
+src/app/globals.css             # tp-* (profile), team-* and tc-* (team page) styles
+public/images/team/<slug>/      # planned for real photos; not created yet
 ```
 
-Visual reference: `../mocks/team-profile-mockups.html` (design E, full page). Component breakdown and steps: `implementation-plan.md`.
-
 ## 2. Implementation Rules
-1. Branch: `feat/landing-team-profiles`; spec PR first, implementation on the same branch after approval.
-2. Server components by default; client only for filter tabs, lightbox/gallery interactions.
-3. All data through `src/services/`. Member text stored as `{ en, de }` objects, resolved by locale helper.
+1. Branch: `feat/landing-team-profiles`. The spec PR contains no `src/` changes; implementation follows on the same branch after approval.
+2. Server components by default. Client components are used wherever the selected language, interaction or browser APIs are needed.
+3. All data through `src/services/`. Member text is stored as `{ en, de }` and resolved with `localize()`.
 4. Colors from tokens; each team keeps its accent (Blue / Blue / Red / Yellow / Green per `team.ts`).
-5. Only design E is implemented; component names in `implementation-plan.md` replace `ProfileHero`/`ProfileSections` above.
+5. Only design E (flip card), full page. Visual reference: `../mocks/team-profile-mockups.html`.
+6. `team.preview.ts` is active only when `NODE_ENV !== "production"` and `TEAM_PREVIEW_DATA !== "0"`. Real member content always wins. Delete the file once real content exists.
 
-## 2a. Companion Documents
+## 3. Behaviour Notes
+| Area | Behaviour |
+| :--- | :--- |
+| Card slideshow | Extra images load after the first activation; broken images are skipped; progress bar hidden under reduced motion, so no autoplay |
+| Profile slideshow | Timer uses `requestAnimationFrame`; reduced motion starts paused, Play stays available; state resets per member |
+| Flip card | Hidden face is `inert` and `aria-hidden` |
+| Member number | `#NN` is the position in the full team-page order, not within the team |
+| Circles | Decorative (`aria-hidden`), mouse/touch only; still under reduced motion |
+| Language | Chosen in the browser and stored locally; `<html lang>` updates after load |
+
+## 3a. Companion Documents
 - UI options + review process: `../profile-ui-experiments-plan.md`
-- Clickable prototype of all designs: `../mocks/team-profile-mockups.html` (throw-away review aid, not shipped)
-- Content findings that this use case resolves (T1–T8): `../content-audit-report.md`
+- Clickable prototype: `../mocks/team-profile-mockups.html` (review aid, not shipped)
+- Content findings (T1–T8): `../content-audit-report.md`
 
-## 3. Decisions
-- **Fonts / colours (decided):** current repo fonts and Google tokens from the docs.
-- **Social links (decided):** a link the member does not have is not shown. This **conflicts with** `docs/rules/03-frontend-standards.md` §4 (LinkedIn + Instagram MUST be present), CLAUDE.md rule 6 and the `audit:team` module → this PR must propose updating those rules and the audit; reviewers (CODEOWNERS) need to approve that change.
-- **Design and container (decided 2026-12-06):** design E, full page, picture colour boundary off. No drawer or intercepting route. See `implementation-plan.md`.
+## 4. Decisions
+- **Fonts / colours (decided):** current repo fonts and Google tokens.
+- **Design and container (decided 2026-12-06):** design E, full page, picture colour boundary off. No drawer.
+- **Previous / next:** within the member's team, no wrap-around.
+- **Optional social links (proposed, needs CODEOWNERS approval):** a missing link is not shown. Conflicts with `docs/rules/03-frontend-standards.md` §4, `CLAUDE.md` rule 6, the PR template and `audit:team`; none are changed yet.
+- **Hero colour (proposed):** `#1A73E8` for contrast.
+- **Back to team (proposed):** keep the team in the URL.
 
-## 3a. Open Questions
-- Language switching: current `<html lang="en">` is fixed; fix as part of this work or a separate `fix/` PR?
+## 5. Differences from the Original Spec
+| Original | Prototype |
+| :--- | :--- |
+| `ProfileHero`, `ProfileSections` | Replaced by the `profile/` components above |
+| `profile.module.css` | Styles are in `globals.css`; a leftover, unused `profile.module.css` exists and should be dropped |
+| Fields `headline`, `quote`, `joinedYear` | Not built, proposed to drop |
+| Gallery up to 4, `alt` required | Up to 3 extra photos, `alt` optional (falls back to caption) |
+| Separate gallery section | Photos are shown only in the slideshow |
+| Not specified | Card slideshow, poppable circles, scroll reveal, jump navigation, preview data |
 
-## 4. Verification
+## 6. Known Gaps (fix before release)
+| ID | Gap | Where | Requirement |
+| :-- | :--- | :--- | :--- |
+| K1 | 14 of 15 members are placeholders (already on `main`); the lead's photo is stock. The prototype adds profile pages and sitemap entries for them | `data/team.ts` | NFR-09 |
+| K2 | Card profile link has no visible keyboard focus | `MemberCard.tsx` | NFR-06 |
+| K3 | State updated during render | `CardPhotos.tsx` | NFR-03 |
+| K4 | Hover and focus share one flag; touch focus may start the slideshow (verify) | `MemberCard.tsx` | FR-09 |
+| K5 | White on `#4285F4` about 3.6:1 | `globals.css` `.tp-hero` | NFR-07 |
+| K6 | Drifting circles cannot be paused | `PoppableBalloons.tsx` | NFR-08 |
+| K7 | Breadcrumb and "Back to team" lose the team | `ProfileView.tsx`, `ProfileNav.tsx` | FR-04 |
+| K8 | `/team` server HTML has no member cards (likely the empty `Suspense` fallback) | `app/team/page.tsx` | NFR-10 |
+| K9 | Page titles and descriptions are English only; skip link is English | `app/team/*`, `app/layout.tsx` | FR-06 |
+| K10 | Flip button combines `aria-pressed` with a changing label | `FlipCard.tsx` | NFR-06 |
+| K11 | No test runner; stress fixtures exist only in the HTML mock | repo | test plan |
+
+## 7. Restoring the Prototype after Approval
+`git merge blat` will **not** restore code that was removed with a later commit on this branch. Apply the source changes instead, then resolve conflicts:
+```bash
+git diff 767a325 1c93f92 -- src | git apply --3way
+```
+This diff also contains the site-wide translation work of use case [`02`](../02-content-audit-remediation/). Keep only the team parts in this feature's PR (see `02` `tasks.md`).
+
+## 8. Open Questions
+- Language switching: `<html lang>` is `en` in the server HTML and updates after load. Accept, or move to `/de` routes later?
+
+## 9. Verification
 ```bash
 npm run audit:use-cases
 npm run audit && npm run lint && npm run build

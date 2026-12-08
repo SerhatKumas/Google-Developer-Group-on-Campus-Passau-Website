@@ -1,6 +1,6 @@
 # Use Case Description: Team Member Profiles (Team Section Revamp)
 
-> **Status:** Draft — awaiting PR review. No implementation code until approved.
+> **Status:** Draft, awaiting spec review (updated 2026-12-08). A prototype was built before approval (commit `1c93f92`, to be kept on branch `blat`). No implementation merges until this spec is approved.
 > **Branch:** `feat/landing-team-profiles`
 > **Companion documents:** UI options plan → [`../profile-ui-experiments-plan.md`](../profile-ui-experiments-plan.md) · clickable mock-ups → [`../mocks/team-profile-mockups.html`](../mocks/team-profile-mockups.html) · content findings → [`../content-audit-report.md`](../content-audit-report.md) (team items T1–T8)
 
@@ -16,6 +16,7 @@ The Team section becomes a showcase of real people. Each team can have *n* membe
 - **Chapter organizer:** wants to add/remove members and teams by editing data only, without touching components.
 
 ## 3. Problem Statement
+*(State of `main`.)*
 - Today 14 of 15 members are placeholders (stock photos, invented names, guessed social URLs). Only the lead appears real.
 - Team and member counts are unknown and hard-coded copy ("4 teams", "250+") may not match reality.
 - Cards show a 3-line bio only; there is no way to learn more about a person.
@@ -35,6 +36,11 @@ The Team section becomes a showcase of real people. Each team can have *n* membe
 - Team counts derived from data (no hard-coded numbers).
 - EN/DE strings for all new UI labels.
 - Member intake process and consent (see `tasks.md`).
+- Card photo slideshow on hover and keyboard focus.
+- Team jump navigation with a shareable URL (`/team?team=<slug>`).
+- Decorative motion: drifting circles that can be popped, and cards fading in on scroll.
+- Profile URLs in the sitemap and per-profile metadata.
+- Development-only sample profile content for design review (never in production builds).
 
 ### Out-of-Scope
 - CMS / database for team data (static files for now; see `docs/rules/05-database-and-cms.md`).

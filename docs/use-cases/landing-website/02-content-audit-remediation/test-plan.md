@@ -16,6 +16,9 @@
 | TC-12 | Layout | DE at 360px | no overflow in nav, cards, badges |
 | TC-13 | Duplicates | search "250+" | only in `site.ts` (or removed) |
 | TC-14 | Links | partner/social URLs | all respond (manual run) |
+| TC-15 | Forms in DE | validation, success and error | all messages German |
+| TC-16 | Dates in DE | event card and detail | German format |
+| TC-17 | Hydration | stored language DE, reload each page | no console warnings |
 
 ## Edge Cases
 - Event spanning a DST change; event ending exactly now; partner with logo but `approved:false`; speaker without LinkedIn; very long German compound words.

@@ -1,34 +1,41 @@
 # Task Checklist: Team Member Profiles
 
+> Implementation boxes stay unchecked: the prototype (commit `1c93f92`, to be kept on `blat`) is not part of the spec PR and is not approved.
+
 ## Phase 0 — Content intake (start now, longest lead time)
 - [ ] Get the team list: number of teams, number of members per team, who leads
 - [ ] Send each member the intake form (name, role EN/DE, degree EN/DE, short + long bio, tech stack, hobbies, LinkedIn, Instagram, GitHub, photos, consent)
-- [ ] Photo spec: portrait ≥ 800×800, plus 0–4 extra photos; written consent to publish
+- [ ] Photo spec: portrait 4:5, ≥ 800×1000, plus up to 3 extra photos with EN/DE captions; written consent to publish
 - [ ] Track responses in a checklist; chase missing members
 
 ## Phase 1 — Specification
 - [x] Branch `feat/landing-team-profiles`
-- [ ] Complete spec files (this folder)
-- [x] HTML mock-ups built: `../mocks/team-profile-mockups.html` (plan: `../profile-ui-experiments-plan.md`)
-- [x] Review the mock-ups and record the choice in `ui-ux.md` §6 (E, full page, boundary off)
-- [x] Build plan written: `implementation-plan.md` (supersedes Phases 2–4 below where they differ)
-- [ ] Answer `implementation-plan.md` Q1–Q5
-- [ ] Propose rule 03 / CLAUDE.md rule 6 / `audit:team` change for optional social links
+- [x] HTML mock-ups and design choice (E, full page, boundary off)
+- [x] Build plan: `implementation-plan.md`
+- [x] Align spec files with the prototype (2026-12-08)
+- [ ] Reviewer decides: optional social links (and rule changes), hero colour, back-to-team behaviour, dropped fields
 - [ ] `npm run audit:use-cases`
-- [ ] Open spec-only PR, wait for approval / feedback
+- [ ] Spec-only PR with description filled in; wait for approval / feedback
 
-## Phase 2 — Data & services (after approval)
-- [ ] Extend types; add Zod schema
-- [ ] Replace placeholders in `src/data/team.ts` with real members
+## Phase 2 — Restore and data (after approval)
+- [ ] Restore team code (`spec.md` §7), leaving site-wide translations to use case `02`
+- [ ] Replace placeholders in `src/data/team.ts` with verified, consented members
 - [ ] Add photos in `public/images/team/<slug>/`
-- [ ] Add service functions; derive counts
+- [ ] Delete `team.preview.ts` once real content exists
 
-## Phase 3 — UI
-- [ ] Update `MemberCard` (View profile, 2-line description, translated Lead badge)
-- [ ] Build `/team/[slug]` and profile components
-- [ ] Translate `TeamView` and `team/page.tsx`
+## Phase 3 — Fix known gaps (`spec.md` §6)
+- [ ] K2 visible card focus
+- [ ] K3/K4 card slideshow state
+- [ ] K5 hero contrast
+- [ ] K6 pause control for circles
+- [ ] K7 keep team on the way back
+- [ ] K8 server-rendered member cards
+- [ ] K9 German metadata and skip link
+- [ ] K10 flip button semantics
+- [ ] Remove unused `profile.module.css`
+- [ ] Update social-link rules and `audit:team` if approved
 
 ## Phase 4 — Verification
-- [ ] `npm run audit:i18n`, `npm run audit`, `npm run lint`, `npm run build`
-- [ ] Manual QA matrix from `test-plan.md`
+- [ ] `npm run audit && npm run lint && npm run build`
+- [ ] Manual cases in `test-plan.md` with evidence
 - [ ] Ask for permission before any commit/push

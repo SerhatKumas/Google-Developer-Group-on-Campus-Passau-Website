@@ -23,8 +23,8 @@ The **Landing Website** is the digital front door for the GDG on Campus Passau c
 | Slug | Feature Name | Status |
 | :--- | :--- | :--- |
 | **[`00-example-use-case`](./00-example-use-case/)** | [Template / Blueprint] Example Use Case Specification | Reference Template |
-| **[`01-team-member-profiles`](./01-team-member-profiles/)** | Team section revamp: cards + detailed member profile pages | Draft — awaiting PR review |
-| **[`02-content-audit-remediation`](./02-content-audit-remediation/)** | Fix wrong/unverified content, EN/DE quality, i18n coverage, legal wording | Draft — awaiting PR review |
+| **[`01-team-member-profiles`](./01-team-member-profiles/)** | Team section revamp: cards + detailed member profile pages | Draft — awaiting spec review (prototype built, not approved) |
+| **[`02-content-audit-remediation`](./02-content-audit-remediation/)** | Fix wrong/unverified content, EN/DE quality, i18n coverage, legal wording | Draft — awaiting spec review (i18n coverage partly prototyped) |
 
 ### Supporting Documents
 - [`profile-ui-experiments-plan.md`](./profile-ui-experiments-plan.md) — plan for trying different stylish profile layouts on a dummy branch.

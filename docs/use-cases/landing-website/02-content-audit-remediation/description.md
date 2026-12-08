@@ -1,6 +1,6 @@
 # Use Case Description: Content Audit Remediation
 
-> **Status:** Draft — awaiting PR review. No implementation code until approved.
+> **Status:** Draft, awaiting spec review (updated 2026-12-08). Part of the i18n coverage (PR-D) was prototyped before approval (commit `1c93f92`, to be kept on branch `blat`). No implementation merges until this spec is approved.
 > **Findings source:** [`../content-audit-report.md`](../content-audit-report.md) (item IDs T/N/E/G/P/L below refer to that report).
 > **Related:** team items T1–T8 are fixed by [`../01-team-member-profiles/`](../01-team-member-profiles/); this use case covers everything else.
 

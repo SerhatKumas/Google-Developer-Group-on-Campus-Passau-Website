@@ -95,3 +95,34 @@ npm run audit:use-cases
 npm run audit && npm run lint && npm run build
 ```
 Exit code 0. Manual: EN/DE walkthrough of every page.
+
+## 6. Prototype Status: i18n Coverage (2026-12-08)
+
+Commit `1c93f92` (to be kept on branch `blat`) covers part of FR-06, FR-12, FR-13 and FR-15. It was built before approval and in the same commit as use case `01`, against NFR-06. Wording fixes L1–L14 and all other findings are **not** addressed.
+
+### 6.1 Approach used
+- UI strings: `src/i18n/pages/{types,en,de}.ts`, spread into `translations/{en,de}.ts`. TypeScript enforces matching keys.
+- Content: German **overlays** keyed by event slug, partner id, collaboration id and gallery id, applied by `src/i18n/localizeData.ts`; missing entries fall back to the English source. English overlays are empty. This replaces the `Localized` data fields proposed in `data-model.md`; **the reviewer should choose one approach.**
+- Server pages render a client view: `ContactView`, `DashboardView`, `EventDetailView`, `PartnersView`; headers of events and gallery moved into `EventsView` and `GalleryView`.
+- `formatBerlinDateTime(date, locale)` takes an optional locale.
+- Form validation messages are built from translations.
+
+### 6.2 Covered
+Events list, cards and detail (including calendar text and German event content), gallery and lightbox, home gallery strip, partners page, cards and inquiry form, contact page, form and copy button, dashboard, theme toggle and menu button labels. The team page is covered by use case `01`.
+
+### 6.3 Still open
+| ID | Gap |
+| :-- | :--- |
+| I1 | Impressum and privacy pages are English only |
+| I2 | Page titles and descriptions are English only |
+| I3 | Success and error messages returned by `/api/contact` and `/api/partners/inquire` are English and override the translated fallback |
+| I4 | Skip link, some image `alt` texts on the home hero and some header/footer labels are hardcoded |
+| I5 | `<html lang>` is `en` in the server HTML and updates after load |
+| I6 | German dates read "Sa., 5 Dez. 2026"; German style is "5. Dez." |
+| I7 | `audit:i18n` checks only `translations/`, not `pages/` or the content overlays |
+| I8 | Known content errors were carried into translations: "Gemini 1.5" (E2) and "250+" (N1) |
+| I9 | German text has not been reviewed by a native speaker; no manual EN/DE walkthrough is recorded |
+| I10 | Overlays for agenda and speakers match by position, so reordering the source data mismatches them |
+
+### 6.4 Restoring after approval
+`git merge blat` will not restore code removed by a later commit. Take the files in 6.1 and 6.2 from commit `1c93f92` on a separate branch (`feat/landing-i18n-coverage`). Shared files (`i18n/types.ts`, `translations/{en,de}.ts`, `pages/*`, `globals.css`, `lib/utils.ts`) contain both features and must be split by hand.
