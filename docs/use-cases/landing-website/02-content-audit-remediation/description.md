@@ -24,7 +24,7 @@ An audit of the landing website content found content that is wrong (hackathon d
 ## 4. Value & Success Metrics
 - 0 🔴 findings and 0 unverified 🟠 claims left in the report at launch (each either fixed, confirmed by its owner, or removed).
 - Each number/claim has exactly one source in the repo.
-- `npm run audit:i18n` parity stays at 100% **and** every page has a German version (or an explicitly documented exception).
+- `npm run audit:i18n` parity stays at 100% **and** every non-legal page has German visible text once the visitor selects DE.
 - A new automated content check runs in CI and fails on date/weekday mismatches, gallery items for future events, and unapproved partners.
 
 ## 5. Scope

@@ -8,10 +8,10 @@ Record for each case: result, browser/device, date, and a screenshot or short re
 | TC-01 | Data validation | invalid or duplicate slug | build fails | |
 | TC-02 | `/team` | 1-member team | card renders, "1 member", no gaps | |
 | TC-03 | `/team` | 12-member team | grid wraps | |
-| TC-04 | Card | member lacks some socials | only existing buttons, no gaps | |
+| TC-04 | Card | every published member | LinkedIn and Instagram present; GitHub/website only if given | |
 | TC-05 | `/team/[slug]` | unknown slug | 404 | |
-| TC-06 | Profile | no stack, hobbies, fun fact, extra photos | no flip button or slideshow controls | |
-| TC-07 | i18n | toggle EN↔DE on team and profile | all text and `<html lang>` switch | |
+| TC-06 | Profile | `test-minimal`: no stack, hobbies, fun fact, extra photos | no flip button or slideshow controls | |
+| TC-07 | i18n | toggle EN↔DE on team and profile, then reload | visible text and `<html lang>` follow the choice | |
 | TC-08 | Images | broken photo URL | initials or next photo | |
 | TC-09 | Keyboard | Tab through team and profile | logical order, **focus always visible**, hidden face skipped | |
 | TC-10 | Screen reader (VoiceOver) | card, socials, slideshow, flip | names and states are announced correctly | |
@@ -26,9 +26,15 @@ Record for each case: result, browser/device, date, and a screenshot or short re
 | TC-19 | Hydration | stored language DE, reload | no console warnings | |
 | TC-20 | Server HTML | view source of `/team` | member names and profile links present | |
 | TC-21 | Production build | preview data | no invented stack, hobbies or facts shown | |
+| TC-22 | Withdrawal: lists | after removal and redeploy | gone from team list, counts, previous/next and event speakers | |
+| TC-23 | Withdrawal: URL | open `/team/<slug>` directly | 404 | |
+| TC-24 | Withdrawal: sitemap | read `/sitemap.xml` | no URL for the member | |
+| TC-25 | Withdrawal: assets | request each original photo URL and its `/_next/image` URL | not served | |
+| TC-26 | Publishability | build with `test-incomplete` | build fails | |
+| TC-27 | First load | view source of a profile URL | `lang="en"`, English title and description (accepted scope) | |
 
 ## Fixtures
-`test-minimal` and `test-long` (see `data-model.md` §4) for TC-02, TC-06 and TC-17.
+`test-minimal` and `test-long` (see `data-model.md` §4) for TC-02, TC-06 and TC-17; `test-incomplete` for TC-26. Use a test record, never a real member, to rehearse TC-22 to TC-25.
 
 ## Commands
 ```bash

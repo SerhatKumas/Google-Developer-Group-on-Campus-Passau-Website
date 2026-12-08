@@ -26,7 +26,7 @@ Monogram = initials in a `rounded-2xl` tile using the Google colour of the partn
 Numbers unchanged visually; a member count that is unconfirmed renders the "Growing community" label (translated) instead of "250+".
 
 ## 4. Language
-- Toggle behaviour unchanged; `<html lang>` updates; German strings may be longer (+30%) → check wrapping of nav, cards, badges at 360px.
+- Toggle behaviour unchanged; `<html lang>` updates after load; German strings may be longer (+30%) → check wrapping of nav, cards, badges at 360px.
 - Pluralisation: "1 member / 2 members", "1 Mitglied / 2 Mitglieder".
 
 ## 5. Accessibility

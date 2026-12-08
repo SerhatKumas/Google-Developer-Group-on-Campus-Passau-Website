@@ -20,7 +20,7 @@
 ## 2. Team Page
 ```text
 +--------------------------------------+
-| [photo / initials]        (LEAD)     |  hover/focus: photo story + progress bar + caption
+| [portrait]                (LEAD)     |  hover/focus: photo story + progress bar + caption
 | Name                                 |
 | (• Role badge)                       |
 | 🎓 B.Sc. Computer Science            |
@@ -47,7 +47,7 @@ Desktop (≥ 760px)                     Mobile
 - **Front:** photos with a Google-colour story bar, Lead badge, member number, pause/play, tap zones (left 35% previous, right 65% next), hold to pause.
 - **Back:** tech chips (cycling Google colours), hobby pills with emoji, fun fact. Scrolls if long.
 - Card has a white edge and soft shadow; no coloured boundary, name plate or counts.
-- Missing data: empty sections are omitted; long text wraps.
+- Missing optional data: empty sections are omitted; long text wraps. Initials appear only if a portrait fails to load.
 
 ## 4. Tokens
 Team accent from `team.accentColor`; surfaces and text from the existing CSS variables; `--paper` (`#FFFFFF`) and `--ink` (`#202124`) are fixed in both themes. Hero background: `--google-blue-hover` (proposed; prototype uses `--google-blue`). Buttons `rounded-full`, cards `rounded-3xl`.

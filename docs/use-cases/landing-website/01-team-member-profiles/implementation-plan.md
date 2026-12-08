@@ -4,6 +4,7 @@
 > **Visual reference:** [`../mocks/team-profile-mockups.html`](../mocks/team-profile-mockups.html). Open with `?view=profile&design=E&container=page&boundary=off`.
 > **Branch:** `feat/landing-team-profiles`. Per the team workflow, code starts only **after the spec PR is approved**.
 > **Prototype note (2026-12-08):** this plan was carried out before approval (commit `1c93f92`, to be kept on branch `blat`). Differences and open gaps are listed in [`spec.md`](./spec.md) §5 and §6.
+> **Decisions (2026-12-08), replacing Q4, Q5 and any text below about optional socials or members without a portrait:** LinkedIn, Instagram, portrait and study programme are mandatory; German server output is deferred.
 
 ---
 
@@ -38,8 +39,8 @@ Workbench controls, scorecard, designs A–D and F, drawer, green/yellow boundar
 | Q1 | White text on `#4285F4` is about 3.6:1, below WCAG AA (4.5:1) for the bio and other small text, and balloons pass behind it. | Use `--google-blue-hover` `#1A73E8` (about 4.5:1) for the hero and keep large balloons out of the text column. Alternative: keep `#4285F4` and put a light panel behind the text. |
 | Q2 | Other micro-elements were not mentioned. | Mock defaults: 4-colour chips, icon pills, icon social buttons, classic team card, motion on. |
 | Q3 | Is the `/team` redesign included, or only the profile page? | Included (Phase 4). |
-| Q4 | Optional socials conflict with `CLAUDE.md` rule 6, rule 03 §4 and agent docs. | Change the rules in the same PR; needs CODEOWNERS approval. |
-| Q5 | What appears for members who have not sent extra photos or profile text? | Portrait or initials only, no story bar; empty sections hidden. Never stock photos. |
+| Q4 | Optional socials conflict with `CLAUDE.md` rule 6 and rule 03 §4. | **Decided:** keep the rule; both links mandatory. |
+| Q5 | What appears for members who have not sent extra photos or profile text? | **Decided:** portrait only, no story bar; empty sections hidden. No portrait means not published. |
 
 ---
 
@@ -51,16 +52,16 @@ Workbench controls, scorecard, designs A–D and F, drawer, green/yellow boundar
 3. Commit and open the **spec-only PR** (only with your permission). Wait for approval or feedback.
 
 ### Phase 1: Content intake (start now, runs in parallel)
-Per member: name, role (EN/DE), degree (EN/DE), short and long bio (EN/DE), tech stack (≤12), hobbies with emoji, fun fact, LinkedIn / Instagram / GitHub (whichever exist), **1 professional portrait + up to 3 pictures** with captions (EN/DE), written consent.
+Per member: name, role (EN/DE), degree (EN/DE), short and long bio (EN/DE), tech stack (≤12), hobbies with emoji, fun fact, LinkedIn and Instagram (mandatory), GitHub (if any), **1 professional portrait + up to 3 pictures** with captions (EN/DE), written consent.
 Photo spec: 4:5, at least 800×1000, JPG/WebP, about 200 KB or less. Location: `public/images/team/<slug>/portrait.jpg`, `01.jpg`–`03.jpg`.
 
 ### Phase 2: Data and services
 | File | Change |
 | :--- | :--- |
-| `src/types/index.ts` | Add `Localized`, `TeamMemberProfile`, `slug`, optional `profile`; `role`/`major` become `Localized`; all `SocialLinks` optional. Extra photos: `gallery` max **3**. |
+| `src/types/index.ts` | Add `Localized`, `TeamMemberProfile`, `slug`, optional `profile`; `role`/`major` become `Localized`; `linkedin` and `instagram` required, `github` and `website` optional. Extra photos: `gallery` max **3**. |
 | `src/data/team.ts` | Add slugs (`serhat-kumas`); convert fields; replace placeholders as intake arrives. |
 | `src/services/index.ts` | Add `getTeamMemberBySlug`, `getTeamMemberSlugs`, `getAdjacentMembers`, member number. Validate data with `zod` (already a dependency) so bad data fails the build. |
-| `MemberCard.tsx`, `TeamView.tsx` | Update for the new types **in the same commit** so the build stays green. Render each social button only if present. |
+| `MemberCard.tsx`, `TeamView.tsx` | Update for the new types **in the same commit** so the build stays green. Always render LinkedIn and Instagram; others only if present. |
 
 Check: `npm run lint && npm run build`.
 
@@ -103,7 +104,6 @@ src/components/team/profile/
 - New `team.*` keys in `i18n/types.ts`, `en.ts`, `de.ts` (Lead, Flip card, Show front, Full profile, Tech stack, Hobbies, Fun fact, Previous, Next, Back to team, photo controls, member/members).
 - Locale is client-side, so static HTML and metadata are English; German applies after load.
 - `src/app/sitemap.ts`: add one URL per member.
-- If Q4 is approved: update `CLAUDE.md`, `AGENTS.md`, `docs/agents/*`, `docs/rules/03-frontend-standards.md`, `.github/copilot-instructions.md`, the team audit playbook and `scripts/audit/team.mjs`.
 
 ### Phase 6: Verification
 ```bash
@@ -125,7 +125,6 @@ Manual (`npm run dev`), compared side by side with the mock:
 2. `feat(team): add member profile page with flip card`
 3. `feat(team): redesign team page with profile links`
 4. `feat(team): add profile translations and sitemap entries`
-5. `docs(rules): make member social links optional`
 
 ## 5. Risks
 | Risk | Mitigation |

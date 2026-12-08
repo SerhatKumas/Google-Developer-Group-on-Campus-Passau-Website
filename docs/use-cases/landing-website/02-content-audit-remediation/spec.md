@@ -48,10 +48,10 @@ public/images/{gallery,partners}/  # real, approved assets only
 ### Translations & wording (L1–L14) — see glossary in §4.
 
 ### i18n coverage (§7)
-- Move hardcoded English strings (team/events/gallery/partners/contact/dashboard/legal pages and `MemberCard`, `PartnerCard`, `PillarCard`) into `Translations`.
+- Move hardcoded English strings (team/events/gallery/partners/contact/dashboard pages and `MemberCard`, `PartnerCard`, `PillarCard`) into `Translations`. Legal pages are excluded from this release.
 - Server pages receive translated strings through a small client wrapper or the existing `LanguageContext`.
-- `lang`: update `document.documentElement.lang` from the language-change **event handler** (not `setState` in an effect) and persist the choice (cookie/localStorage via `useSyncExternalStore`). Known limitation: static HTML is still `lang="en"` until hydration. **Decision needed:** accept this, or move to route-based i18n (`/de`) in a later use case.
-- Metadata: `generateMetadata` titles/descriptions in both languages (requires a locale source; with client-only locale, keep EN metadata and add `alternates`/`hreflang` in the route-based follow-up).
+- **Locale source (decided 2026-12-08):** the visitor's choice stored in the browser, read through `LanguageContext` with `useSyncExternalStore`. `document.documentElement.lang` is set when that choice is applied or changed.
+- **First load (decided 2026-12-08):** server HTML has `lang="en"` with English text, titles and descriptions. Bilingual server output (`/de` routes, `hreflang`) is deferred to a later use case. This release verifies German only after the page has loaded in the browser.
 
 ### Legal (§8)
 - Replace "§ 5 TMG / Telemediengesetz" by "§ 5 DDG / Digitale-Dienste-Gesetz" (DE and EN headings).
@@ -113,11 +113,11 @@ Events list, cards and detail (including calendar text and German event content)
 ### 6.3 Still open
 | ID | Gap |
 | :-- | :--- |
-| I1 | Impressum and privacy pages are English only |
-| I2 | Page titles and descriptions are English only |
+| I1 | Impressum and privacy pages are English only (excluded from this release) |
+| I2 | Page titles and descriptions are English only (accepted; deferred) |
 | I3 | Success and error messages returned by `/api/contact` and `/api/partners/inquire` are English and override the translated fallback |
 | I4 | Skip link, some image `alt` texts on the home hero and some header/footer labels are hardcoded |
-| I5 | `<html lang>` is `en` in the server HTML and updates after load |
+| I5 | `<html lang>` is `en` in the server HTML and updates after load (accepted; deferred) |
 | I6 | German dates read "Sa., 5 Dez. 2026"; German style is "5. Dez." |
 | I7 | `audit:i18n` checks only `translations/`, not `pages/` or the content overlays |
 | I8 | Known content errors were carried into translations: "Gemini 1.5" (E2) and "250+" (N1) |

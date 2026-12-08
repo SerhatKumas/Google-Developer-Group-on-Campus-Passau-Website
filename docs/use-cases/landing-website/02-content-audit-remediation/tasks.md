@@ -20,14 +20,15 @@ Content Verification Register — fill the owner/status columns:
 - [x] Findings documented (`../content-audit-report.md`)
 - [ ] Complete this folder, `npm run audit:use-cases`
 - [ ] Spec-only PR; wait for approval / feedback
-- [ ] Decisions: events bilingual scope (FR-06); `lang`/metadata approach; wording glossary approval
+- [x] Decision: one browser-side locale source; German server output and legal pages deferred (2026-12-08)
+- [ ] Decisions: events bilingual scope (FR-06); wording glossary approval
 - [ ] Decision: translation overlays (prototype) or `Localized` data fields (`spec.md` §6.1)
 
 ## Phase 3 — Implementation as separate PRs (after approval, one topic each)
 - [ ] **PR-A** `fix/content-de-translations` — L1–L14 wording, FAQ single source (L4/FR-11), pluralisation (T8), tone (T7)
 - [ ] **PR-B** `fix/events-data-accuracy` — E1, E2, rooms/addresses, remove unconfirmed claims, speakers by `memberSlug` (depends on `01` slugs)
 - [ ] **PR-C** `fix/gallery-and-partners` — gallery rule + empty state, partner `approved`/monogram, FIM rename, re-categorise
-- [ ] **PR-D** `feat/landing-i18n-coverage` — hardcoded pages to translations, `lang`, metadata, bilingual events
+- [ ] **PR-D** `feat/landing-i18n-coverage` — hardcoded pages to translations, `lang` after load, form messages, bilingual events
   - Prototype exists in commit `1c93f92` (`spec.md` §6); close gaps I1–I10 before review
 - [ ] **PR-E** `fix/legal-ddg-update` — § 5 DDG wording after reviewer approval; privacy mention of team data
 - [ ] **PR-F** `chore/content-audit-script` — `scripts/audit/content.mjs` + `npm run audit:content`, CI

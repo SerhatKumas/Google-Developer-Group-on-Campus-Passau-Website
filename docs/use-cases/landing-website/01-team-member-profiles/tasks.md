@@ -4,16 +4,19 @@
 
 ## Phase 0 — Content intake (start now, longest lead time)
 - [ ] Get the team list: number of teams, number of members per team, who leads
-- [ ] Send each member the intake form (name, role EN/DE, degree EN/DE, short + long bio, tech stack, hobbies, LinkedIn, Instagram, GitHub, photos, consent)
+- [ ] Send each member the intake form: mandatory name, role EN/DE, study programme EN/DE, portrait, LinkedIn, Instagram and consent; optional bios, tech stack, hobbies, GitHub, extra photos
 - [ ] Photo spec: portrait 4:5, ≥ 800×1000, plus up to 3 extra photos with EN/DE captions; written consent to publish
 - [ ] Track responses in a checklist; chase missing members
+- [ ] Leave out anyone missing a mandatory item; never guess a link
+- [ ] Name who handles withdrawal requests and keeps the consent records
 
 ## Phase 1 — Specification
 - [x] Branch `feat/landing-team-profiles`
 - [x] HTML mock-ups and design choice (E, full page, boundary off)
 - [x] Build plan: `implementation-plan.md`
 - [x] Align spec files with the prototype (2026-12-08)
-- [ ] Reviewer decides: optional social links (and rule changes), hero colour, back-to-team behaviour, dropped fields
+- [x] Social links mandatory; German server output deferred (2026-12-08)
+- [ ] Reviewer decides: hero colour, back-to-team behaviour, dropped fields, photos in Git history
 - [ ] `npm run audit:use-cases`
 - [ ] Spec-only PR with description filled in; wait for approval / feedback
 
@@ -30,10 +33,10 @@
 - [ ] K6 pause control for circles
 - [ ] K7 keep team on the way back
 - [ ] K8 server-rendered member cards
-- [ ] K9 German metadata and skip link
+- [ ] K9 German skip link
+- [ ] K12 enforce mandatory fields
 - [ ] K10 flip button semantics
 - [ ] Remove unused `profile.module.css`
-- [ ] Update social-link rules and `audit:team` if approved
 
 ## Phase 4 — Verification
 - [ ] `npm run audit && npm run lint && npm run build`

@@ -15,8 +15,8 @@
 | FR-09 | Partner/organisation names and URLs are correct and link-checked (e.g. "FIM" not "FMI"). | P3, P4 |
 | FR-10 | All EN↔DE wording issues L1–L14 are fixed according to the glossary in `spec.md` §4. | L1–L14 |
 | FR-11 | FAQ text has one source (translations); `faq.ts` duplication is removed or generated from it; FAQ-3 names the correct page. | L4 |
-| FR-12 | `<html lang>` follows the selected language; page metadata is available in both languages. | §7 |
-| FR-13 | Hardcoded English UI text on team, events, gallery, partners, contact, dashboard and legal pages moves to the translation files. | §7 |
+| FR-12 | The visitor's language choice (one browser-side source, shared with use case `01`) switches visible text and `<html lang>` and survives a reload. Server HTML, page titles and descriptions stay English in this release; German server output is deferred to a `/de` routes use case. | §7 |
+| FR-13 | Hardcoded English UI text on team, events, gallery, partners, contact and dashboard pages, including form validation, success and error messages, moves to the translation files. Legal pages stay English until an authorized person approves German wording. | §7 |
 | FR-14 | The Impressum cites § 5 DDG; legal pages reviewed and approved by an authorized person; privacy notice mentions published team data/photos. | §8 |
 | FR-15 | Singular/plural handled in UI strings ("1 member"). | T8 |
 
@@ -33,6 +33,6 @@
 1. **Given** the Civic Hackathon, **when** its page is rendered, **then** the weekday names in the agenda match the dates and the duration statement is true.
 2. **Given** today's date is before an event ends, **when** the gallery loads, **then** no photo for that event appears.
 3. **Given** a partner without an approved logo, **when** `/partners` loads, **then** a text/monogram card appears and no stock photo.
-4. **Given** the language is DE, **when** any public page loads, **then** it is German and `<html lang="de">`.
+4. **Given** the visitor has selected DE, **when** any non-legal public page has loaded, **then** its visible text is German and `<html lang="de">`.
 5. **Given** the stats strip, **then** every number traces to one source with a verification date or is computed.
 6. **Given** `npm run audit`, **then** the new content checks pass.

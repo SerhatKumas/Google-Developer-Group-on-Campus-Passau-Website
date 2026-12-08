@@ -1,7 +1,8 @@
 # Plan: Stylish Team Profile UI — Experiments on a Dummy Branch
 
 > **Purpose:** try several ways to showcase a team member's profile, compare them side by side, then pick one for the real implementation of `01-team-member-profiles`.
-> **Status:** HTML mock-up built and ready for review at [`mocks/team-profile-mockups.html`](./mocks/team-profile-mockups.html) (open by double-click). No Next.js code and no experiments branch yet — those start only after a design + container is chosen.
+> **Status:** design chosen. The HTML mock-up is at [`mocks/team-profile-mockups.html`](./mocks/team-profile-mockups.html) (open by double-click).
+> **Superseded (2026-12-08):** statements here and in the mock about hiding missing social links no longer apply. LinkedIn and Instagram are mandatory for published members.
 > **Outcome (2026-12-06):** design **E**, full page, picture colour boundary off. Build steps: [`01-team-member-profiles/implementation-plan.md`](./01-team-member-profiles/implementation-plan.md). No Next.js experiments branch is needed.
 > **Parent use case:** [`01-team-member-profiles`](./01-team-member-profiles/) — the chosen design is recorded in its `ui-ux.md`.
 > **Decisions so far:** colours from the repo tokens; fonts as currently used in the repo (Plus Jakarta Sans + Inter); social buttons the member does not have are **hidden**; the key comparison is **full page vs. slide-over drawer**.

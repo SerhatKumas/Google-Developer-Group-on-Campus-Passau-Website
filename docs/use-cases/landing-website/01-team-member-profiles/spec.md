@@ -67,7 +67,8 @@ public/images/team/<slug>/      # planned for real photos; not created yet
 - **Fonts / colours (decided):** current repo fonts and Google tokens.
 - **Design and container (decided 2026-12-06):** design E, full page, picture colour boundary off. No drawer.
 - **Previous / next:** within the member's team, no wrap-around.
-- **Optional social links (proposed, needs CODEOWNERS approval):** a missing link is not shown. Conflicts with `docs/rules/03-frontend-standards.md` §4, `CLAUDE.md` rule 6, the PR template and `audit:team`; none are changed yet.
+- **Social links (decided 2026-12-08):** LinkedIn and Instagram are mandatory, following the existing member-card rule. No rule, checklist or audit changes. GitHub and website are optional.
+- **Language (decided 2026-12-08):** one locale source for use cases `01` and `02`: the visitor's choice in the browser. German server output is deferred to a later `/de` routes use case.
 - **Hero colour (proposed):** `#1A73E8` for contrast.
 - **Back to team (proposed):** keep the team in the URL.
 
@@ -92,9 +93,10 @@ public/images/team/<slug>/      # planned for real photos; not created yet
 | K6 | Drifting circles cannot be paused | `PoppableBalloons.tsx` | NFR-08 |
 | K7 | Breadcrumb and "Back to team" lose the team | `ProfileView.tsx`, `ProfileNav.tsx` | FR-04 |
 | K8 | `/team` server HTML has no member cards (likely the empty `Suspense` fallback) | `app/team/page.tsx` | NFR-10 |
-| K9 | Page titles and descriptions are English only; skip link is English | `app/team/*`, `app/layout.tsx` | FR-06 |
+| K9 | Skip link is English | `app/layout.tsx` | FR-06 |
 | K10 | Flip button combines `aria-pressed` with a changing label | `FlipCard.tsx` | NFR-06 |
 | K11 | No test runner; stress fixtures exist only in the HTML mock | repo | test plan |
+| K12 | Social links, study programme and portrait are optional in types and schema; nothing enforces publishability | `types/index.ts`, `services/teamSchema.ts` | FR-14 |
 
 ## 7. Restoring the Prototype after Approval
 `git merge blat` will **not** restore code that was removed with a later commit on this branch. Apply the source changes instead, then resolve conflicts:
@@ -103,8 +105,13 @@ git diff 767a325 1c93f92 -- src | git apply --3way
 ```
 This diff also contains the site-wide translation work of use case [`02`](../02-content-audit-remediation/). Keep only the team parts in this feature's PR (see `02` `tasks.md`).
 
-## 8. Open Questions
-- Language switching: `<html lang>` is `en` in the server HTML and updates after load. Accept, or move to `/de` routes later?
+## 8. Removal Procedure (consent withdrawn)
+1. Delete the member's record from `team.ts` and any event speaker entry naming them.
+2. Delete `public/images/team/<slug>/`.
+3. Redeploy and purge the host's CDN and image-optimizer caches.
+4. Run test cases TC-22 to TC-25 and record the date of the request and of the check.
+
+**Open question:** deleted photos stay in Git history. The reviewer to decide whether that is acceptable or whether member photos should be stored outside the repository.
 
 ## 9. Verification
 ```bash

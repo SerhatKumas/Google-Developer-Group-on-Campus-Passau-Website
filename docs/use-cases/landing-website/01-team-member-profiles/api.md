@@ -21,4 +21,4 @@ No HTTP routes are added. Data is static and resolved at build time through the 
 | `/team/[slug]` | static via `generateStaticParams`, `dynamicParams = false`, `revalidate = 60` | 404 |
 
 ## Metadata (profile)
-English only: title `<Name> | Team` (site template appended), description = `bioShort`, else first paragraph of `bioLong`, else role; Open Graph image = portrait.
+English only (accepted for this release): title `<Name> | Team` (site template appended), description = `bioShort`, else first paragraph of `bioLong`, else role; Open Graph image = portrait.
