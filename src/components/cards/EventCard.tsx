@@ -7,20 +7,18 @@ import { EventItem } from "@/types";
 import { formatBerlinDateTime, generateGoogleCalendarUrl, generateIcsFile } from "@/lib/utils";
 import { Calendar, MapPin, ArrowUpRight, Download, CalendarPlus, ChevronDown } from "lucide-react";
 import { useLanguage } from "@/i18n/LanguageContext";
-import { localizeEvent } from "@/i18n/localizeData";
 
 interface EventCardProps {
   event: EventItem;
 }
 
-export function EventCard({ event: sourceEvent }: EventCardProps) {
+export function EventCard({ event }: EventCardProps) {
   const [calendarOpen, setCalendarOpen] = useState(false);
-  const { t, locale } = useLanguage();
-  const event = localizeEvent(sourceEvent, t);
+  const { t } = useLanguage();
 
   const googleCalUrl = generateGoogleCalendarUrl({
     title: event.title,
-    description: `${event.summary}\n\n${t.common.locationLabel}: ${event.location}${event.room ? ` (${event.room})` : ""}\n${t.common.moreDetails}: https://gdgpassau.de/events/${event.slug}`,
+    description: `${event.summary}\n\nLocation: ${event.location}${event.room ? ` (${event.room})` : ""}\nMore details: https://gdgpassau.de/events/${event.slug}`,
     location: `${event.location}${event.room ? `, ${event.room}` : ""}`,
     startDate: event.startDate,
     endDate: event.endDate,
@@ -29,7 +27,7 @@ export function EventCard({ event: sourceEvent }: EventCardProps) {
   const handleDownloadIcs = () => {
     const icsContent = generateIcsFile({
       title: event.title,
-      description: `${event.summary}\n\n${t.common.locationLabel}: ${event.location}`,
+      description: `${event.summary}\n\nLocation: ${event.location}`,
       location: `${event.location}${event.room ? `, ${event.room}` : ""}`,
       startDate: event.startDate,
       endDate: event.endDate,
@@ -88,7 +86,7 @@ export function EventCard({ event: sourceEvent }: EventCardProps) {
           {/* Top Badges */}
           <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
             <span className="px-2.5 py-1 rounded-full text-xs font-semibold bg-white/95 dark:bg-neutral-900/95 text-[#202124] dark:text-[#F1F3F4] backdrop-blur-xs shadow-xs">
-              {t.eventsPage.categories[event.category] ?? event.category}
+              {event.category}
             </span>
             {getStatusBadge(event.status)}
           </div>
@@ -97,7 +95,7 @@ export function EventCard({ event: sourceEvent }: EventCardProps) {
           <div className="absolute bottom-3 left-3 right-3 text-white">
             <div className="flex items-center gap-1.5 text-xs font-medium text-white/90">
               <Calendar className="w-3.5 h-3.5 text-[#4285F4]" />
-              <span suppressHydrationWarning>{formatBerlinDateTime(event.startDate, locale)}</span>
+              <span suppressHydrationWarning>{formatBerlinDateTime(event.startDate)}</span>
             </div>
           </div>
         </div>
@@ -139,7 +137,7 @@ export function EventCard({ event: sourceEvent }: EventCardProps) {
               onClick={() => setCalendarOpen(!calendarOpen)}
               type="button"
               className="inline-flex items-center gap-1 text-xs font-medium px-3 py-1.5 rounded-full bg-neutral-100 hover:bg-neutral-200 dark:bg-neutral-800 dark:hover:bg-neutral-700 text-[#202124] dark:text-[#F1F3F4] transition-colors"
-              aria-label={t.common.addEventToCalendar}
+              aria-label="Add event to calendar"
             >
               <CalendarPlus className="w-3.5 h-3.5 text-[#4285F4]" />
               <span className="hidden sm:inline">{t.events.addToCalendar}</span>

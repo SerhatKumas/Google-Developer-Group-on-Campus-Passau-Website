@@ -1,38 +1,6 @@
 import { Translations } from "../types";
-import { dePages } from "../pages/de";
 
 export const de: Translations = {
-  ...dePages,
-  team: {
-    lead: "Leitung",
-    breadcrumb: "Brotkrumennavigation",
-    breadcrumbRoot: "Team",
-    flipCard: "Karte umdrehen",
-    showFront: "Vorderseite zeigen",
-    viewProfile: "Profil ansehen",
-    fullProfile: "Über mich",
-    techStack: "Tech-Stack",
-    hobbies: "Hobbys",
-    funFact: "Fun Fact",
-    moreProfiles: "Weitere Profile",
-    previous: "Zurück",
-    next: "Weiter",
-    backToTeam: "Zurück zum Team",
-    photoOf: "Foto von {name}",
-    previousPhoto: "Vorheriges Foto",
-    nextPhoto: "Nächstes Foto",
-    showPhoto: "Foto {n} von {total} zeigen",
-    playSlideshow: "Diashow abspielen",
-    pauseSlideshow: "Diashow pausieren",
-    socialOn: "{name} auf {network}",
-    teams: {
-      executive: "Vorstand",
-      tech: "Team Technik & Software",
-      events: "Team Events & Partnerschaften",
-      marketing: "Team Social Media & Marketing",
-      "community-law": "Team Community, Recht & Organisation",
-    },
-  },
   nav: {
     home: "Startseite",
     team: "Team",

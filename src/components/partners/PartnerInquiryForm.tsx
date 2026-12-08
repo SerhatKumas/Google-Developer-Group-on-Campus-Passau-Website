@@ -1,29 +1,23 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Send, CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
-import { useLanguage } from "@/i18n/LanguageContext";
-import type { Translations } from "@/i18n/types";
 
-const createPartnerInquirySchema = (v: Translations["partnerForm"]["validation"]) =>
-  z.object({
-    organizationName: z.string().min(2, v.organization),
-    organizationType: z.enum(["company", "student_group", "university"]),
-    contactName: z.string().min(2, v.contact),
-    email: z.string().email(v.email),
-    collaborationInterest: z.string().min(2, v.interest),
-    message: z.string().min(10, v.message),
-  });
+const partnerInquirySchema = z.object({
+  organizationName: z.string().min(2, "Organization name is required"),
+  organizationType: z.enum(["company", "student_group", "university"]),
+  contactName: z.string().min(2, "Contact person name is required"),
+  email: z.string().email("Valid email address is required"),
+  collaborationInterest: z.string().min(2, "Please select an interest"),
+  message: z.string().min(10, "Please provide more details (minimum 10 characters)"),
+});
 
-type PartnerInquiryFormData = z.infer<ReturnType<typeof createPartnerInquirySchema>>;
+type PartnerInquiryFormData = z.infer<typeof partnerInquirySchema>;
 
 export function PartnerInquiryForm() {
-  const { t } = useLanguage();
-  const f = t.partnerForm;
-  const partnerInquirySchema = useMemo(() => createPartnerInquirySchema(f.validation), [f.validation]);
   const [serverStatus, setServerStatus] = useState<{
     type: "success" | "error" | null;
     message: string;
@@ -56,19 +50,19 @@ export function PartnerInquiryForm() {
       if (response.ok && resJson.success) {
         setServerStatus({
           type: "success",
-          message: resJson.message || f.success,
+          message: resJson.message || "Thank you! We received your inquiry and will reply soon.",
         });
         reset();
       } else {
         setServerStatus({
           type: "error",
-          message: resJson.error || f.submitFailed,
+          message: resJson.error || "Failed to submit inquiry. Please try again.",
         });
       }
     } catch {
       setServerStatus({
         type: "error",
-        message: f.networkError,
+        message: "Network error occurred. Please try again or reach out directly via email.",
       });
     }
   };
@@ -78,10 +72,10 @@ export function PartnerInquiryForm() {
       <div className="max-w-xl mx-auto space-y-6">
         <div className="text-center space-y-2">
           <h3 className="text-2xl font-bold text-[#202124] dark:text-[#F1F3F4] font-display">
-            {f.title}
+            Partner With GDG on Campus Passau
           </h3>
           <p className="text-xs sm:text-sm text-[#5F6368] dark:text-[#9AA0A6]">
-            {f.subtitle}
+            Connect your company, startup, or student initiative directly with our community.
           </p>
         </div>
 
@@ -104,11 +98,11 @@ export function PartnerInquiryForm() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-[#202124] dark:text-[#F1F3F4] mb-1">
-                {f.organizationName}
+                Organization Name *
               </label>
               <input
                 {...register("organizationName")}
-                placeholder={f.organizationNamePlaceholder}
+                placeholder="e.g. Google Munich / Tech Club"
                 className="w-full px-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#121316] border border-[#E8EAED] dark:border-[#2D2F34] focus:ring-2 focus:ring-[#4285F4] focus:outline-none"
               />
               {errors.organizationName && (
@@ -118,15 +112,15 @@ export function PartnerInquiryForm() {
 
             <div>
               <label className="block text-xs font-semibold text-[#202124] dark:text-[#F1F3F4] mb-1">
-                {f.organizationType}
+                Organization Type *
               </label>
               <select
                 {...register("organizationType")}
                 className="w-full px-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#121316] border border-[#E8EAED] dark:border-[#2D2F34] focus:ring-2 focus:ring-[#4285F4] focus:outline-none"
               >
-                <option value="company">{f.types.company}</option>
-                <option value="student_group">{f.types.student_group}</option>
-                <option value="university">{f.types.university}</option>
+                <option value="company">Company / Industry Sponsor</option>
+                <option value="student_group">Fellow Student Initiative</option>
+                <option value="university">University Faculty / Department</option>
               </select>
             </div>
           </div>
@@ -135,11 +129,11 @@ export function PartnerInquiryForm() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-semibold text-[#202124] dark:text-[#F1F3F4] mb-1">
-                {f.contactPerson}
+                Contact Person *
               </label>
               <input
                 {...register("contactName")}
-                placeholder={f.contactPlaceholder}
+                placeholder="Full Name"
                 className="w-full px-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#121316] border border-[#E8EAED] dark:border-[#2D2F34] focus:ring-2 focus:ring-[#4285F4] focus:outline-none"
               />
               {errors.contactName && (
@@ -149,12 +143,12 @@ export function PartnerInquiryForm() {
 
             <div>
               <label className="block text-xs font-semibold text-[#202124] dark:text-[#F1F3F4] mb-1">
-                {f.officialEmail}
+                Official Email *
               </label>
               <input
                 type="email"
                 {...register("email")}
-                placeholder={f.officialEmailPlaceholder}
+                placeholder="contact@company.com"
                 className="w-full px-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#121316] border border-[#E8EAED] dark:border-[#2D2F34] focus:ring-2 focus:ring-[#4285F4] focus:outline-none"
               />
               {errors.email && (
@@ -166,29 +160,30 @@ export function PartnerInquiryForm() {
           {/* Collaboration Interest */}
           <div>
             <label className="block text-xs font-semibold text-[#202124] dark:text-[#F1F3F4] mb-1">
-              {f.interest}
+              Collaboration Interest *
             </label>
             <select
               {...register("collaborationInterest")}
               className="w-full px-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#121316] border border-[#E8EAED] dark:border-[#2D2F34] focus:ring-2 focus:ring-[#4285F4] focus:outline-none"
             >
-              {f.interests.map((o) => (
-                <option key={o.value} value={o.value}>
-                  {o.label}
-                </option>
-              ))}
+              <option value="Co-Host a Workshop or Tech Talk">Co-Host a Workshop / Tech Talk</option>
+              <option value="Sponsor Hackathon Challenge">Sponsor Civic Hackathon (Code for Passau)</option>
+              <option value="Host Company Tech Trip">Host Company Tech Visit in Munich/Passau</option>
+              <option value="Recruiting & CV Clinics">Recruiting & Career / Portfolio Clinics</option>
+              <option value="Joint Student Event">Joint Student Event / Faculty Collaboration</option>
+              <option value="Other">Other Collaboration</option>
             </select>
           </div>
 
           {/* Message */}
           <div>
             <label className="block text-xs font-semibold text-[#202124] dark:text-[#F1F3F4] mb-1">
-              {f.details}
+              Details & Message *
             </label>
             <textarea
               rows={4}
               {...register("message")}
-              placeholder={f.detailsPlaceholder}
+              placeholder="Tell us about your team, proposed topic, timeline, or how you'd like to collaborate..."
               className="w-full px-4 py-2.5 rounded-xl text-sm bg-white dark:bg-[#121316] border border-[#E8EAED] dark:border-[#2D2F34] focus:ring-2 focus:ring-[#4285F4] focus:outline-none"
             />
             {errors.message && (
@@ -205,12 +200,12 @@ export function PartnerInquiryForm() {
             {isSubmitting ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                <span>{f.sending}</span>
+                <span>Submitting Inquiry...</span>
               </>
             ) : (
               <>
                 <Send className="w-4 h-4" />
-                <span>{f.send}</span>
+                <span>Send Partnership Inquiry</span>
               </>
             )}
           </button>

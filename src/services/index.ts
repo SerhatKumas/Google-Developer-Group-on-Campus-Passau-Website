@@ -4,8 +4,6 @@ import { partnersData, collaborationModels } from "@/data/partners";
 import { galleryPhotosData } from "@/data/gallery";
 import { initiativesData } from "@/data/initiatives";
 import { faqsData } from "@/data/faq";
-import { assertValidTeamData } from "@/services/teamSchema";
-import { withPreviewProfiles } from "@/data/team.preview";
 import { EventItem, GalleryPhoto, Partner, Team, TeamMember } from "@/types";
 
 /**
@@ -14,12 +12,6 @@ import { EventItem, GalleryPhoto, Partner, Team, TeamMember } from "@/types";
  */
 const IS_REMOTE_API = process.env.DATA_SOURCE === "api" && Boolean(process.env.NEXT_PUBLIC_API_BASE_URL);
 const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "";
-
-// Sample profile content from the design mock, for local development. Never active in production builds.
-const IS_TEAM_PREVIEW = process.env.NODE_ENV !== "production" && process.env.TEAM_PREVIEW_DATA !== "0";
-
-// Invalid team data fails the build.
-assertValidTeamData(teamMembersData);
 
 export async function getTeams(): Promise<Team[]> {
   if (IS_REMOTE_API) {
@@ -42,8 +34,7 @@ export async function getTeamMembers(): Promise<TeamMember[]> {
       // Fallback
     }
   }
-  const members = [...teamMembersData].sort((a, b) => a.order - b.order);
-  return IS_TEAM_PREVIEW ? withPreviewProfiles(members) : members;
+  return teamMembersData.sort((a, b) => a.order - b.order);
 }
 
 export async function getTeamsWithMembers(): Promise<{ team: Team; members: TeamMember[] }[]> {
@@ -54,40 +45,6 @@ export async function getTeamsWithMembers(): Promise<{ team: Team; members: Team
       .filter((m) => m.teamId === team.id)
       .sort((a, b) => (b.isLead ? 1 : 0) - (a.isLead ? 1 : 0) || a.order - b.order),
   }));
-}
-
-/** All members in the order the team page lists them. */
-async function getOrderedMembers(): Promise<TeamMember[]> {
-  const groups = await getTeamsWithMembers();
-  return groups.flatMap((group) => group.members);
-}
-
-export async function getTeamMemberSlugs(): Promise<string[]> {
-  const members = await getOrderedMembers();
-  return members.map((m) => m.slug);
-}
-
-export async function getTeamMemberBySlug(slug: string): Promise<TeamMember | undefined> {
-  const members = await getTeamMembers();
-  return members.find((m) => m.slug === slug);
-}
-
-/** Previous and next teammate (no wrap-around) plus the 1-based member number. */
-export async function getAdjacentMembers(
-  slug: string
-): Promise<{ previous?: TeamMember; next?: TeamMember; number: number } | undefined> {
-  const members = await getOrderedMembers();
-  const index = members.findIndex((m) => m.slug === slug);
-  if (index === -1) return undefined;
-
-  // Previous / next move in a line within the member's own team: no previous for the first, no next for the last.
-  const teammates = members.filter((m) => m.teamId === members[index].teamId);
-  const position = teammates.findIndex((m) => m.slug === slug);
-  return {
-    previous: teammates[position - 1],
-    next: teammates[position + 1],
-    number: index + 1,
-  };
 }
 
 export async function getExecutiveLeads(): Promise<TeamMember[]> {

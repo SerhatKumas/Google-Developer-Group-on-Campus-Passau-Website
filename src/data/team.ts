@@ -47,19 +47,13 @@ export const teamMembersData: TeamMember[] = [
   // Executive Leadership
   {
     id: "lead-1",
-    slug: "serhat-kumas",
     name: "Serhat Kumaş",
-    role: { en: "GDG on Campus Lead", de: "GDG on Campus Lead" },
+    role: "GDG on Campus Lead",
     isLead: true,
     isExecutive: true,
     teamId: "executive",
-    major: { en: "M.Sc. Computer Science", de: "M.Sc. Informatik" },
-    profile: {
-      bioLong: {
-        en: "Passionate about empowering students to build real products. Bridging university research with modern developer ecosystems.",
-        de: "Begeistert davon, Studierende zu befähigen, echte Produkte zu bauen. Verbindet universitäre Forschung mit modernen Entwickler-Ökosystemen.",
-      },
-    },
+    major: "M.Sc. Computer Science",
+    bio: "Passionate about empowering students to build real products. Bridging university research with modern developer ecosystems.",
     photoUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=800&q=80",
     socials: {
       linkedin: "https://www.linkedin.com/in/serhatkumas/",
@@ -70,19 +64,13 @@ export const teamMembersData: TeamMember[] = [
   },
   {
     id: "vice-lead-1",
-    slug: "elena-weber",
     name: "Elena Weber",
-    role: { en: "GDG Vice Lead & Operations", de: "GDG Vice Lead & Organisation" },
+    role: "GDG Vice Lead & Operations",
     isLead: true,
     isExecutive: true,
     teamId: "executive",
-    major: { en: "M.Sc. AI Engineering", de: "M.Sc. AI Engineering" },
-    profile: {
-      bioLong: {
-        en: "Focused on interdisciplinary team orchestration, applied machine learning projects, and scaling campus-wide student engagement.",
-        de: "Schwerpunkt auf interdisziplinärer Teamkoordination, angewandten Machine-Learning-Projekten und dem Ausbau der campusweiten studentischen Beteiligung.",
-      },
-    },
+    major: "M.Sc. AI Engineering",
+    bio: "Focused on interdisciplinary team orchestration, applied machine learning projects, and scaling campus-wide student engagement.",
     photoUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=800&q=80",
     socials: {
       linkedin: "https://www.linkedin.com/in/elena-weber-passau/",
@@ -95,19 +83,13 @@ export const teamMembersData: TeamMember[] = [
   // 1. Technical & Software Team
   {
     id: "tech-lead",
-    slug: "maximilian-brunner",
     name: "Maximilian Brunner",
-    role: { en: "Technical Lead", de: "Technische Leitung" },
+    role: "Technical Lead",
     isLead: true,
     isExecutive: false,
     teamId: "tech",
-    major: { en: "M.Sc. Computer Science", de: "M.Sc. Informatik" },
-    profile: {
-      bioLong: {
-        en: "Cloud & distributed systems enthusiast. Leads developer workshops, code review circles, and chapter internal infrastructure.",
-        de: "Begeistert von Cloud und verteilten Systemen. Leitet Entwickler-Workshops, Code-Review-Runden und die interne Infrastruktur des Chapters.",
-      },
-    },
+    major: "M.Sc. Computer Science",
+    bio: "Cloud & distributed systems enthusiast. Leads developer workshops, code review circles, and chapter internal infrastructure.",
     photoUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=80",
     socials: {
       linkedin: "https://www.linkedin.com/in/maximilian-brunner/",
@@ -118,19 +100,13 @@ export const teamMembersData: TeamMember[] = [
   },
   {
     id: "tech-member-1",
-    slug: "sophia-lindner",
     name: "Sophia Lindner",
-    role: { en: "Full-Stack Developer", de: "Full-Stack-Entwicklung" },
+    role: "Full-Stack Developer",
     isLead: false,
     isExecutive: false,
     teamId: "tech",
-    major: { en: "B.Sc. Internet Computing", de: "B.Sc. Internet Computing" },
-    profile: {
-      bioLong: {
-        en: "Next.js, TypeScript, and UI engineering builder. Passionate about creating seamless user experiences for chapter web tools.",
-        de: "Baut mit Next.js, TypeScript und UI-Engineering. Setzt sich für reibungslose Nutzererlebnisse in den Web-Tools des Chapters ein.",
-      },
-    },
+    major: "B.Sc. Internet Computing",
+    bio: "Next.js, TypeScript, and UI engineering builder. Passionate about creating seamless user experiences for chapter web tools.",
     photoUrl: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=800&q=80",
     socials: {
       linkedin: "https://www.linkedin.com/in/sophia-lindner/",
@@ -141,19 +117,13 @@ export const teamMembersData: TeamMember[] = [
   },
   {
     id: "tech-member-2",
-    slug: "lukas-wagner",
     name: "Lukas Wagner",
-    role: { en: "AI & ML Specialist", de: "KI- & ML-Spezialisierung" },
+    role: "AI & ML Specialist",
     isLead: false,
     isExecutive: false,
     teamId: "tech",
-    major: { en: "M.Sc. AI Engineering", de: "M.Sc. AI Engineering" },
-    profile: {
-      bioLong: {
-        en: "Researching multimodal LLMs and RAG pipelines. Coordinates the chapter's Gemini API hackathon challenges.",
-        de: "Forscht zu multimodalen LLMs und RAG-Pipelines. Koordiniert die Gemini-API-Hackathon-Challenges des Chapters.",
-      },
-    },
+    major: "M.Sc. AI Engineering",
+    bio: "Researching multimodal LLMs and RAG pipelines. Coordinates the chapter's Gemini API hackathon challenges.",
     photoUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=800&q=80",
     socials: {
       linkedin: "https://www.linkedin.com/in/lukas-wagner-ai/",
@@ -164,19 +134,13 @@ export const teamMembersData: TeamMember[] = [
   },
   {
     id: "tech-member-3",
-    slug: "felix-bauer",
     name: "Felix Bauer",
-    role: { en: "DevOps & Cloud Engineer", de: "DevOps- & Cloud-Engineering" },
+    role: "DevOps & Cloud Engineer",
     isLead: false,
     isExecutive: false,
     teamId: "tech",
-    major: { en: "B.Sc. Computer Science", de: "B.Sc. Informatik" },
-    profile: {
-      bioLong: {
-        en: "Containerization, CI/CD pipelines, and Google Cloud Platform automation. Mentors junior students in Git fundamentals.",
-        de: "Containerisierung, CI/CD-Pipelines und Automatisierung auf der Google Cloud Platform. Betreut jüngere Studierende bei Git-Grundlagen.",
-      },
-    },
+    major: "B.Sc. Computer Science",
+    bio: "Containerization, CI/CD pipelines, and Google Cloud Platform automation. Mentors junior students in Git fundamentals.",
     photoUrl: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=800&q=80",
     socials: {
       linkedin: "https://www.linkedin.com/in/felix-bauer-dev/",
@@ -189,19 +153,13 @@ export const teamMembersData: TeamMember[] = [
   // 2. Events & Partnerships Team
   {
     id: "events-lead",
-    slug: "annika-fischer",
     name: "Annika Fischer",
-    role: { en: "Events & Partnerships Lead", de: "Leitung Events & Partnerschaften" },
+    role: "Events & Partnerships Lead",
     isLead: true,
     isExecutive: false,
     teamId: "events",
-    major: { en: "B.Sc. Business Administration & Economics", de: "B.Sc. Betriebswirtschaftslehre & Volkswirtschaftslehre" },
-    profile: {
-      bioLong: {
-        en: "Orchestrating large-scale student conferences, corporate networking trips to Google Munich, and hackathon sponsorships.",
-        de: "Organisiert große Studierendenkonferenzen, Networking-Fahrten zu Google München und Hackathon-Sponsoring.",
-      },
-    },
+    major: "B.Sc. Business Administration & Economics",
+    bio: "Orchestrating large-scale student conferences, corporate networking trips to Google Munich, and hackathon sponsorships.",
     photoUrl: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=800&q=80",
     socials: {
       linkedin: "https://www.linkedin.com/in/annika-fischer-events/",
@@ -211,19 +169,13 @@ export const teamMembersData: TeamMember[] = [
   },
   {
     id: "events-member-1",
-    slug: "tim-schneider",
     name: "Tim Schneider",
-    role: { en: "Event Logistics Coordinator", de: "Eventlogistik-Koordination" },
+    role: "Event Logistics Coordinator",
     isLead: false,
     isExecutive: false,
     teamId: "events",
-    major: { en: "B.Sc. Computer Science", de: "B.Sc. Informatik" },
-    profile: {
-      bioLong: {
-        en: "Handles venue management in the IM building, live streaming, catering, and interactive hardware setups for workshops.",
-        de: "Kümmert sich um Raumplanung im IM-Gebäude, Livestreaming, Catering und interaktive Hardware-Setups für Workshops.",
-      },
-    },
+    major: "B.Sc. Computer Science",
+    bio: "Handles venue management in the IM building, live streaming, catering, and interactive hardware setups for workshops.",
     photoUrl: "https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?auto=format&fit=crop&w=800&q=80",
     socials: {
       linkedin: "https://www.linkedin.com/in/tim-schneider-passau/",
@@ -233,19 +185,13 @@ export const teamMembersData: TeamMember[] = [
   },
   {
     id: "events-member-2",
-    slug: "carla-richter",
     name: "Carla Richter",
-    role: { en: "Industry Relations Officer", de: "Industriekontakte" },
+    role: "Industry Relations Officer",
     isLead: false,
     isExecutive: false,
     teamId: "events",
-    major: { en: "M.A. Governance & Public Policy", de: "M.A. Governance & Public Policy" },
-    profile: {
-      bioLong: {
-        en: "Coordinates tech company outreach, CV clinics, and startup founder tech talks across Bavaria and Upper Austria.",
-        de: "Koordiniert den Kontakt zu Tech-Unternehmen, Lebenslauf-Checks und Tech-Talks von Gründerinnen und Gründern aus Bayern und Oberösterreich.",
-      },
-    },
+    major: "M.A. Governance & Public Policy",
+    bio: "Coordinates tech company outreach, CV clinics, and startup founder tech talks across Bavaria and Upper Austria.",
     photoUrl: "https://images.unsplash.com/photo-1567532939604-b6b5b0db2604?auto=format&fit=crop&w=800&q=80",
     socials: {
       linkedin: "https://www.linkedin.com/in/carla-richter/",
@@ -257,19 +203,13 @@ export const teamMembersData: TeamMember[] = [
   // 3. Social Media & Marketing Team
   {
     id: "marketing-lead",
-    slug: "leon-schmidt",
     name: "Leon Schmidt",
-    role: { en: "Marketing & Brand Lead", de: "Leitung Marketing & Marke" },
+    role: "Marketing & Brand Lead",
     isLead: true,
     isExecutive: false,
     teamId: "marketing",
-    major: { en: "B.A. Media and Communication", de: "B.A. Medien und Kommunikation" },
-    profile: {
-      bioLong: {
-        en: "Visual brand storyteller. Oversees video production, social reels, typography standards, and newsletter dissemination.",
-        de: "Erzählt die Marke visuell. Verantwortet Videoproduktion, Social Reels, Typografie-Standards und den Newsletter.",
-      },
-    },
+    major: "B.A. Media and Communication",
+    bio: "Visual brand storyteller. Oversees video production, social reels, typography standards, and newsletter dissemination.",
     photoUrl: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=800&q=80",
     socials: {
       linkedin: "https://www.linkedin.com/in/leon-schmidt-media/",
@@ -279,19 +219,13 @@ export const teamMembersData: TeamMember[] = [
   },
   {
     id: "marketing-member-1",
-    slug: "maya-hoffmann",
     name: "Maya Hoffmann",
-    role: { en: "Content Creator & Designer", de: "Content Creation & Design" },
+    role: "Content Creator & Designer",
     isLead: false,
     isExecutive: false,
     teamId: "marketing",
-    major: { en: "B.A. Media and Communication", de: "B.A. Medien und Kommunikation" },
-    profile: {
-      bioLong: {
-        en: "Passionate about Figma UI designs, event posters, and student spotlight storytelling on Instagram and LinkedIn.",
-        de: "Begeistert von Figma-UI-Designs, Eventplakaten und Studierendenporträts auf Instagram und LinkedIn.",
-      },
-    },
+    major: "B.A. Media and Communication",
+    bio: "Passionate about Figma UI designs, event posters, and student spotlight storytelling on Instagram and LinkedIn.",
     photoUrl: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=800&q=80",
     socials: {
       linkedin: "https://www.linkedin.com/in/maya-hoffmann-design/",
@@ -301,19 +235,13 @@ export const teamMembersData: TeamMember[] = [
   },
   {
     id: "marketing-member-2",
-    slug: "niklas-wolf",
     name: "Niklas Wolf",
-    role: { en: "Photographer & Video Editor", de: "Fotografie & Videoschnitt" },
+    role: "Photographer & Video Editor",
     isLead: false,
     isExecutive: false,
     teamId: "marketing",
-    major: { en: "B.Sc. Internet Computing", de: "B.Sc. Internet Computing" },
-    profile: {
-      bioLong: {
-        en: "Capturing the raw energy of hackathons, workshop moments, and community vibes along the Inn river.",
-        de: "Fängt die Energie von Hackathons, Workshop-Momente und die Community-Stimmung am Inn ein.",
-      },
-    },
+    major: "B.Sc. Internet Computing",
+    bio: "Capturing the raw energy of hackathons, workshop moments, and community vibes along the Inn river.",
     photoUrl: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=800&q=80",
     socials: {
       linkedin: "https://www.linkedin.com/in/niklas-wolf-media/",
@@ -325,19 +253,13 @@ export const teamMembersData: TeamMember[] = [
   // 4. Community, Law & Operations Team
   {
     id: "community-law-lead",
-    slug: "hannah-becker",
     name: "Hannah Becker",
-    role: { en: "Community & Legal Lead", de: "Leitung Community & Recht" },
+    role: "Community & Legal Lead",
     isLead: true,
     isExecutive: false,
     teamId: "community-law",
-    major: { en: "State Exam (Law) / Legal Tech Specialization", de: "Staatsexamen (Rechtswissenschaft) / Schwerpunkt Legal Tech" },
-    profile: {
-      bioLong: {
-        en: "Pioneering the intersection of algorithmic governance, EU AI Act compliance, and university community bylaws.",
-        de: "Arbeitet an der Schnittstelle von algorithmischer Governance, Compliance mit der KI-Verordnung der EU und den Satzungen der Hochschulgemeinschaft.",
-      },
-    },
+    major: "State Exam (Law) / Legal Tech Specialization",
+    bio: "Pioneering the intersection of algorithmic governance, EU AI Act compliance, and university community bylaws.",
     photoUrl: "https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=800&q=80",
     socials: {
       linkedin: "https://www.linkedin.com/in/hannah-becker-law/",
@@ -347,19 +269,13 @@ export const teamMembersData: TeamMember[] = [
   },
   {
     id: "community-member-1",
-    slug: "jonas-meier",
     name: "Jonas Meier",
-    role: { en: "Community Manager", de: "Community Management" },
+    role: "Community Manager",
     isLead: false,
     isExecutive: false,
     teamId: "community-law",
-    major: { en: "B.Sc. Business Informatics", de: "B.Sc. Wirtschaftsinformatik" },
-    profile: {
-      bioLong: {
-        en: "Welcomes new members, facilitates WhatsApp subgroups, and organizes bi-weekly Coffee & Tech meetups at the Nikolakloster.",
-        de: "Begrüßt neue Mitglieder, betreut die WhatsApp-Untergruppen und organisiert zweiwöchentliche Coffee-&-Tech-Treffen im Nikolakloster.",
-      },
-    },
+    major: "B.Sc. Business Informatics",
+    bio: "Welcomes new members, facilitates WhatsApp subgroups, and organizes bi-weekly Coffee & Tech meetups at the Nikolakloster.",
     photoUrl: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=800&q=80",
     socials: {
       linkedin: "https://www.linkedin.com/in/jonas-meier-passau/",
@@ -369,19 +285,13 @@ export const teamMembersData: TeamMember[] = [
   },
   {
     id: "community-member-2",
-    slug: "laura-kraemer",
     name: "Laura Krämer",
-    role: { en: "GDPR & AI Ethics Advisor", de: "Beratung DSGVO & KI-Ethik" },
+    role: "GDPR & AI Ethics Advisor",
     isLead: false,
     isExecutive: false,
     teamId: "community-law",
-    major: { en: "LL.B. Legal Tech", de: "LL.B. Legal Tech" },
-    profile: {
-      bioLong: {
-        en: "Advises student dev teams on privacy-by-design, data processing agreements, and open-source licensing.",
-        de: "Berät studentische Entwicklerteams zu Privacy by Design, Auftragsverarbeitungsverträgen und Open-Source-Lizenzen.",
-      },
-    },
+    major: "LL.B. Legal Tech",
+    bio: "Advises student dev teams on privacy-by-design, data processing agreements, and open-source licensing.",
     photoUrl: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=80",
     socials: {
       linkedin: "https://www.linkedin.com/in/laura-kraemer-legal/",

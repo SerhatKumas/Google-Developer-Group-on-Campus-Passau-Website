@@ -1,9 +1,9 @@
 import { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
-import { getEvents, getTeamMemberSlugs } from "@/services";
+import { getEvents } from "@/services";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const [events, memberSlugs] = await Promise.all([getEvents(), getTeamMemberSlugs()]);
+  const events = await getEvents();
   const baseUrl = siteConfig.url;
 
   const eventUrls = events.map((event) => ({
@@ -11,13 +11,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     lastModified: new Date(event.startDate),
     changeFrequency: "weekly" as const,
     priority: 0.8,
-  }));
-
-  const memberUrls = memberSlugs.map((slug) => ({
-    url: `${baseUrl}/team/${slug}`,
-    lastModified: new Date(),
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
   }));
 
   const staticUrls = [
@@ -77,5 +70,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  return [...staticUrls, ...eventUrls, ...memberUrls];
+  return [...staticUrls, ...eventUrls];
 }

@@ -9,9 +9,9 @@ export function cn(...inputs: ClassValue[]) {
  * Deterministically format a date string to European / German format for Passau (Europe/Berlin)
  * Uses formatToParts with en-US to guarantee 100% identical output on Node.js and all browser engines.
  */
-export function formatBerlinDateTime(dateStr: string, locale: "en" | "de" = "en"): string {
+export function formatBerlinDateTime(dateStr: string): string {
   const date = new Date(dateStr);
-  const formatter = new Intl.DateTimeFormat(locale === "de" ? "de-DE" : "en-US", {
+  const formatter = new Intl.DateTimeFormat("en-US", {
     timeZone: "Europe/Berlin",
     weekday: "short",
     year: "numeric",
@@ -118,11 +118,4 @@ export function generateIcsFile({
   ]
     .filter(Boolean)
     .join("\r\n");
-}
-
-export function getInitials(name: string): string {
-  const words = name.split(/[\s-]+/).filter(Boolean);
-  const first = words[0]?.[0] ?? "";
-  const last = words.length > 1 ? words[words.length - 1][0] : "";
-  return (first + last).toUpperCase();
 }
