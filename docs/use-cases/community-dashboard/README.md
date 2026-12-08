@@ -1,18 +1,21 @@
 # Project 3: Community Dashboard
 
-> **Scope:** The internal and external Community Dashboard for GDG on Campus Passau. Serves community members, event attendees, and core organizing leads.
+> GDG on Campus Passau will pilot the dashboard with one workshop, from community enrollment to booking and cancellation.
 
 ---
 
 ## 🎯 Project Overview
 
-The **Community Dashboard** provides centralized event management, attendance confirmation (RSVP), community check-ins, member profiles, and chapter operational telemetry.
+Members sign in with Google and confirm membership. The Events team publishes the pilot workshop and manages reservations in the dashboard. Existing events keep their external registration links.
 
-### Key Pillars:
-- **Attendance & RSVPs:** Real-time seat reservation, waitlist management, and check-in QR codes.
-- **Member Directory:** Internal and external views of verified community contributors and alumni.
-- **Role-Based Access Control (RBAC):** Distinct permissions for Members, Core Team Organizers, and Chapter Leads.
-- **GDPR & Privacy:** Full compliance with European and Bavarian university data protection standards.
+### Pilot scope
+
+- **Membership and team roles.** Members join through one sign-in page. Department leads manage their organizers. The Community Lead and Vice/Assistant Lead appoint or replace department leads.
+- **Workshop publishing and reservations.** Events organizers draft the workshop and the Events lead publishes it. Members reserve a seat, check their booking in My events and cancel it.
+- **Capacity and waitlists.** When seats fill, new bookings join the waitlist. A seat released before the cutoff goes to the next eligible member.
+- **GDPR and privacy.** Members can export their data and request erasure. The Events lead and group admins can read the roster for workshops they manage.
+
+Possible follow-up use cases include QR check-in, an opt-in member directory and aggregate attendance reports. Each needs its own proposal after the pilot.
 
 ---
 
@@ -23,3 +26,4 @@ The **Community Dashboard** provides centralized event management, attendance co
 | Slug | Feature Name | Status |
 | :--- | :--- | :--- |
 | **[`00-example-use-case`](./00-example-use-case/)** | [Template / Blueprint] Example Use Case Specification | Reference Template |
+| [01-community-portal](./01-community-portal/description.md) | Shared sign-in, team leadership and event reservations · [Editable draw.io diagrams](./01-community-portal/community-dashboard.drawio) | Leadership decisions recorded · revised specification awaiting approval |
