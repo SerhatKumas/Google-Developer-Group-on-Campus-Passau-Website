@@ -17,19 +17,20 @@
 - **FR-12 (Decoration):** Drifting Google-colour circles on the team and profile heroes pop on click and return on reload. Cards and headings fade in on first scroll into view. Decoration never blocks links or buttons.
 - **FR-13 (Join CTA):** The team page ends with a call to action linking to the contact page.
 - **FR-14 (Publishability):** A member is published only with written consent, name, role, team, study programme, portrait, and LinkedIn and Instagram links verified by the member. Otherwise the member is left out completely. Missing links are never filled with guessed URLs.
-- **FR-15 (Withdrawal):** Within 7 days of a withdrawal request, the member is gone from the team list and counts, previous/next links, their profile URL (404), the sitemap, event speaker entries, and all their photo files, including resized copies.
+- **FR-15 (Withdrawal):** Within 7 days of a withdrawal request, the member's data and photos are deleted from the database, and the member is gone from the team list and counts, previous/next links, their profile URL (404), the sitemap, event speaker entries, and every cached copy, including resized photo variants.
 
 ## 2. Non-Functional Requirements
 - **NFR-01 (Design):** Google tokens only (`--google-blue/red/yellow/green`, neutrals per `docs/rules/03-frontend-standards.md`, plus fixed `--paper`/`--ink`); `rounded-full` buttons, `rounded-2xl/3xl` cards; light + dark mode.
 - **NFR-02 (Fonts):** Keep the project's current fonts (Plus Jakarta Sans display, Inter body, via `next/font`). Decided.
 - **NFR-03 (React 19):** No synchronous `setState` in `useEffect`; no raw `<script>`. Slideshow resets are driven from event handlers or remounting, not by updating state during render. **Gap:** `CardPhotos` updates state during render.
-- **NFR-04 (Images):** `<Image fill>` parents are positioned and set `sizes`; photos stored under `public/images/team/<slug>/`, max ~200 KB each, WebP/JPG, alt text per photo. No stock photos for real people. **Gap:** all current photos are hot-linked stock images.
+- **NFR-04 (Images):** `<Image fill>` parents are positioned and set `sizes`; max ~200 KB each, WebP/JPG, alt text per photo. **Real member photos are stored in the database, not in Git or `public/`**; only synthetic images are committed. No stock photos for real people. **Gap:** all current photos are hot-linked stock images.
 - **NFR-05 (Service layer):** Components read via `src/services/`.
 - **NFR-06 (Keyboard and screen reader):** WCAG 2.1 AA. Every interactive element has a **visible focus indicator** and an accessible name; the hidden card face is not focusable. **Gap:** the card's profile link removes its focus outline.
 - **NFR-07 (Contrast):** Text contrast ≥ 4.5:1 in light and dark. The profile hero therefore uses `--google-blue-hover` (`#1A73E8`). **Gap:** prototype uses `#4285F4` (about 3.6:1 with white).
 - **NFR-08 (Motion):** With reduced motion there is no autoplay, drifting, flip animation or scroll fade. Auto-moving content lasting over 5 s can be paused (WCAG 2.2.2). **Gap:** drifting circles have no pause control.
-- **NFR-09 (Privacy / GDPR):** Publish only data the member consented to in writing; removal within 7 days of request. Photos of minors not allowed. **No invented or unverified member data is released.**
+- **NFR-09 (Privacy / GDPR):** Publish only data the member consented to in writing; removal within 7 days of request, including photos. Photos of minors not allowed. **No invented or unverified member data is released.** Real member data and photos never enter Git history.
 - **NFR-10 (SEO/Perf):** Static generation via `generateStaticParams`, per-profile metadata (English in this release), sitemap entry per published member. Member names and profile links are present in the server-rendered `/team` HTML. **Gap:** they appear only after JavaScript runs.
+- **NFR-11 (Data source and caching):** Member data and photos come from the database through `src/services/`. The result is cached on the server with a short, bounded lifetime (currently `revalidate = 60`) and can be purged on demand when a member is removed. The browser and any CDN keep photos no longer than that bounded lifetime. Records that fail validation are not published.
 
 ## 3. Acceptance Criteria (Given-When-Then)
 1. **Given** a team with 1 member, **when** `/team` loads, **then** the card renders correctly with no layout gaps.
@@ -40,4 +41,4 @@
 6. **Given** keyboard-only use, **when** tabbing through `/team`, **then** the focused card and each social button are clearly visible.
 7. **Given** reduced motion, **when** either page loads, **then** nothing moves on its own.
 8. **Given** the first member of a team, **then** there is no "previous" link; the last member has no "next" link.
-9. **Given** a member has withdrawn consent, **when** the site is redeployed, **then** every check in FR-15 passes.
+9. **Given** a member has withdrawn consent, **when** one cache lifetime has passed, **then** every check in FR-15 passes.

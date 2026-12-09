@@ -111,6 +111,7 @@ The 3 valid project categories are:
 - When using Next.js `<Image fill ... />`, the immediate parent container **MUST** have computed `position: relative`, `position: absolute`, or `position: fixed` (e.g. `className="relative ..."`).
 - Always specify `sizes` on `fill` images to prevent multi-megabyte payloads on mobile.
 - Store static chapter assets in `/public/images/` or `/src/assets/logo/`.
+- **Never commit photos or personal data of real people** (members, speakers, attendees) to Git or `/public/`. They live in the chapter database and are read through `/src/services/`. Only synthetic placeholders belong in the repository (e.g. `/public/images/team/_synthetic/`).
 
 ### 4.4 Mandatory Member Card Protocol
 Any component or view displaying team members (Executive Leads, Core Team Leads, or regular members) **MUST** include:

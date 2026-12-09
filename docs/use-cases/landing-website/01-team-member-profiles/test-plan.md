@@ -26,12 +26,15 @@ Record for each case: result, browser/device, date, and a screenshot or short re
 | TC-19 | Hydration | stored language DE, reload | no console warnings | |
 | TC-20 | Server HTML | view source of `/team` | member names and profile links present | |
 | TC-21 | Production build | preview data | no invented stack, hobbies or facts shown | |
-| TC-22 | Withdrawal: lists | after removal and redeploy | gone from team list, counts, previous/next and event speakers | |
+| TC-22 | Withdrawal: lists | after removal and one cache lifetime | gone from team list, counts, previous/next and event speakers | |
 | TC-23 | Withdrawal: URL | open `/team/<slug>` directly | 404 | |
 | TC-24 | Withdrawal: sitemap | read `/sitemap.xml` | no URL for the member | |
-| TC-25 | Withdrawal: assets | request each original photo URL and its `/_next/image` URL | not served | |
-| TC-26 | Publishability | build with `test-incomplete` | build fails | |
+| TC-25 | Withdrawal: photos and caches | request the original photo URL, every `/_next/image` variant and a CDN copy | none served; the database holds no copy | |
+| TC-26 | Publishability | load `test-incomplete` (synthetic) | validation rejects it; it is not published | |
 | TC-27 | First load | view source of a profile URL | `lang="en"`, English title and description (accepted scope) | |
+| TC-28 | Git hygiene | search the repository and history for real member photos or data | none; only synthetic assets | |
+| TC-29 | Cache lifetime | remove a test member, wait one cache lifetime | gone from list, URL and sitemap without a redeploy | |
+| TC-30 | Invalid record | load a record missing a mandatory field | not published | |
 
 ## Fixtures
 `test-minimal` and `test-long` (see `data-model.md` §4) for TC-02, TC-06 and TC-17; `test-incomplete` for TC-26. Use a test record, never a real member, to rehearse TC-22 to TC-25.

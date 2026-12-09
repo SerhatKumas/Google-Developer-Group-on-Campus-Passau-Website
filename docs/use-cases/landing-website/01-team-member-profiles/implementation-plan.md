@@ -53,14 +53,14 @@ Workbench controls, scorecard, designs A–D and F, drawer, green/yellow boundar
 
 ### Phase 1: Content intake (start now, runs in parallel)
 Per member: name, role (EN/DE), degree (EN/DE), short and long bio (EN/DE), tech stack (≤12), hobbies with emoji, fun fact, LinkedIn and Instagram (mandatory), GitHub (if any), **1 professional portrait + up to 3 pictures** with captions (EN/DE), written consent.
-Photo spec: 4:5, at least 800×1000, JPG/WebP, about 200 KB or less. Location: `public/images/team/<slug>/portrait.jpg`, `01.jpg`–`03.jpg`.
+Photo spec: 4:5, at least 800×1000, JPG/WebP, about 200 KB or less. Real photos go into the chapter database, never into Git; only synthetic images are committed to `public/images/team/_synthetic/`.
 
 ### Phase 2: Data and services
 | File | Change |
 | :--- | :--- |
 | `src/types/index.ts` | Add `Localized`, `TeamMemberProfile`, `slug`, optional `profile`; `role`/`major` become `Localized`; `linkedin` and `instagram` required, `github` and `website` optional. Extra photos: `gallery` max **3**. |
-| `src/data/team.ts` | Add slugs (`serhat-kumas`); convert fields; replace placeholders as intake arrives. |
-| `src/services/index.ts` | Add `getTeamMemberBySlug`, `getTeamMemberSlugs`, `getAdjacentMembers`, member number. Validate data with `zod` (already a dependency) so bad data fails the build. |
+| `src/data/team.ts` | Slugs and converted fields for **synthetic sample members only**; real members are loaded into the database. |
+| `src/services/index.ts` | Add `getTeamMemberBySlug`, `getTeamMemberSlugs`, `getAdjacentMembers`, member number. Read members from the database with bounded server-side caching and on-demand purge; validate records with `zod` and do not publish invalid ones. |
 | `MemberCard.tsx`, `TeamView.tsx` | Update for the new types **in the same commit** so the build stays green. Always render LinkedIn and Instagram; others only if present. |
 
 Check: `npm run lint && npm run build`.
@@ -130,6 +130,6 @@ Manual (`npm run dev`), compared side by side with the mock:
 | Risk | Mitigation |
 | :--- | :--- |
 | Member content arrives late | Page works with portrait or initials and hidden sections |
-| Placeholder people go live | Do not release until `team.ts` holds only consented, real members |
+| Placeholder or unconsented people go live | The database holds only verified, consented members; `team.ts` holds synthetic data only |
 | Contrast and constant motion | Q1; reduced-motion rules; pause button. A pause control for the balloons may be needed to meet WCAG 2.2.2 |
 | Heavy photos on mobile | `sizes`, size limit, only the portrait is prioritised |

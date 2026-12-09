@@ -21,3 +21,4 @@ As a student organization at the University of Passau:
 - **No telemetry/passwords in logs:** Never log personal email addresses, phone numbers, or passwords.
 - **Right to Erasure:** Provide an API endpoint or automated mechanism to delete member accounts and RSVPs upon request.
 - **Consent Logging:** Store timestamp and policy version when members submit forms.
+- **Photos and personal data of real people stay out of Git:** member profiles and photos are held in the database, cached on the server for a short bounded time, and removable within 7 days of a withdrawal request (cache purge included). The repository holds synthetic sample data only.

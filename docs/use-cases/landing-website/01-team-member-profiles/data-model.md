@@ -45,7 +45,7 @@ export interface TeamMember {
 ```
 
 ## 2. Validation (`src/services/teamSchema.ts`)
-Zod, run when the service layer is imported, so invalid data fails the build:
+Zod. The prototype runs it when the service layer is imported, so invalid sample data fails the build. For database records, validation runs on load and a failing record is not published:
 - `slug` matches `^[a-z0-9]+(-[a-z0-9]+)*$` and is unique
 - `name` at least 2 characters; `role` and `major` non-empty in EN and DE; `photoUrl` non-empty
 - `linkedin` and `instagram` are required, valid URLs; `github` and `website` are valid URLs when present
@@ -55,10 +55,13 @@ Preview data is added after validation and is not checked.
 
 The prototype's types and schema still treat these fields as optional (`spec.md` K12). Consent records are kept by the chapter outside the repository; `team.ts` holds publishable members only.
 
-## 3. Current Data
-- 15 members in `src/data/team.ts`, 5 teams (executive + 4 core).
+## 3. Data Source and Current Data
+**Strategy:** Published member profile data and photos are held in the chapter's database, never in Git. The site loads them once through the service layer (`src/services/`), caches the result on the server for a short, bounded time, and renders from that cache. The data rarely changes, so reads are rare. Git holds only synthetic sample data for development and tests. Database design and hosting are decided at implementation.
+
+**State of the prototype:**
+- 15 members in `src/data/team.ts` (placeholders), 5 teams (executive + 4 core). Once the database path exists, this file holds synthetic samples only.
 - Each has slug, EN/DE role, degree and long bio. None has `bioShort`, tech stack, hobbies, fun fact or gallery.
-- Only the lead appears to be a real person. Nothing here is verified; real data and consent come from member intake.
+- Only the lead appears to be a real person. Nothing here is verified; real data and consent come from member intake and are loaded into the database, not into `team.ts`.
 
 ## 4. Preview and Test Fixtures
 - `src/data/team.preview.ts`: invented extras copied from the mock, shown in development only. Its German text equals the English, so it cannot be used to check translations.

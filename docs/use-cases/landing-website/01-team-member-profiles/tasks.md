@@ -8,6 +8,7 @@
 - [ ] Photo spec: portrait 4:5, ≥ 800×1000, plus up to 3 extra photos with EN/DE captions; written consent to publish
 - [ ] Track responses in a checklist; chase missing members
 - [ ] Leave out anyone missing a mandatory item; never guess a link
+- [ ] Reviewer confirms the owner (proposed: GDG on Campus Lead) and backup (proposed: Technical Lead) for member data and photos
 - [ ] Name who handles withdrawal requests and keeps the consent records
 
 ## Phase 1 — Specification
@@ -16,14 +17,18 @@
 - [x] Build plan: `implementation-plan.md`
 - [x] Align spec files with the prototype (2026-12-08)
 - [x] Social links mandatory; German server output deferred (2026-12-08)
-- [ ] Reviewer decides: hero colour, back-to-team behaviour, dropped fields, photos in Git history
+- [x] Data strategy: database with server-side bounded cache; no real photos in Git (2026-12-10)
+- [ ] Reviewer decides: hero colour, back-to-team behaviour, dropped fields
 - [ ] `npm run audit:use-cases`
 - [ ] Spec-only PR with description filled in; wait for approval / feedback
 
 ## Phase 2 — Restore and data (after approval)
 - [ ] Restore team code (`spec.md` §7), leaving site-wide translations to use case `02`
-- [ ] Replace placeholders in `src/data/team.ts` with verified, consented members
-- [ ] Add photos in `public/images/team/<slug>/`
+- [ ] Chapter owner loads verified, consented members and photos into the database (outside Git)
+- [ ] Build the service-layer read path with bounded caching and on-demand purge; validate records on load
+- [ ] `team.ts` keeps synthetic samples only
+- [ ] Generate synthetic portraits for development in `public/images/team/_synthetic/`
+- [x] Rule update for real member photos (rules 03 and 05, AGENTS.md) made in the spec PR; needs CODEOWNERS approval
 - [ ] Delete `team.preview.ts` once real content exists
 
 ## Phase 3 — Fix known gaps (`spec.md` §6)

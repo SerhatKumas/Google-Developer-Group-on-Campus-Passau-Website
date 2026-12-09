@@ -36,6 +36,7 @@ The Team section becomes a showcase of real people. Each team can have *n* membe
 - Team counts derived from data (no hard-coded numbers).
 - EN/DE strings for all new UI labels.
 - Member intake process and consent (see `tasks.md`).
+- Reading published member profile data and photos from the chapter database through the service layer, with bounded server-side caching.
 - Card photo slideshow on hover and keyboard focus.
 - Team jump navigation with a shareable URL (`/team?team=<slug>`).
 - Decorative motion: drifting circles that can be popped, and cards fading in on scroll.
@@ -43,6 +44,6 @@ The Team section becomes a showcase of real people. Each team can have *n* membe
 - Development-only sample profile content for design review (never in production builds).
 
 ### Out-of-Scope
-- CMS / database for team data (static files for now; see `docs/rules/05-database-and-cms.md`).
+- Building the management CMS or any admin interface (see `docs/rules/05-database-and-cms.md`). Member data is only *read* from the database; it is loaded by the chapter owner outside this use case.
 - Member login / self-service editing.
 - Building *all* experimental layouts in Next.js — the six designs are only prototyped in the HTML mock (`../mocks/team-profile-mockups.html`); only the chosen design is implemented, and any further Next.js experiments follow `../profile-ui-experiments-plan.md` on a separate dummy branch.

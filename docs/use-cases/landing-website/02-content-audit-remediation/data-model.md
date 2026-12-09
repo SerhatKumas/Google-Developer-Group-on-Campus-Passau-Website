@@ -62,7 +62,7 @@ export const PartnerSchema = z.object({
   websiteUrl: z.string().url(),
 });
 export const GalleryPhotoSchema = z.object({
-  src: z.string().startsWith("/images/gallery/"),
+  src: z.string().url(),         // stored image; photos of people never in Git
   consent: z.literal(true),
   credit: z.string().min(2),
 });

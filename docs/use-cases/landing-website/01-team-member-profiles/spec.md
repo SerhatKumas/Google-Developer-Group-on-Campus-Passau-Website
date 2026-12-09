@@ -27,7 +27,7 @@ src/components/team/
     └── Balloons.tsx            # circle positions used by PoppableBalloons
 
 src/components/cards/MemberCard.tsx
-src/data/team.ts                # members (still placeholders, see §6)
+src/data/team.ts                # synthetic sample members for development and tests only (never real people)
 src/data/team.preview.ts        # invented sample extras, development only
 src/services/index.ts           # team queries
 src/services/teamSchema.ts      # Zod validation, runs on import
@@ -37,7 +37,7 @@ src/types/index.ts              # Localized, TeamMemberProfile, MemberPhoto
 src/i18n/types.ts, translations/{en,de}.ts   # team.* keys
 src/i18n/pages/{types,en,de}.ts              # teamPage.* and common.member(s)
 src/app/globals.css             # tp-* (profile), team-* and tc-* (team page) styles
-public/images/team/<slug>/      # planned for real photos; not created yet
+public/images/team/_synthetic/ # generated placeholder portraits; no real member photos
 ```
 
 ## 2. Implementation Rules
@@ -69,6 +69,9 @@ public/images/team/<slug>/      # planned for real photos; not created yet
 - **Previous / next:** within the member's team, no wrap-around.
 - **Social links (decided 2026-12-08):** LinkedIn and Instagram are mandatory, following the existing member-card rule. No rule, checklist or audit changes. GitHub and website are optional.
 - **Language (decided 2026-12-08):** one locale source for use cases `01` and `02`: the visitor's choice in the browser. German server output is deferred to a later `/de` routes use case.
+- **Data strategy (decided 2026-12-10):** Published member profile data and photos are held in the chapter's database, never in Git. The site loads them once through the service layer (`src/services/`), caches the result on the server for a short, bounded time, and renders from that cache. The data rarely changes, so reads are rare. Git holds only synthetic sample data for development and tests. Database design and hosting are decided at implementation.
+- **Photo ownership (proposed):** the GDG on Campus Lead owns member data and photos; the Technical Lead is the backup. Names to be approved by the reviewer.
+- **Rules (updated in this PR):** `docs/rules/03-frontend-standards.md` §3, `docs/agents/AGENTS.md` §4.3 and `docs/rules/05-database-and-cms.md` §3 now say that real photos and personal data stay out of Git and `public/`, and that only synthetic placeholders are committed. Approval of this PR by CODEOWNERS approves the rule change.
 - **Hero colour (proposed):** `#1A73E8` for contrast.
 - **Back to team (proposed):** keep the team in the URL.
 
@@ -97,6 +100,7 @@ public/images/team/<slug>/      # planned for real photos; not created yet
 | K10 | Flip button combines `aria-pressed` with a changing label | `FlipCard.tsx` | NFR-06 |
 | K11 | No test runner; stress fixtures exist only in the HTML mock | repo | test plan |
 | K12 | Social links, study programme and portrait are optional in types and schema; nothing enforces publishability | `types/index.ts`, `services/teamSchema.ts` | FR-14 |
+| K13 | Prototype reads members from `team.ts` in Git; the database read path, bounded cache and on-demand purge are not built | `services/index.ts` | NFR-11 |
 
 ## 7. Restoring the Prototype after Approval
 `git merge blat` will **not** restore code that was removed with a later commit on this branch. Apply the source changes instead, then resolve conflicts:
@@ -106,12 +110,11 @@ git diff 767a325 1c93f92 -- src | git apply --3way
 This diff also contains the site-wide translation work of use case [`02`](../02-content-audit-remediation/). Keep only the team parts in this feature's PR (see `02` `tasks.md`).
 
 ## 8. Removal Procedure (consent withdrawn)
-1. Delete the member's record from `team.ts` and any event speaker entry naming them.
-2. Delete `public/images/team/<slug>/`.
-3. Redeploy and purge the host's CDN and image-optimizer caches.
-4. Run test cases TC-22 to TC-25 and record the date of the request and of the check.
+1. The data owner deletes the member's record and photos from the database, and any event speaker entry naming them.
+2. Purge the server cache on demand, and the CDN and image-optimizer caches for the member's URLs, including resized variants.
+3. Run test cases TC-22 to TC-25 and record the date of the request and of the check.
 
-**Open question:** deleted photos stay in Git history. The reviewer to decide whether that is acceptable or whether member photos should be stored outside the repository.
+Real member data and photos are never in Git, so repository history holds nothing to remove. Consent records are kept by the chapter outside the repository.
 
 ## 9. Verification
 ```bash

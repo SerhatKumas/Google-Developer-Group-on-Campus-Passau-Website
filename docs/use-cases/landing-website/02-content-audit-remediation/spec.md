@@ -11,7 +11,7 @@ src/services/index.ts              # getUpcoming/Past, getGalleryPhotos (ended e
 src/i18n/translations/{en,de}.ts   # wording fixes + new keys for hardcoded pages
 src/app/layout.tsx                 # lang attribute follows locale
 scripts/audit/content.mjs          # NEW content checks (wired into scripts/audit/index.mjs, npm run audit:content)
-public/images/{gallery,partners}/  # real, approved assets only
+public/images/partners/          # approved logos only; photos of people are stored in the database, not in Git
 ```
 
 ## 2. Solutions per Finding
@@ -33,7 +33,7 @@ public/images/{gallery,partners}/  # real, approved assets only
 ### Gallery (G1–G3)
 - Service rule: a photo is returned only if its `eventSlug` event has `endDate < now` (Berlin time) or it has no event (team/community moment).
 - Remove or replace photos 1, 2, 4 until real photos exist; fix dates by deriving `date` from the event (`formatBerlinDateTime`).
-- Real photos go to `public/images/gallery/<event-slug>/`, with credit and consent noted in the data (`credit`, `consent: true`).
+- Real photos of people are stored in the chapter database, not in Git, and loaded through the service layer like member photos (see use case `01`). Credit and consent are recorded with each photo (`credit`, `consent: true`); removal follows the same procedure as `01`.
 - Empty state: "Photos from our next events will appear here."
 - Stock images remain only as clearly decorative backgrounds, never with factual captions.
 

@@ -1,6 +1,6 @@
 # API & Network Contracts: Team Member Profiles
 
-No HTTP routes are added. Data is static and resolved at build time through the service layer.
+No HTTP routes are added. Member data and photos are read from the chapter database through the service layer, cached on the server for a short bounded time (NFR-11), and rendered from that cache. Components never query the database directly.
 
 ## Service Contracts (`src/services/index.ts`)
 
