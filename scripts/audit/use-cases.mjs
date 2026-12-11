@@ -68,7 +68,7 @@ export function runUseCasesAudit() {
   for (const cat of foundCategories) {
     const catDir = path.join(useCasesDir, cat.slug);
     const entries = fs.readdirSync(catDir, { withFileTypes: true });
-    const useCaseDirs = entries.filter((e) => e.isDirectory() && !e.name.startsWith("."));
+    const useCaseDirs = entries.filter((e) => e.isDirectory() && !e.name.startsWith(".") && e.name !== "mocks");
 
     for (const uc of useCaseDirs) {
       totalUseCases++;

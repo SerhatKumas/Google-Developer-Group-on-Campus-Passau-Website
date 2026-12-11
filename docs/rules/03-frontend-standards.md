@@ -24,6 +24,7 @@ All colors must adhere to the official Google color system defined in `globals.c
 - When using Next.js `<Image fill ... />`, the immediate parent container **MUST** have computed `position: relative`, `position: absolute`, or `position: fixed` (e.g. `className="relative ..."`).
 - Always specify `sizes` on `fill` images to prevent multi-megabyte payloads on mobile.
 - Store static chapter assets in `/public/images/` under designated subdirectories (`logo/`, `team/`, `events/`, `partners/`, `gallery/`).
+- **Exception, photos of real people:** never commit real photos of members, speakers or attendees to Git or `/public/`. They are stored in the chapter database and loaded through `/src/services/` (see Rule 05 §3). Only synthetic placeholder images may live in the repository, e.g. `/public/images/team/_synthetic/`.
 
 ## 4. Mandatory Member Card Protocol
 Any component or view displaying team members (Executive Leads, Core Team Leads, or regular members) **MUST** include:
