@@ -18,6 +18,7 @@
 - **FR-13 (Join CTA):** The team page ends with a call to action linking to the contact page.
 - **FR-14 (Publishability):** A member is published only with written consent, name, role, team, study programme, portrait, and LinkedIn and Instagram links verified by the member. Otherwise the member is left out completely. Missing links are never filled with guessed URLs.
 - **FR-15 (Withdrawal):** Within 7 days of a withdrawal request, the member's data and photos are deleted from the database, and the member is gone from the team list and counts, previous/next links, their profile URL (404), the sitemap, event speaker entries, and every cached copy, including resized photo variants.
+- **FR-16 (Publication without redeploy):** A member added to the database after deployment is listed on `/team` and in the sitemap, and `/team/<slug>` returns 200, within one cache lifetime (or immediately after a purge), with no rebuild or restart.
 
 ## 2. Non-Functional Requirements
 - **NFR-01 (Design):** Google tokens only (`--google-blue/red/yellow/green`, neutrals per `docs/rules/03-frontend-standards.md`, plus fixed `--paper`/`--ink`); `rounded-full` buttons, `rounded-2xl/3xl` cards; light + dark mode.
@@ -29,8 +30,8 @@
 - **NFR-07 (Contrast):** Text contrast ≥ 4.5:1 in light and dark. The profile hero therefore uses `--google-blue-hover` (`#1A73E8`). **Gap:** prototype uses `#4285F4` (about 3.6:1 with white).
 - **NFR-08 (Motion):** With reduced motion there is no autoplay, drifting, flip animation or scroll fade. Auto-moving content lasting over 5 s can be paused (WCAG 2.2.2). **Gap:** drifting circles have no pause control.
 - **NFR-09 (Privacy / GDPR):** Publish only data the member consented to in writing; removal within 7 days of request, including photos. Photos of minors not allowed. **No invented or unverified member data is released.** Real member data and photos never enter Git history.
-- **NFR-10 (SEO/Perf):** Static generation via `generateStaticParams`, per-profile metadata (English in this release), sitemap entry per published member. Member names and profile links are present in the server-rendered `/team` HTML. **Gap:** they appear only after JavaScript runs.
-- **NFR-11 (Data source and caching):** Member data and photos come from the database through `src/services/`. The result is cached on the server with a short, bounded lifetime (currently `revalidate = 60`) and can be purged on demand when a member is removed. The browser and any CDN keep photos no longer than that bounded lifetime. Records that fail validation are not published.
+- **NFR-10 (SEO/Perf):** Profile pages are rendered on first request and cached (no build-time slug list), per-profile metadata (English in this release), sitemap entry per published member. Member names and profile links are present in the server-rendered `/team` HTML. **Gap:** they appear only after JavaScript runs.
+- **NFR-11 (Data source and caching):** Member data and photos come from the database through `src/services/`, as one shared, tagged cache entry with a 60-second lifetime that can be expired on demand. The `/team` page, profile pages, sitemap, previous/next links and event pages all read that entry. Data errors throw so the last good page keeps being served; production never falls back to sample data. Records that fail validation are not published.
 
 ## 3. Acceptance Criteria (Given-When-Then)
 1. **Given** a team with 1 member, **when** `/team` loads, **then** the card renders correctly with no layout gaps.
@@ -41,4 +42,5 @@
 6. **Given** keyboard-only use, **when** tabbing through `/team`, **then** the focused card and each social button are clearly visible.
 7. **Given** reduced motion, **when** either page loads, **then** nothing moves on its own.
 8. **Given** the first member of a team, **then** there is no "previous" link; the last member has no "next" link.
-9. **Given** a member has withdrawn consent, **when** one cache lifetime has passed, **then** every check in FR-15 passes.
+9. **Given** a member has withdrawn consent, **when** the cache has refreshed (one lifetime, or immediately after a purge), **then** every check in FR-15 passes.
+10. **Given** a member is published after deployment, **when** the cache has refreshed, **then** the direct profile URL, team list and sitemap all include them (FR-16).

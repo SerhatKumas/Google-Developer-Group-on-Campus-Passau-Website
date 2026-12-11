@@ -29,6 +29,7 @@ public/images/partners/          # approved logos only; photos of people are sto
 - **E3/E4:** venue, room and address confirmed with Google / the university room booking; unconfirmed rooms become "Room to be announced".
 - **E5:** event text fields become `Localized`.
 - **T4/T5:** `EventSpeaker` gains `memberSlug?: string`; role/LinkedIn resolved from the member record (single source); `organization` only for external speakers.
+- **Cache policy:** event pages that show member data (speaker lines resolved by `memberSlug`) use the same shared member-data cache entry, tag and 60-second lifetime as use case `01` (spec `3b`), so a withdrawn member disappears from event pages without a redeploy. Event detail pages currently have no revalidate setting.
 
 ### Gallery (G1–G3)
 - Service rule: a photo is returned only if its `eventSlug` event has `endDate < now` (Berlin time) or it has no event (team/community moment).

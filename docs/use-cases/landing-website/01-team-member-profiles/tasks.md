@@ -26,6 +26,13 @@
 - [ ] Restore team code (`spec.md` §7), leaving site-wide translations to use case `02`
 - [ ] Chapter owner loads verified, consented members and photos into the database (outside Git)
 - [ ] Build the service-layer read path with bounded caching and on-demand purge; validate records on load
+- [ ] One shared, tagged cache entry (tag `team`, 60 s) read by `/team`, profile pages, sitemap and event pages
+- [ ] Profile route: `generateStaticParams` returns `[]`, `dynamicParams` true, `revalidate = 60` (K14)
+- [ ] Sitemap with `revalidate = 60` (K15)
+- [ ] Service throws on data errors; remove the mock fallback in production (K16)
+- [ ] `POST /api/revalidate` with secret, rate limit and tests (K17)
+- [ ] Event pages follow the same policy (K18)
+- [ ] `images.remotePatterns` for the photo host and an explicit low `minimumCacheTTL` (K19)
 - [ ] `team.ts` keeps synthetic samples only
 - [ ] Generate synthetic portraits for development in `public/images/team/_synthetic/`
 - [x] Rule update for real member photos (rules 03 and 05, AGENTS.md) made in the spec PR; needs CODEOWNERS approval
@@ -46,4 +53,5 @@
 ## Phase 4 — Verification
 - [ ] `npm run audit && npm run lint && npm run build`
 - [ ] Manual cases in `test-plan.md` with evidence
+- [ ] Production-mode publish/withdraw test (TC-31) passes, and fails when `dynamicParams = false` is put back
 - [ ] Ask for permission before any commit/push

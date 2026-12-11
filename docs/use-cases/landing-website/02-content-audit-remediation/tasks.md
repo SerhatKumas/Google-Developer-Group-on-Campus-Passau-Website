@@ -27,6 +27,7 @@ Content Verification Register — fill the owner/status columns:
 ## Phase 3 — Implementation as separate PRs (after approval, one topic each)
 - [ ] **PR-A** `fix/content-de-translations` — L1–L14 wording, FAQ single source (L4/FR-11), pluralisation (T8), tone (T7)
 - [ ] **PR-B** `fix/events-data-accuracy` — E1, E2, rooms/addresses, remove unconfirmed claims, speakers by `memberSlug` (depends on `01` slugs)
+  - Event pages with member data: revalidate and tag as in use case `01` (TC-34 there)
 - [ ] **PR-C** `fix/gallery-and-partners` — gallery rule + empty state, partner `approved`/monogram, FIM rename, re-categorise
 - [ ] **PR-D** `feat/landing-i18n-coverage` — hardcoded pages to translations, `lang` after load, form messages, bilingual events
   - Prototype exists in commit `1c93f92` (`spec.md` §6); close gaps I1–I10 before review

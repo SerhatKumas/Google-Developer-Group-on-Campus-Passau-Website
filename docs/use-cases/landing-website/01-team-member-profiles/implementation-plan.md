@@ -5,6 +5,7 @@
 > **Branch:** `feat/landing-team-profiles`. Per the team workflow, code starts only **after the spec PR is approved**.
 > **Prototype note (2026-12-08):** this plan was carried out before approval (commit `1c93f92`, to be kept on branch `blat`). Differences and open gaps are listed in [`spec.md`](./spec.md) §5 and §6.
 > **Decisions (2026-12-08), replacing Q4, Q5 and any text below about optional socials or members without a portrait:** LinkedIn, Instagram, portrait and study programme are mandatory; German server output is deferred.
+> **Routing (2026-12-11):** replaces any `dynamicParams = false` or build-time slug list below; see `spec.md` §3b and K14–K19.
 
 ---
 
@@ -67,7 +68,7 @@ Check: `npm run lint && npm run build`.
 
 ### Phase 3: Profile page
 ```text
-src/app/team/[slug]/page.tsx          server: generateStaticParams, generateMetadata, notFound, dynamicParams = false
+src/app/team/[slug]/page.tsx          server: generateStaticParams returns [], dynamicParams true, revalidate 60, generateMetadata, notFound for unknown or withdrawn slugs (spec §3b)
 src/components/team/profile/
 ├── ProfileView.tsx                   client: useLanguage, breadcrumb, hero layout, details
 ├── Balloons.tsx                      fixed list of 18 {size, top, left, colour, duration}

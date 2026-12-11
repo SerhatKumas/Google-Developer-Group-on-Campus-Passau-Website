@@ -17,8 +17,21 @@ No HTTP routes are added. Member data and photos are read from the chapter datab
 ## Routes
 | Route | Rendering | Not found |
 | :--- | :--- | :--- |
-| `/team` | static, `revalidate = 60`; `?team=<slug>` handled in the browser | — |
-| `/team/[slug]` | static via `generateStaticParams`, `dynamicParams = false`, `revalidate = 60` | 404 |
+| `/team` | `revalidate = 60`; `?team=<slug>` handled in the browser | — |
+| `/team/[slug]` | `generateStaticParams` returns `[]`, `dynamicParams` true, `revalidate = 60`; rendered on first request, then cached | 404 via `notFound()` |
+| `/sitemap.xml` | `revalidate = 60`, built from the same member data | — |
 
 ## Metadata (profile)
 English only (accepted for this release): title `<Name> | Team` (site template appended), description = `bioShort`, else first paragraph of `bioLong`, else role; Open Graph image = portrait.
+
+## Purge endpoint (the only route added)
+`POST /api/revalidate`: lets the data owner or an automation expire cached member data after publishing or withdrawing a member.
+
+| Item | Contract |
+| :--- | :--- |
+| Auth | secret in a request header, compared in constant time; the secret is an environment variable and never in Git |
+| Body | none; no member data is sent or logged |
+| Effect | `revalidateTag("team", { expire: 0 })` and `revalidatePath("/sitemap.xml")`; regeneration happens on the next request to each page |
+| Responses | `200 { success: true }`; `401 UNAUTHORIZED` (missing or wrong secret); `405` other methods; `429 RATE_LIMITED`; `500` |
+| Not done | does not delete data, photos or image-optimizer copies |
+
