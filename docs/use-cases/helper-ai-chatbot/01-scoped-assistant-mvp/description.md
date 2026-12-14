@@ -1,6 +1,6 @@
 # Use Case Description: Scoped Assistant MVP (01)
 
-> **Status:** Draft — awaiting lead review
+> **Status:** Draft — revised after lead review
 > **Category:** `helper-ai-chatbot`
 > **Branch:** `feat/chatbot-scoped-assistant`
 
@@ -10,12 +10,9 @@
 
 A bottom-right pop-up AI assistant on the GDG on Campus Passau website that answers visitor questions about **the club, its team, events, communication channels, the University of Passau and the city of Passau**, and refuses everything else.
 
-Answers come from two sources, checked in this order:
+In v1 every answer comes from a **human-approved answer bank** of common questions, returned verbatim. Questions without a clear match get our contact channels. **No AI model or embedding service is called**, and the service runs on free tiers (Vercel and Supabase) for $0/month.
 
-1. **A human-approved answer bank** of common questions. Answers are returned verbatim, so there is no hallucination risk and no LLM cost.
-2. **Gemini on Vertex AI**, grounded strictly in the website's own data. This is the fallback when no approved answer matches.
-
-Every free-text message and every generated answer is screened by **Google Cloud Model Armor**. If any safety layer is unavailable, the assistant **fails closed** and shows our contact channels instead of an answer.
+A **grounded Gemini fallback on Vertex AI, screened by Model Armor**, is the planned upgrade once GCP credits exist and the conditions in `spec.md` §1.3 are met. The free Gemini tier is not an option for a public site in the EEA.
 
 ---
 
@@ -41,15 +38,13 @@ Every free-text message and every generated answer is screened by **Google Cloud
 
 ## 4. Value Proposition & Success Metrics
 
-| Metric | Target |
+| Metric | Target (proposed) |
 | :--- | :--- |
-| Answer-bank hit rate (questions answered without the LLM) | ≥ 40% of answered questions |
-| Out-of-scope refusal accuracy (red-team suite) | ≥ 95% refused correctly |
-| Jailbreak / injection suite pass rate | 100% of the critical cases blocked or refused |
-| In-scope false refusals | ≤ 5% |
-| p95 response time (bank hit) | < 1 s |
-| p95 response time (LLM path, buffered and screened) | < 5 s |
-| Monthly cloud cost | Within the budget approved by the lead (see `spec.md` §9) |
+| Golden-set questions matched to the correct entry | ≥ 70% |
+| Golden-set questions matched to a **wrong** entry | ≤ 2% |
+| Abuse suite: reply is approved or system text only | 100% |
+| p95 response time (warm function) | < 1 s |
+| Monthly cost | $0 |
 | Click-through to a community channel from a bot answer | Tracked as a baseline in v1 |
 
 ---
@@ -61,18 +56,17 @@ Every free-text message and every generated answer is screened by **Google Cloud
 - Bilingual: English and German, following the site locale.
 - Suggestion chips that map to approved answer-bank entries.
 - Answer bank of **~30 entries**, stored in a version-controlled file and **approved by the lead through PR review** (`status: "approved"`).
-- Semantic matching of free-text questions against the approved bank.
-- LLM fallback (Gemini Flash-Lite tier on Vertex AI, EU region), grounded in the service-layer data: team, events, FAQ, initiatives, partners, `siteConfig`.
-- **Buffered, not streamed, responses**: the full answer is screened before the user sees it, while the panel shows a playful "thinking" animation with rotating short messages.
-- Guardrails: Zod validation, origin check, Model Armor on prompts and responses, link allowlist, structured scope classification, fail-closed behavior.
-- Rate limiting: signed session cookie (100 messages/day), new-session cap per IP, burst cap per IP, global daily cap, billing budget.
-- Clear AI disclosure in the panel (EU AI Act transparency) and a privacy-page update.
+- Local lexical matching of free-text questions against the approved bank; contact links when nothing matches.
+- Guardrails: Zod validation, origin check, link allowlist, fail-closed behavior.
+- Rate limiting in Supabase: signed session cookie (100 messages/day), new-session cap per IP, burst cap per IP.
+- Clear disclosure in the panel and a privacy-page update.
 - Metadata-only logging (outcome, latency, matched entry ID). **No message text is stored.**
 
 ### Out-of-Scope (v1)
+- Any LLM, embedding or external screening call, including free-tier ones.
 - Any actions or tools: RSVP, sending emails, searching the web, database writes.
 - User accounts, login, or persistent chat history on the server.
-- Answers from the model's general knowledge that are not grounded in our data. Passau and university questions are answered only from facts we provide, otherwise the user is redirected to official university resources.
+- Generated answers. Passau and university questions are answered only from fact-checked entries.
 - Streaming token-by-token output.
 - Admin UI for the answer bank (see Future Work, use case 02).
 - Voice input, file or image upload.
@@ -84,7 +78,7 @@ Every free-text message and every generated answer is screened by **Google Cloud
 
 | # | Use case | Summary |
 | :--- | :--- | :--- |
-| **02** | `answer-bank-admin` | Small admin site where only the lead can create, edit, approve, reject and archive answer-bank entries. Protected by **Google Cloud Identity-Aware Proxy (IAP)**, so there is no custom login code. Entries move from the repo file to **Firestore** (`status: draft \| approved \| archived`), with an audit log (who approved, when) and version history and rollback. Embeddings are computed on approval. |
+| **02** | `answer-bank-admin` | Small admin site where only the lead can create, edit, approve, reject and archive answer-bank entries. After the GCP upgrade, protected by **Google Cloud Identity-Aware Proxy (IAP)**, so there is no custom login code. Entries move from the repo file to **Firestore** (`status: draft \| approved \| archived`), with an audit log (who approved, when) and version history and rollback. Embeddings are computed on approval. |
 | **03** | `answer-bank-agent-drafting` | Multi-agent pipeline that proposes new entries. Frequently asked questions that missed the bank are clustered; several agents draft answers from club data and score or vote on each other's drafts; the best draft goes to the admin site queue. **Agents propose, humans approve:** the lead keeps the final approval because agents on the same model tend to make correlated mistakes. Requires an opt-in, privacy-reviewed way to collect unanswered questions. |
 | **04** | `assistant-agent-tier` | Upgrade to an agent with tools (e.g. event search, RSVP guidance) using a **Pro-tier Gemini model** and **Google ADK**. Tools mean actions, so this requires a **new threat model and security review**. |
 | **05** | `abuse-hardening` *(only if needed)* | reCAPTCHA Enterprise / invisible bot check on session creation, Cloud Armor rate rules behind a load balancer. Triggered only if v1 monitoring shows abuse. |

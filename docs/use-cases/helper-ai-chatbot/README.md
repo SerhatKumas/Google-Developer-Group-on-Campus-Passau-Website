@@ -23,3 +23,7 @@ The **Helper AI Chatbot** serves as a 24/7 intelligent guide for students, facul
 | Slug | Feature Name | Status |
 | :--- | :--- | :--- |
 | **[`00-example-use-case`](./00-example-use-case/)** | [Template / Blueprint] Example Use Case Specification | Reference Template |
+| **[`01-scoped-assistant-mvp`](./01-scoped-assistant-mvp/)** | Scoped Assistant MVP: approved answer bank only ($0, no external AI calls), rate limiting; Gemini fallback gated for later | Draft — In Review |
+| `02-answer-bank-admin` | Lead-only admin site (IAP + Firestore) to approve answer-bank entries | Planned |
+| `03-answer-bank-agent-drafting` | Multi-agent drafting & voting of new entries; human approves | Planned (idea) |
+| `04-assistant-agent-tier` | Pro model + ADK agent with tools; requires new security review | Planned (idea) |

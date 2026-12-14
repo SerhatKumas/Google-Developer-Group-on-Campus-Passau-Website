@@ -1,6 +1,6 @@
 # UI/UX & Design Specifications: Scoped Assistant MVP (01)
 
-> **Status:** Draft — awaiting lead review
+> **Status:** Draft — revised after lead review
 
 ---
 
@@ -12,11 +12,11 @@ app/layout.tsx (Server Component)
         └── ChatbotWidget      'use client' — open/closed state, conversation state
               ├── ChatbotLauncher        floating round button, bottom-right
               └── ChatbotPanel           role="dialog"
-                    ├── ChatbotHeader            title, AI badge, close button
-                    ├── ChatbotDisclosure        "AI assistant · answers may be imperfect · Privacy"
+                    ├── ChatbotHeader            title, "Auto" badge, close button
+                    ├── ChatbotDisclosure        "Automated assistant · team-approved answers · Privacy"
                     ├── ChatbotMessages          role="log", aria-live="polite"
                     │     ├── ChatbotMessage     user / bot bubble (plain text) + ChatbotLinks
-                    │     └── ChatbotThinking    animated indicator + rotating messages
+                    │     └── ChatbotThinking    typing indicator
                     ├── ChatbotSuggestions       role="group" chips (from /api/chatbot/suggestions)
                     └── ChatbotInput             textarea (max 500) + char counter + send button
 ```
@@ -33,8 +33,8 @@ app/layout.tsx (Server Component)
 
 ```text
                                    +--------------------------------------+
-                                   | ✦ GDG Passau Assistant   [AI]    [X] |
-                                   | AI assistant · may be imperfect ·    |
+                                   | ✦ GDG Passau Assistant   [Auto]  [X] |
+                                   | Automated · team-approved answers ·  |
                                    | Privacy                              |
                                    +--------------------------------------+
                                    |  Bot: Hi! 👋 Ask me about GDG on      |
@@ -45,7 +45,7 @@ app/layout.tsx (Server Component)
                                    |                                      |
                                    |              You: Is it free? ──┐    |
                                    |                                      |
-                                   |  Bot: ● ● ●  Asking the Inn river…   |
+                                   |  Bot: ● ● ●                          |
                                    |                                      |
                                    +--------------------------------------+
                                    | [ Ask a question…          ] 0/500 ➤ |
@@ -57,26 +57,16 @@ app/layout.tsx (Server Component)
 
 ---
 
-## 3. Thinking State (buffered responses)
+## 3. Waiting State
 
-Responses are screened before display, so there is a 1–5 s wait. Instead of streaming, the panel shows:
+Answer-bank replies are fast. A typing indicator appears only if a reply takes longer than 300 ms.
 
 - **Three bouncing dots** in Google colors (blue → red → yellow → green cycle).
-- **A rotating short message** under the dots, changing every ~1.5 s, chosen randomly from a localized list:
+- `prefers-reduced-motion: reduce` → no bouncing, static "Typing…" / "Schreibt…" text.
+- Screen readers get a single announcement ("Assistant is typing").
+- The send button and chips are disabled while waiting (prevents double submits).
 
-| EN | DE |
-| :--- | :--- |
-| Asking the Inn river… | Ich frage den Inn… |
-| Checking with the core team… | Ich frage das Core-Team… |
-| Compiling an answer… | Antwort wird kompiliert… |
-| Grabbing a coffee at the ITZ… | Kurz einen Kaffee im ITZ holen… |
-| Running the unit tests on my answer… | Meine Antwort durchläuft die Unit-Tests… |
-| Double-checking the facts… | Fakten werden geprüft… |
-
-- After **6 s**, the message switches to a calm "Still working on it…" / "Dauert noch einen Moment…".
-- `prefers-reduced-motion: reduce` → no bouncing, static "Thinking…" text.
-- Screen readers get a single announcement ("Assistant is typing"), not every rotating message (rotating text is `aria-hidden`).
-- The send button and chips are disabled while thinking (prevents double submits).
+**LLM mode only:** the wait is 1–5 s, so a short localized message rotates every ~1.5 s under the dots ("Asking the Inn river…" / "Ich frage den Inn…", "Checking with the core team…" / "Ich frage das Core-Team…"), switching to "Still working on it…" after 6 s. Rotating text is `aria-hidden`.
 
 ---
 
@@ -100,7 +90,7 @@ Responses are screened before display, so there is a 1–5 s wait. Instead of st
 - Panel: surface and border from the existing theme tokens (light / dark mode). **No arbitrary hex values.**
 - User bubble: `bg-[var(--google-blue)]` with white text; bot bubble: theme surface-variant.
 - Chips: `rounded-full`, outline using theme border; hover/focus border `var(--google-blue)`.
-- AI badge: small pill using `var(--google-green)`.
+- "Auto" badge ("AI" in LLM mode): small pill using `var(--google-green)`.
 - Thinking dots: `var(--google-blue)`, `var(--google-red)`, `var(--google-yellow)`, `var(--google-green)`.
 - Panel open/close via `framer-motion` (already a dependency), disabled under reduced motion.
 
@@ -119,5 +109,5 @@ Responses are screened before display, so there is a 1–5 s wait. Instead of st
 
 ## 7. Localization
 
-- All UI strings (welcome, disclosure, placeholders, thinking messages, limit/fallback text) are added to `src/i18n/translations/en.ts` and `de.ts` with key parity (enforced by `npm run audit:i18n`).
+- All UI strings (welcome, disclosure, placeholders, waiting state, no-match/limit/fallback text) are added to `src/i18n/translations/en.ts` and `de.ts` with key parity (enforced by `npm run audit:i18n`).
 - The `locale` sent to the API comes from `useLanguage()`.

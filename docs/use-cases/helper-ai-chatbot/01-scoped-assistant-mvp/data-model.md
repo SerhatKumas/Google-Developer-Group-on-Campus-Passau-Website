@@ -1,6 +1,6 @@
 # Data Model & Contracts: Scoped Assistant MVP (01)
 
-> **Status:** Draft — awaiting lead review
+> **Status:** Draft — revised after lead review
 
 ---
 
@@ -49,6 +49,7 @@ export interface ChatTurn {
 export type ReplyType = "answer" | "refusal" | "fallback" | "rate_limited";
 export type ReplySource = "answer_bank" | "llm" | "system";
 
+/** A reply to a processed request (200 OK). */
 export interface ChatReply {
   replyId: string;
   type: ReplyType;
@@ -56,10 +57,18 @@ export interface ChatReply {
   text: string;
   links: ChatLink[];
   answerId?: string;   // set when source === "answer_bank"
-  signature: string;
+  signature?: string;  // LLM mode only
 }
 
-/** Gemini structured output (responseSchema) */
+/** Sent as `data.fallbackReply` on errors (api.md §4): no replyId, no signature. */
+export interface SystemFallbackReply {
+  type: "fallback" | "rate_limited";
+  source: "system";
+  text: string;
+  links: ChatLink[];
+}
+
+/** Gemini structured output (responseSchema) — LLM mode only */
 export interface LlmStructuredAnswer {
   inScope: boolean;
   answer: string;
@@ -67,13 +76,14 @@ export interface LlmStructuredAnswer {
 }
 
 export type ChatOutcome =
-  | "chip" | "bank_hit" | "llm_answer" | "refused_scope"
-  | "blocked_armor" | "rate_limited" | "fail_closed" | "global_cap";
+  | "chip" | "bank_hit" | "no_match" | "rate_limited" | "fail_closed"
+  | "llm_answer" | "refused_scope" | "blocked_armor" | "global_cap"; // LLM mode
 
-/** Firestore: chatbotRateLimits/{docId} */
+/** Supabase table: chatbot_rate_limits */
 export interface RateLimitCounter {
+  key: string;
   count: number;
-  expiresAt: FirebaseFirestore.Timestamp; // TTL policy field (≤ 48 h)
+  expiresAt: string; // ISO timestamp, ≤ 48 h ahead
 }
 ```
 
@@ -114,7 +124,7 @@ export const ChatQueryRequestSchema = z
     locale: ChatLocaleSchema,
     message: cleanText(500).optional(),
     answerId: z.string().regex(/^[a-z0-9-]{1,64}$/).optional(),
-    history: z.array(ChatTurnSchema).max(6).default([]),
+    history: z.array(ChatTurnSchema).max(6).default([]), // ignored in answer-bank mode
   })
   .strict()
   .refine((b) => Boolean(b.message) !== Boolean(b.answerId), {
@@ -135,8 +145,8 @@ export const AnswerBankEntrySchema = z
     suggested: z.boolean().default(false),
     chipLabel: z.object({ en: z.string().max(30), de: z.string().max(30) }).optional(),
     questions: z.object({
-      en: z.array(z.string().min(3).max(200)).min(2),
-      de: z.array(z.string().min(3).max(200)).min(2),
+      en: z.array(z.string().min(3).max(200)).min(5),
+      de: z.array(z.string().min(3).max(200)).min(5),
     }),
     answer: z.object({ en: z.string().min(10).max(800), de: z.string().min(10).max(800) }),
     linkIds: z.array(LinkIdSchema).max(5),
@@ -184,6 +194,7 @@ stateDiagram-v2
     Closed --> Idle: Launcher clicked
     Idle --> Thinking: Chip clicked / message sent
     Thinking --> Idle: Reply received (answer | refusal | fallback)
+    %% "Thinking" = waiting for the reply
     Thinking --> Limited: 429 received
     Limited --> Idle: Next day / limit window passes
     Idle --> Closed: Close / Esc
@@ -191,7 +202,9 @@ stateDiagram-v2
 
 ---
 
-## 4. Embedding Index (in memory)
+## 4. Embedding Index (in memory, LLM mode only)
+
+Answer-bank mode needs no index: phrasings are normalized in memory at module load (`spec.md` §3.1).
 
 ```typescript
 interface BankVector {
@@ -202,12 +215,15 @@ interface BankVector {
 }
 ```
 
-- Built lazily on the first free-text request per Cloud Run instance (one batched embedding call for all approved questions, ~30 entries × ~4 phrasings × 2 languages ≈ 240 strings) and memoized.
+- Built lazily on the first free-text request per server instance (one batched embedding call for all approved questions, ~30 entries × ≥ 5 phrasings × 2 languages ≈ 300 strings) and memoized.
+- If building the index does not finish within the 2 s embedding timeout, the request continues to the LLM path and a later request retries.
 - If building the index fails, free-text questions skip the bank match and continue to the LLM path (chips keep working). This is not a safety layer, so skipping it is not a fail-closed case.
 
 ---
 
 ## 5. Mock Fixtures (answer bank examples)
+
+Abbreviated: real entries need at least 5 phrasings per language.
 
 ```typescript
 export const answerBankFixtures: AnswerBankEntry[] = [
@@ -219,7 +235,7 @@ export const answerBankFixtures: AnswerBankEntry[] = [
     chipLabel: { en: "How do I join?", de: "Wie mache ich mit?" },
     questions: {
       en: ["How do I join GDG Passau?", "How can I become a member?", "Can I join the community?"],
-      de: ["Wie kann ich bei GDG Passau mitmachen?", "Wie werde ich Mitglied?", "Kann ich der Community beitreten?"],
+      de: ["Wie kann ich bei GDG Passau mitmachen?", "Wie werde ich Mitglied?", "Kann ich der Community beitreten?", "Wie kann ich mitmachen?"],
     },
     answer: {
       en: "Joining is free and open to all University of Passau students. Join our WhatsApp community and follow us on Bevy to get event invites. Want to help organize? Apply for a core team via the Contact page.",
